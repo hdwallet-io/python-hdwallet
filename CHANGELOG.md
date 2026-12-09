@@ -1,5 +1,62 @@
 # Changelog
 
+## [v3.7.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.7.0) (2026-12-09)
+
+[Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.6.1...v3.7.0)
+
+**New Additions:**
+
+- Add: CashTokens token-aware CashAddr addresses for Bitcoin Cash, with `address_type="token"` (`bitcoincash:z...`). [@hantyrram](https://github.com/hantyrram)
+- Add: optional `coincurve` extra (`pip install hdwallet[coincurve]`); without it, the pure-Python `ecdsa` SLIP10-Secp256k1 backend is selected automatically
+- Add: `py.typed` marker, so type checkers treat `hdwallet` as a typed package. [@ketpatil77](https://github.com/ketpatil77)
+- Add: Python 3.14 support
+- Add: Base cryptocurrency symbol
+
+**Enhancements:**
+
+- Change: packaging from `setup.py` & `requirements/*.txt` to `pyproject.toml` (PEP 621), with the SPDX `MIT` license expression (PEP 639)
+- Change: CI into separate tests & publish workflows; releases are published to PyPI with Trusted Publishing and to GitHub with the same files
+- Update: spec-compliant CashAddr decoding, which verifies the checksum when the prefix is omitted and rejects mixed case, wrong version bytes and wrong hash sizes
+- Update: eCash cryptocurrency configs
+- Update: documentation on Read the Docs with Ubuntu 24.04 & Python 3.13 (Sphinx 9.2), and the README donation section
+- Drop: Python 3.9 support (end-of-life since October 2025); Python 3.9 users keep receiving v3.6.1
+- Drop: unused `use_default_path` option of HDWallet
+
+**Fix Bugs:**
+
+- Fix: `pip install hdwallet` failing on Python 3.14 while building coincurve
+- Fix: BitcoinCash address implementation
+- Fix: `XPublicKeyError` of `from_xpublic_key` in HDWallet
+- Fix: Electrum-V1 & V2 HD name check of address in HDWallet
+- Fix: serialize version int type
+- Fix: `keccak256` function name typo of crypto
+- Fix: missing requirements files in the source distribution, which prevented building a wheel from it. [@ketpatil77](https://github.com/ketpatil77)
+- Fix: tox environments, which never installed the package and ran every environment on one interpreter
+- Fix: documentation build errors of the CLI `--indexes` option
+
+**Dependencies:**
+
+- Update: `pynacl` 1.6.2,<2 package (CVE-2025-69277). [@loganaden](https://github.com/loganaden)
+- Update: `pycryptodome` 3.20,<5 package. [@itzzdev09](https://github.com/itzzdev09)
+- Update: `coincurve` 20.0.0,<22 package, now an optional extra. [@Formator](https://github.com/Formator)
+- Update: `cbor2` 5.6.1,<7 package
+- Update: `bip38` 1.5.0,<2 cli package
+- Update: `sphinx` 8.1.3,<10 & `furo` 2025.12.19 docs packages
+- Update: `pytest` 8.3.2,<10 tests package
+
+**Closed issues:**
+
+- [[#121](https://github.com/hdwallet-io/python-hdwallet/issues/121)] Missing py.typed
+- [[#126](https://github.com/hdwallet-io/python-hdwallet/issues/126)] Error decoding bchtest or bchreg addresses, no token support
+- [[#131](https://github.com/hdwallet-io/python-hdwallet/issues/131)] Make coincurve optional (not installable on Python 3.14)
+
+**Merged pull requests:**
+
+- [[#124](https://github.com/hdwallet-io/python-hdwallet/pull/124)] Fix CVE-2025-69277
+- [[#130](https://github.com/hdwallet-io/python-hdwallet/pull/130)] coincurve version upgrade
+- [[#132](https://github.com/hdwallet-io/python-hdwallet/pull/132)] Retain typing metadata and build inputs in source distributions
+- [[#133](https://github.com/hdwallet-io/python-hdwallet/pull/133)] Allow pycryptodome 4
+
 ## [v3.6.1](https://github.com/hdwallet-io/python-hdwallet/tree/v3.6.1) (2025-08-04)
 
 [Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.6.0...v3.6.1)
