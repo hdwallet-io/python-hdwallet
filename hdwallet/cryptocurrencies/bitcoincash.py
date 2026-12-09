@@ -21,6 +21,8 @@ class Mainnet(INetwork):
     LEGACY_SCRIPT_ADDRESS_PREFIX = 0x05
     STD_PUBLIC_KEY_ADDRESS_PREFIX = 0x00
     STD_SCRIPT_ADDRESS_PREFIX = 0x08
+    TOKEN_PUBLIC_KEY_ADDRESS_PREFIX = 0x10
+    TOKEN_SCRIPT_ADDRESS_PREFIX = 0x18
     HRP = "bitcoincash"
     XPRIVATE_KEY_VERSIONS = XPrivateKeyVersions({
         "P2PKH": 0x0488ade4,
@@ -40,6 +42,8 @@ class Testnet(INetwork):
     LEGACY_SCRIPT_ADDRESS_PREFIX = 0xc4
     STD_PUBLIC_KEY_ADDRESS_PREFIX = 0x00
     STD_SCRIPT_ADDRESS_PREFIX = 0x08
+    TOKEN_PUBLIC_KEY_ADDRESS_PREFIX = 0x10
+    TOKEN_SCRIPT_ADDRESS_PREFIX = 0x18
     HRP = "bchtest"
     XPRIVATE_KEY_VERSIONS = XPrivateKeyVersions({
         "P2PKH": 0x04358394,
@@ -99,6 +103,7 @@ class BitcoinCash(ICryptocurrency):
     DEFAULT_SEMANTIC = "p2pkh"
     ADDRESS_TYPES = AddressTypes({
         "STD": "std",
-        "LEGACY": "legacy"
+        "LEGACY": "legacy",
+        "TOKEN": "token"
     })
     DEFAULT_ADDRESS_TYPE = ADDRESS_TYPES.STD

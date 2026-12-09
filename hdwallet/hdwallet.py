@@ -1483,13 +1483,27 @@ class HDWallet:
                 )
         else:
             if self._cryptocurrency.NAME in ["Bitcoin-Cash", "Bitcoin-Cash-SLP", "eCash"]:
+                address_type: str = kwargs.get("address_type", self._address_type)
+                if address_type not in self._cryptocurrency.ADDRESS_TYPES.get_address_types():
+                    raise AddressError(
+                        f"Wrong {self._cryptocurrency.NAME} address type",
+                        expected=self._cryptocurrency.ADDRESS_TYPES.get_address_types(),
+                        got=address_type
+                    )
+                if address_type == "token" and address != "BitcoinCash":
+                    raise AddressError(
+                        "Token-aware addresses are only available as CashAddr", expected=["BitcoinCash"], got=address
+                    )
+                # CashAddr addresses use CashAddr version bytes (STD or TOKEN), never the legacy Base58 prefixes
+                if address == "BitcoinCash" and address_type != "token":
+                    address_type = "std"
                 return ADDRESSES.address(name=address).encode(
                     public_key=self.public_key(),
                     public_key_address_prefix=getattr(
-                        self._network, f"{kwargs.get('address_type', self._address_type).upper()}_PUBLIC_KEY_ADDRESS_PREFIX"
+                        self._network, f"{address_type.upper()}_PUBLIC_KEY_ADDRESS_PREFIX"
                     ),
                     script_address_prefix=getattr(
-                        self._network, f"{kwargs.get('address_type', self._address_type).upper()}_SCRIPT_ADDRESS_PREFIX"
+                        self._network, f"{address_type.upper()}_SCRIPT_ADDRESS_PREFIX"
                     ),
                     network_type=self._network.NAME,
                     public_key_type=self.public_key_type(),
@@ -1612,16 +1626,10 @@ class HDWallet:
                 elif self._cryptocurrency.NAME in ["Bitcoin-Cash", "Bitcoin-Cash-SLP", "eCash"]:
                     for address_type in self._cryptocurrency.ADDRESS_TYPES.get_address_types():
                         for address in self._cryptocurrency.ADDRESSES.get_addresses():
-                            addresses[f"{address_type}-{address.lower()}"] = ADDRESSES.address(name=address).encode(
-                                public_key=self.public_key(),
-                                public_key_address_prefix=getattr(
-                                    self._network, f"{address_type.upper()}_PUBLIC_KEY_ADDRESS_PREFIX"
-                                ),
-                                script_address_prefix=getattr(
-                                    self._network, f"{address_type.upper()}_SCRIPT_ADDRESS_PREFIX"
-                                ),
-                                public_key_type=self.public_key_type(),
-                                hrp=self._network.HRP
+                            if address_type == "token" and address != "BitcoinCash":
+                                continue  # Token-aware addresses are only available as CashAddr
+                            addresses[f"{address_type}-{address.lower()}"] = self.address(
+                                address=address, address_type=address_type
                             )
                 elif self._cryptocurrency.NAME == "Tezos":
                     addresses[self._cryptocurrency.ADDRESS_PREFIXES.TZ1] = self.address(

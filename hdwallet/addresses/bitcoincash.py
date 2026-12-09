@@ -9,8 +9,8 @@ from typing import (
 )
 
 from ..libs.base58 import ensure_string
-from ..libs.bech32 import (
-    CHARSET, convertbits
+from ..libs.cashaddr import (
+    cashaddr_encode, cashaddr_decode
 )
 from ..consts import PUBLIC_KEY_TYPES
 from ..eccs import (
@@ -48,15 +48,15 @@ class BitcoinCashAddress(IAddress):
         :param kwargs: Additional keyword arguments.
             - hrp: Human-readable part (optional).
             - public_key_type: Type of the public key (optional).
-            - public_key_address_prefix: Address prefix for P2PKH (optional).
-            - script_address_prefix: Address prefix for P2SH (optional).
+            - public_key_address_prefix: CashAddr version byte, 0x00 for P2PKH and 0x10 for token-aware P2PKH (optional).
         :type kwargs: Any
 
         :return: The encoded CashAddr address.
         :rtype: str
         """
-        hrp = kwargs.get("hrp", cls.hrp)
-        public_key_address_prefix = kwargs.get("public_key_address_prefix", cls.public_key_address_prefix)
+        hrp: str = kwargs.get("hrp", cls.hrp)
+        public_key_address_prefix: int = kwargs.get("public_key_address_prefix", cls.public_key_address_prefix)
+        cls.validate_public_key_address_prefix(public_key_address_prefix)
 
         public_key: IPublicKey = validate_and_get_public_key(
             public_key=public_key, public_key_cls=SLIP10Secp256k1PublicKey
@@ -66,95 +66,44 @@ class BitcoinCashAddress(IAddress):
             if kwargs.get("public_key_type", PUBLIC_KEY_TYPES.COMPRESSED) == PUBLIC_KEY_TYPES.COMPRESSED else
             public_key.raw_uncompressed()
         )
-
-        # CashAddr version byte: 0 for P2PKH, 1 for P2SH
-        version_byte = 0x00  # P2PKH with 160-bit hash
-
-        # Pack version and hash
-        payload = bytes([version_byte]) + public_key_hash
-
-        # Convert to 5-bit groups
-        data = convertbits(payload, 8, 5)
-
-        # CashAddr polymod for checksum
-        generator = [0x98f2bc8e61, 0x79b76d99e2, 0xf33e5fb3c4, 0xae2eabe2a8, 0x1e4f43e470]
-        hrp_expand = [ord(x) & 0x1f for x in hrp] + [0]
-        values = hrp_expand + data + [0, 0, 0, 0, 0, 0, 0, 0]
-
-        chk = 1
-        for value in values:
-            top = chk >> 35
-            chk = ((chk & 0x07ffffffff) << 5) ^ value
-            for i in range(5):
-                chk ^= generator[i] if ((top >> i) & 1) else 0
-        polymod = chk ^ 1
-
-        # Create checksum
-        checksum = [(polymod >> (5 * (7 - i))) & 0x1f for i in range(8)]
-
-        # Encode as CashAddr
-        combined = data + checksum
-        return ensure_string(hrp + ':' + ''.join([CHARSET[d] for d in combined]))
+        return ensure_string(cashaddr_encode(hrp, public_key_address_prefix, public_key_hash))
 
     @classmethod
     def decode(cls, address: str, **kwargs: Any) -> str:
         """
         Decode a Bitcoin Cash CashAddr address.
 
-        :param address: The CashAddr address to decode.
+        :param address: The CashAddr address to decode, with or without its prefix.
         :type address: str
         :param kwargs: Additional keyword arguments.
             - hrp: Human-readable part (optional).
+            - public_key_address_prefix: Expected CashAddr version byte, 0x00 for P2PKH and 0x10 for token-aware P2PKH (optional).
         :type kwargs: Any
 
-        :return: The decoded address as a string.
+        :return: The decoded public key hash as a string.
         :rtype: str
         """
-        hrp_expected = kwargs.get("hrp", cls.hrp)
+        hrp: str = kwargs.get("hrp", cls.hrp)
+        public_key_address_prefix: int = kwargs.get("public_key_address_prefix", cls.public_key_address_prefix)
+        cls.validate_public_key_address_prefix(public_key_address_prefix)
 
-        # Parse address
-        if ':' in address:
-            hrp, addr = address.split(':', 1)
-        else:
-            hrp = None
-            addr = address
-
-        if not all(x in CHARSET for x in addr.lower()):
-            raise ValueError("Invalid CashAddr characters")
-
-        addr = addr.lower()
-        data = [CHARSET.find(x) for x in addr]
-
-        # Verify checksum
-        if hrp:
-            generator = [0x98f2bc8e61, 0x79b76d99e2, 0xf33e5fb3c4, 0xae2eabe2a8, 0x1e4f43e470]
-            hrp_expand = [ord(x) & 0x1f for x in hrp.lower()] + [0]
-            values = hrp_expand + data
-
-            chk = 1
-            for value in values:
-                top = chk >> 35
-                chk = ((chk & 0x07ffffffff) << 5) ^ value
-                for i in range(5):
-                    chk ^= generator[i] if ((top >> i) & 1) else 0
-            polymod = chk ^ 1
-
-            if polymod != 0:
-                raise ValueError("Invalid CashAddr checksum")
-
-        if hrp and hrp != hrp_expected:
-            raise ValueError(f"Invalid HRP (expected: {hrp_expected}, got: {hrp})")
-
-        # Remove 8-byte checksum
-        data = data[:-8]
-
-        # Convert from 5-bit to 8-bit
-        decoded = convertbits(data, 5, 8, False)
-        if decoded is None or len(decoded) < 21:
-            raise ValueError("Invalid CashAddr data")
-
-        # First byte is version, rest is hash
-        version = decoded[0]
-        address_hash = bytes(decoded[1:])
-
+        _, version, address_hash = cashaddr_decode(address, hrp)
+        if version != public_key_address_prefix:
+            raise ValueError(
+                f"Invalid CashAddr version byte (expected: {public_key_address_prefix:#04x}, got: {version:#04x})"
+            )
         return bytes_to_string(address_hash)
+
+    @staticmethod
+    def validate_public_key_address_prefix(public_key_address_prefix: int) -> None:
+        """
+        Check that the prefix is a CashAddr P2PKH version byte for a 160-bit hash:
+        0x00 for P2PKH, or 0x10 for token-aware P2PKH (CashTokens).
+
+        :param public_key_address_prefix: The CashAddr version byte.
+        :type public_key_address_prefix: int
+        """
+        if public_key_address_prefix not in [0x00, 0x10]:
+            raise ValueError(
+                f"Invalid CashAddr P2PKH version byte (expected: 0x00 or 0x10, got: {public_key_address_prefix:#04x})"
+            )
