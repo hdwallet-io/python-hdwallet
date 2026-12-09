@@ -1,0 +1,50 @@
+# This workflow tests HDWallet with a variety of Python versions.
+
+name: Tests
+
+on:
+  pull_request:
+    branches: [
+      master
+    ]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: [
+          '3.10', '3.11', '3.12', '3.13', '3.14'
+        ]
+    steps:
+    - uses: actions/checkout@v5
+    - name: Set up ${{ matrix.python-version }}
+      uses: actions/setup-python@v6
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -e .[cli,tests]
+    - name: Install coincurve
+      # coincurve has no Python 3.14 wheels yet, so 3.14 tests the pure-Python ecdsa backend
+      if: matrix.python-version != '3.14'
+      run: |
+        pip install -e .[coincurve]
+    - name: Test with PyTest with Coverage
+      run: |
+        coverage run -m pytest
+        coverage report
+    - name: Submit Coverage to Coveralls
+      if: matrix.python-version == '3.13' && github.event_name == 'push'
+      run: |
+        pip install coveralls pyyaml
+        coveralls
+      env:
+        COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_REPO_TOKEN }}
