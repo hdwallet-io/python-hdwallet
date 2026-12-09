@@ -14,11 +14,11 @@ import os
 import sys
 import datetime
 
+sys.path.insert(0, os.path.abspath(".."))
+
 from hdwallet.info import (
     __version__, __author__
 )
-
-sys.path.insert(0, os.path.abspath(".."))
 
 # -- Project information -----------------------------------------------------
 
@@ -28,9 +28,11 @@ author = __author__
 
 # The full version, including alpha/beta/rc tags
 release = __version__
+# The short version (EPUB3 requires it)
+version = __version__
 
-# The master toctree document.
-master_doc = "toctree"
+# The root toctree document.
+root_doc = "toctree"
 
 # -- General configuration ---------------------------------------------------
 

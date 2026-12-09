@@ -16,6 +16,17 @@ To install ``hdwallet`` command line interface globally, for Linux `sudo` may be
     pip install hdwallet[cli]
 
 
+To use the faster, constant-time `coincurve <https://github.com/ofek/coincurve>`_ backend for SLIP10-Secp256k1 (Bitcoin, Ethereum and other secp256k1 cryptocurrencies), install the ``coincurve`` extra. Without it, ``hdwallet`` uses the pure-Python ``ecdsa`` backend:
+
+::
+
+    pip install hdwallet[coincurve]
+
+.. note::
+
+    coincurve does not provide Python 3.14 packages yet, so on Python 3.14 ``hdwallet`` uses the ``ecdsa`` backend.
+
+
 After you have installed, type ``hdwallet`` to verify that it worked:
 
 ::

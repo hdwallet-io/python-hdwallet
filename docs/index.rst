@@ -2,7 +2,7 @@
 Hierarchical Deterministic Wallet
 =================================
 
-|Build Status| |PyPI Version| |Documentation Status| |PyPI License| |PyPI Python Version| |Coverage Status|
+|Build Status| |PyPI Version| |Documentation Status| |PyPI License| |PyPI Python Version| |Coverage Status| |PyPI Downloads|
 
 .. |Build Status| image:: https://img.shields.io/github/actions/workflow/status/hdwallet-io/python-hdwallet/tests.yml
    :target: https://github.com/hdwallet-io/python-hdwallet/actions/workflows/tests.yml
@@ -21,6 +21,9 @@ Hierarchical Deterministic Wallet
 
 .. |Coverage Status| image:: https://coveralls.io/repos/github/hdwallet-io/python-hdwallet/badge.svg?branch=master
    :target: https://coveralls.io/github/hdwallet-io/python-hdwallet?branch=master
+
+.. |PyPI Downloads| image:: https://static.pepy.tech/personalized-badge/hdwallet?period=total&units=international_system&left_color=gray&right_color=black&left_text=downloads
+   :target: https://pepy.tech/projects/hdwallet
 
 Python-based library implementing a Hierarchical Deterministic (HD) Wallet generator for 200+ cryptocurrencies.
 
