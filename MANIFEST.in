@@ -1,6 +1,4 @@
-include LICENSE
-include README.md
-include requirements.txt
+include hdwallet/py.typed
 
 recursive-include hdwallet/mnemonics/algorand/wordlist *.txt
 recursive-include hdwallet/mnemonics/bip39/wordlist *.txt
@@ -8,7 +6,7 @@ recursive-include hdwallet/mnemonics/electrum/v1/wordlist *.txt
 recursive-include hdwallet/mnemonics/electrum/v2/wordlist *.txt
 recursive-include hdwallet/mnemonics/monero/wordlist *.txt
 
-recursive-exclude * __pycache__
-recursive-exclude * *.py[co]
-include hdwallet/py.typed
-include requirements/cli.txt requirements/docs.txt requirements/tests.txt
+global-exclude __pycache__
+global-exclude *.py[co]
+
+graft tests

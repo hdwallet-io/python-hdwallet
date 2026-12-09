@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hdwallet"
+dynamic = ["version"]
+description = "Python-based library implementing a Hierarchical Deterministic (HD) Wallet generator for 200+ cryptocurrencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Meheret Tesfaye Batu", email = "meherett.batu@gmail.com" }
+]
+keywords = [
+    "ecc", "kholaw", "slip10", "ed25519", "nist256p1", "secp256k1",
+    "hd", "bip32", "bip44", "bip49", "bip84", "bip86", "bip141", "monero", "cardano",
+    "entropy", "mnemonic", "seed", "bip39", "algorand", "electrum",
+    "cryptocurrencies", "bitcoin", "ethereum", "cryptography", "cli", "cip1852"
+]
+requires-python = ">=3.10,<4"
+dependencies = [
+    "ecdsa>=0.18.0,<1",
+    "crcmod>=1.7,<2",
+    "pycryptodome>=3.20,<5",
+    "ed25519-blake2b>=1.4.1,<2",
+    "pynacl>=1.6.2,<2",
+    "base58>=2.1.1,<3",
+    "cbor2>=5.6.1,<7"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+
+[project.optional-dependencies]
+coincurve = [
+    "coincurve>=20.0.0,<22"
+]
+cli = [
+    "click>=8.1.7,<9",
+    "click-aliases>=1.0.5,<2",
+    "tabulate>=0.9.0,<1",
+    "bip38>=1.5.0,<2"
+]
+docs = [
+    "sphinx>=8.1.3,<10",
+    "sphinx-click>=6.0.0,<7",
+    "furo>=2025.12.19"
+]
+tests = [
+    "pytest>=8.3.2,<10",
+    "coverage>=7.6.4,<8",
+    "tox>=4.23.2,<5"
+]
+
+[project.scripts]
+hdwallet = "hdwallet.cli.__main__:cli_main"
+
+[project.urls]
+Homepage = "https://hdwallet.io"
+Documentation = "https://hdwallet.readthedocs.io"
+Source = "https://github.com/hdwallet-io/python-hdwallet"
+Changelog = "https://github.com/hdwallet-io/python-hdwallet/blob/master/CHANGELOG.md"
+Tracker = "https://github.com/hdwallet-io/python-hdwallet/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "hdwallet.info.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["hdwallet*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-vv"
+
+[tool.coverage.run]
+omit = ["hdwallet/libs/*"]
