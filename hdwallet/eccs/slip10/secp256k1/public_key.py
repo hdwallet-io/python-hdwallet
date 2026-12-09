@@ -11,7 +11,10 @@ from ecdsa import (
     curves, ellipticcurve, keys
 )
 
-import coincurve
+try:
+    import coincurve
+except ImportError:  # optional, installed with `pip install hdwallet[coincurve]`
+    coincurve = None
 
 from ....consts import SLIP10_SECP256K1_CONST
 from ...iecc import (
@@ -24,9 +27,9 @@ from .point import (
 
 class SLIP10Secp256k1PublicKeyCoincurve(IPublicKey):
 
-    verify_key: coincurve.PublicKey
+    verify_key: "coincurve.PublicKey"
 
-    def __init__(self, public_key: coincurve.PublicKey) -> None:
+    def __init__(self, public_key: "coincurve.PublicKey") -> None:
         """
         Initialize the public key object.
 

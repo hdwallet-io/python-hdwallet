@@ -8,6 +8,7 @@ from typing import (
     Optional, Union, Literal, List, Any
 )
 from types import SimpleNamespace
+from importlib.util import find_spec
 
 from .exceptions import NetworkError
 from .utils import bytes_to_integer
@@ -80,24 +81,24 @@ class SLIP10_SECP256K1_CONST:
     """
     ``SLIP10-SECP256K1`` Constants.
     
-    +-------------------------------------+-------------+
-    | Name                                | Value       |
-    +=====================================+=============+
-    | USE                                 | 'coincurve' |
-    +-------------------------------------+-------------+
-    | POINT_COORDINATE_BYTE_LENGTH        | 32          |
-    +-------------------------------------+-------------+
-    | PRIVATE_KEY_BYTE_LENGTH             | 32          |
-    +-------------------------------------+-------------+
-    | PUBLIC_KEY_PREFIX                   | ``0x04``    |
-    +-------------------------------------+-------------+
-    | PUBLIC_KEY_COMPRESSED_BYTE_LENGTH   | 33          |
-    +-------------------------------------+-------------+
-    | PUBLIC_KEY_UNCOMPRESSED_BYTE_LENGTH | 65          |
-    +-------------------------------------+-------------+
+    +-------------------------------------+----------------------------------------+
+    | Name                                | Value                                  |
+    +=====================================+========================================+
+    | USE                                 | 'coincurve' if installed, else 'ecdsa' |
+    +-------------------------------------+----------------------------------------+
+    | POINT_COORDINATE_BYTE_LENGTH        | 32                                     |
+    +-------------------------------------+----------------------------------------+
+    | PRIVATE_KEY_BYTE_LENGTH             | 32                                     |
+    +-------------------------------------+----------------------------------------+
+    | PUBLIC_KEY_PREFIX                   | ``0x04``                               |
+    +-------------------------------------+----------------------------------------+
+    | PUBLIC_KEY_COMPRESSED_BYTE_LENGTH   | 33                                     |
+    +-------------------------------------+----------------------------------------+
+    | PUBLIC_KEY_UNCOMPRESSED_BYTE_LENGTH | 65                                     |
+    +-------------------------------------+----------------------------------------+
     """
 
-    USE: Literal["coincurve", "ecdsa"] = "coincurve"
+    USE: Literal["coincurve", "ecdsa"] = "coincurve" if find_spec("coincurve") else "ecdsa"
     POINT_COORDINATE_BYTE_LENGTH: int = 32
     PRIVATE_KEY_BYTE_LENGTH: int = 32
     PRIVATE_KEY_UNCOMPRESSED_PREFIX: int = 0x00
