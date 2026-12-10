@@ -1522,8 +1522,8 @@ class HDWallet:
                 address_prefix=kwargs.get(
                     "address_prefix", self._address_prefix  # Tezos
                 ),
-                wallet_version=kwargs.get("wallet_version"),  # Ton
-                bounceable=kwargs.get("bounceable")  # Ton
+                wallet_version=kwargs.get("wallet_version"),  # The-Open-Network
+                bounceable=kwargs.get("bounceable")  # The-Open-Network
             )
 
     def dump(self, exclude: Optional[set] = None) -> dict:
@@ -1611,7 +1611,7 @@ class HDWallet:
 
             if (
                 self._cryptocurrency.ADDRESSES.length() > 1 or
-                self._cryptocurrency.NAME in ["Tezos", "Ton"]
+                self._cryptocurrency.NAME in ["Tezos", "The-Open-Network"]
             ):
                 addresses: dict = { }
                 if self._cryptocurrency.NAME == "Avalanche":
@@ -1643,7 +1643,7 @@ class HDWallet:
                     addresses[self._cryptocurrency.ADDRESS_PREFIXES.TZ3] = self.address(
                         address_prefix=self._cryptocurrency.ADDRESS_PREFIXES.TZ3
                     )
-                elif self._cryptocurrency.NAME == "Ton":
+                elif self._cryptocurrency.NAME == "The-Open-Network":
                     for wallet_version in ["v4r2", "v5r1"]:
                         addresses[wallet_version] = self.address(wallet_version=wallet_version)
                 elif self._hd.name() == "BIP44":

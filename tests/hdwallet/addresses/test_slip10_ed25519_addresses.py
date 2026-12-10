@@ -15,7 +15,7 @@ from hdwallet.addresses.multiversx import MultiversXAddress
 from hdwallet.addresses.near import NearAddress
 from hdwallet.addresses.solana import SolanaAddress
 from hdwallet.addresses.stellar import StellarAddress
-from hdwallet.addresses.ton import TonAddress
+from hdwallet.addresses.the_open_network import TheOpenNetworkAddress
 from hdwallet.addresses.tezos import TezosAddress
 from hdwallet.addresses.sui import SuiAddress
 
@@ -68,16 +68,16 @@ def test_stellar_address(data):
     ) == data["addresses"]["SLIP10-Ed25519"]["addresses"]["Stellar"]["decode"]
 
 
-def test_ton_address(data):
+def test_the_open_network_address(data):
 
-    assert TonAddress.name() == data["addresses"]["SLIP10-Ed25519"]["addresses"]["Ton"]["name"]
-    assert TonAddress.encode(
+    assert TheOpenNetworkAddress.name() == data["addresses"]["SLIP10-Ed25519"]["addresses"]["The-Open-Network"]["name"]
+    assert TheOpenNetworkAddress.encode(
         public_key=data["addresses"]["SLIP10-Ed25519"]["public-key"]
-    ) == data["addresses"]["SLIP10-Ed25519"]["addresses"]["Ton"]["encode"]
+    ) == data["addresses"]["SLIP10-Ed25519"]["addresses"]["The-Open-Network"]["encode"]
 
-    assert TonAddress.decode(
-        address=data["addresses"]["SLIP10-Ed25519"]["addresses"]["Ton"]["encode"]
-    ) == data["addresses"]["SLIP10-Ed25519"]["addresses"]["Ton"]["decode"]
+    assert TheOpenNetworkAddress.decode(
+        address=data["addresses"]["SLIP10-Ed25519"]["addresses"]["The-Open-Network"]["encode"]
+    ) == data["addresses"]["SLIP10-Ed25519"]["addresses"]["The-Open-Network"]["decode"]
 
 
 def test_tezos_address(data):

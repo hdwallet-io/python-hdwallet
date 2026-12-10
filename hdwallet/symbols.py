@@ -378,6 +378,7 @@ SYS: str = "SYS"
 LUNA: str = "LUNA"
 # Tezos
 XTZ: str = "XTZ"
+TON: str = "TON"
 # Theta
 THETA: str = "THETA"
 # Thought AI
@@ -385,7 +386,6 @@ THT: str = "THT"
 # TOA Coin
 TOA: str = "TOA"
 # The Open Network
-TON: str = "TON"
 # Tron
 TRX: str = "TRX"
 # TWINS
@@ -619,10 +619,10 @@ __all__: List[str] = [
     "SYS",
     "LUNA",
     "XTZ",
+    "TON",
     "THETA",
     "THT",
     "TOA",
-    "TON",
     "TRX",
     "TWINS",
     "USC",

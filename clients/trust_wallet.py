@@ -6,7 +6,7 @@ import json
 
 from hdwallet.mnemonics import BIP39Mnemonic
 from hdwallet.cryptocurrencies import (
-    ICryptocurrency, Ton
+    ICryptocurrency, TheOpenNetwork
 )
 from hdwallet.hds import (
     IHD, BIP32HD
@@ -24,9 +24,9 @@ mnemonic: BIP39Mnemonic = BIP39Mnemonic(
 )
 
 standards: dict = {
-    "ton": {
+    "the_open_network": {
         "hd": BIP32HD,
-        "derivation": CustomDerivation(path=Ton.DEFAULT_PATH)  # m/44'/607'/0'
+        "derivation": CustomDerivation(path=TheOpenNetwork.DEFAULT_PATH)  # m/44'/607'/0'
     }
 }
 
@@ -37,10 +37,10 @@ print("Mnemonic:", mnemonic.mnemonic(), "\n")
 
 # TON, Trust Wallet uses the v4r2 wallet contract and shows its non-bounceable address
 ton_hdwallet: HDWallet = generate_trust_wallet_hdwallet(
-    cryptocurrency=Ton,
-    hd=standards["ton"]["hd"],
-    network=Ton.NETWORKS.MAINNET,
-    derivation=standards["ton"]["derivation"]
+    cryptocurrency=TheOpenNetwork,
+    hd=standards["the_open_network"]["hd"],
+    network=TheOpenNetwork.NETWORKS.MAINNET,
+    derivation=standards["the_open_network"]["derivation"]
 )
 print(f"{ton_hdwallet.cryptocurrency()} ({ton_hdwallet.symbol()}) wallet:", json.dumps(dict(
     path=ton_hdwallet.path(),

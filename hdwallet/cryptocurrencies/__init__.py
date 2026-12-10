@@ -197,10 +197,10 @@ from .sui import Sui
 from .syscoin import Syscoin
 from .terra import Terra
 from .tezos import Tezos
+from .theopennetwork import TheOpenNetwork
 from .theta import Theta
 from .thoughtai import ThoughtAI
 from .toacoin import TOACoin
-from .ton import Ton
 from .tron import Tron
 from .twins import TWINS
 from .ultimatesecurecash import UltimateSecureCash
@@ -416,10 +416,10 @@ class CRYPTOCURRENCIES:
         Syscoin.NAME: Syscoin,
         Terra.NAME: Terra,
         Tezos.NAME: Tezos,
+        TheOpenNetwork.NAME: TheOpenNetwork,
         Theta.NAME: Theta,
         ThoughtAI.NAME: ThoughtAI,
         TOACoin.NAME: TOACoin,
-        Ton.NAME: Ton,
         Tron.NAME: Tron,
         TWINS.NAME: TWINS,
         UltimateSecureCash.NAME: UltimateSecureCash,

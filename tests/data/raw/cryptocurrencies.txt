@@ -186,10 +186,10 @@ Sui                     SUI         784               mainnet                SLI
 Syscoin                 SYS         57                mainnet               SLIP10-Secp256k1
 Terra                   LUNA        330               mainnet               SLIP10-Secp256k1
 Tezos                   XTZ        1729               mainnet                SLIP10-Ed25519
+The-Open-Network        TON         607           mainnet, testnet           SLIP10-Ed25519
 Theta                  THETA        500               mainnet               SLIP10-Secp256k1
 Thought-AI              THT         502               mainnet               SLIP10-Secp256k1
 TOA-Coin                TOA         159               mainnet               SLIP10-Secp256k1
-Ton                     TON         607           mainnet, testnet           SLIP10-Ed25519
 Tron                    TRX         195               mainnet               SLIP10-Secp256k1
 TWINS                  TWINS        970           mainnet, testnet          SLIP10-Secp256k1
 Ultimate-Secure-Cash    USC         112               mainnet               SLIP10-Secp256k1

@@ -15,7 +15,7 @@ import binascii
 from ..eccs import (
     IPublicKey, SLIP10Ed25519PublicKey, validate_and_get_public_key
 )
-from ..cryptocurrencies import Ton
+from ..cryptocurrencies import TheOpenNetwork
 from ..crypto import xmodem_crc
 from ..utils import bytes_to_string
 from .iaddress import IAddress
@@ -52,10 +52,10 @@ def cell_hash(bits: str, refs: List[Tuple[bytes, int]] = ()) -> bytes:
     ).digest()
 
 
-class TonAddress(IAddress):
+class TheOpenNetworkAddress(IAddress):
 
-    workchain: int = Ton.PARAMS.WORKCHAIN
-    wallet_version: str = Ton.PARAMS.DEFAULT_WALLET_VERSION
+    workchain: int = TheOpenNetwork.PARAMS.WORKCHAIN
+    wallet_version: str = TheOpenNetwork.PARAMS.DEFAULT_WALLET_VERSION
 
     @staticmethod
     def name() -> str:
@@ -66,7 +66,7 @@ class TonAddress(IAddress):
         :rtype: str
         """
 
-        return "Ton"
+        return "The-Open-Network"
 
     @classmethod
     def account_id(
@@ -93,12 +93,12 @@ class TonAddress(IAddress):
         public_key_bits: str = format(int.from_bytes(public_key, "big"), "0256b")
 
         if wallet_version == "v4r2":
-            wallet_id: int = Ton.PARAMS.WALLET_ID + workchain
+            wallet_id: int = TheOpenNetwork.PARAMS.WALLET_ID + workchain
             # seqno, wallet_id, public_key, empty plugins dictionary
             data_bits: str = format(0, "032b") + format(wallet_id, "032b") + public_key_bits + "0"
         else:
             global_id: int = (
-                Ton.PARAMS.TESTNET_GLOBAL_ID if network_type == "testnet" else Ton.PARAMS.MAINNET_GLOBAL_ID
+                TheOpenNetwork.PARAMS.TESTNET_GLOBAL_ID if network_type == "testnet" else TheOpenNetwork.PARAMS.MAINNET_GLOBAL_ID
             )
             # Client context: 1 bit flag, workchain, wallet version 0 (v5r1) and subwallet number 0
             context: int = (1 << 31) | ((workchain & 0xff) << 23)
@@ -132,15 +132,15 @@ class TonAddress(IAddress):
         )
         wallet_version: str = kwargs.get("wallet_version") or cls.wallet_version
         bounceable: bool = kwargs.get("bounceable")
-        bounceable = Ton.PARAMS.DEFAULT_BOUNCEABLE if bounceable is None else bounceable
+        bounceable = TheOpenNetwork.PARAMS.DEFAULT_BOUNCEABLE if bounceable is None else bounceable
         network_type: str = kwargs.get("network_type") or "mainnet"
         workchain: int = kwargs.get("workchain", cls.workchain)
         if workchain not in [0, -1]:
             raise ValueError(f"Invalid workchain (expected: [0, -1], got: {workchain})")
 
-        tag: int = Ton.PARAMS.BOUNCEABLE_TAG if bounceable else Ton.PARAMS.NON_BOUNCEABLE_TAG
+        tag: int = TheOpenNetwork.PARAMS.BOUNCEABLE_TAG if bounceable else TheOpenNetwork.PARAMS.NON_BOUNCEABLE_TAG
         if network_type == "testnet":
-            tag |= Ton.PARAMS.TESTNET_FLAG
+            tag |= TheOpenNetwork.PARAMS.TESTNET_FLAG
         payload: bytes = bytes([tag, workchain & 0xff]) + cls.account_id(
             public_key=public_key.raw_compressed()[1:],
             wallet_version=wallet_version,
@@ -177,8 +177,8 @@ class TonAddress(IAddress):
             raise ValueError("Invalid checksum")
 
         tag: int = payload[0]
-        is_testnet: bool = bool(tag & Ton.PARAMS.TESTNET_FLAG)
-        if tag & ~Ton.PARAMS.TESTNET_FLAG not in [Ton.PARAMS.BOUNCEABLE_TAG, Ton.PARAMS.NON_BOUNCEABLE_TAG]:
+        is_testnet: bool = bool(tag & TheOpenNetwork.PARAMS.TESTNET_FLAG)
+        if tag & ~TheOpenNetwork.PARAMS.TESTNET_FLAG not in [TheOpenNetwork.PARAMS.BOUNCEABLE_TAG, TheOpenNetwork.PARAMS.NON_BOUNCEABLE_TAG]:
             raise ValueError(f"Invalid tag (got: {hex(tag)})")
         if is_testnet != (network_type == "testnet"):
             raise ValueError(f"Invalid network (expected: {network_type}, got: {'testnet' if is_testnet else 'mainnet'})")

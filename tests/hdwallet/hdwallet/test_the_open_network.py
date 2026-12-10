@@ -7,8 +7,8 @@
 import pytest
 
 from hdwallet import HDWallet
-from hdwallet.addresses.ton import TonAddress
-from hdwallet.cryptocurrencies import Ton
+from hdwallet.addresses.the_open_network import TheOpenNetworkAddress
+from hdwallet.cryptocurrencies import TheOpenNetwork
 from hdwallet.derivations import CustomDerivation
 from hdwallet.mnemonics import BIP39Mnemonic
 
@@ -29,12 +29,12 @@ SDK_ADDRESSES: list = [
 ]
 
 
-def test_ton_from_mnemonic():
+def test_the_open_network_from_mnemonic():
 
-    hdwallet: HDWallet = HDWallet(cryptocurrency=Ton).from_mnemonic(
+    hdwallet: HDWallet = HDWallet(cryptocurrency=TheOpenNetwork).from_mnemonic(
         mnemonic=BIP39Mnemonic(mnemonic=MNEMONIC)
     ).from_derivation(
-        derivation=CustomDerivation(path=Ton.DEFAULT_PATH)
+        derivation=CustomDerivation(path=TheOpenNetwork.DEFAULT_PATH)
     )
     assert hdwallet.hd() == "BIP32"
     assert hdwallet.path() == "m/44'/607'/0'"
@@ -48,12 +48,12 @@ def test_ton_from_mnemonic():
 
 
 @pytest.mark.parametrize("wallet_version, network, bounceable, address", SDK_ADDRESSES)
-def test_ton_address_sdk_vectors(wallet_version, network, bounceable, address):
+def test_the_open_network_address_sdk_vectors(wallet_version, network, bounceable, address):
 
-    assert TonAddress.encode(
+    assert TheOpenNetworkAddress.encode(
         PUBLIC_KEY, wallet_version=wallet_version, network_type=network, bounceable=bounceable
     ) == address
-    assert TonAddress.decode(address, network_type=network) == TonAddress.account_id(
+    assert TheOpenNetworkAddress.decode(address, network_type=network) == TheOpenNetworkAddress.account_id(
         public_key=bytes.fromhex(PUBLIC_KEY[2:]), wallet_version=wallet_version, workchain=0, network_type=network
     ).hex()
 
@@ -64,15 +64,15 @@ def test_ton_address_sdk_vectors(wallet_version, network, bounceable, address):
     ("UQAdGH9zh3uTnsckECChKLGOEmHbOqBJM6P3d2GPHhAtuzS2", "testnet", "network"),
     ("UQAdGH9zh3uTnsckECChKLGOEmHbOqBJM6P3d2GPHhAtuz", "mainnet", "length")
 ])
-def test_ton_address_decode_invalid(address, network, error):
+def test_the_open_network_address_decode_invalid(address, network, error):
 
     with pytest.raises(ValueError, match=error):
-        TonAddress.decode(address, network_type=network)
+        TheOpenNetworkAddress.decode(address, network_type=network)
 
 
-def test_ton_address_encode_invalid():
+def test_the_open_network_address_encode_invalid():
 
     with pytest.raises(ValueError, match="wallet version"):
-        TonAddress.encode(PUBLIC_KEY, wallet_version="v3r2")
+        TheOpenNetworkAddress.encode(PUBLIC_KEY, wallet_version="v3r2")
     with pytest.raises(ValueError, match="workchain"):
-        TonAddress.encode(PUBLIC_KEY, workchain=1)
+        TheOpenNetworkAddress.encode(PUBLIC_KEY, workchain=1)

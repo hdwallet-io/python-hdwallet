@@ -36,9 +36,9 @@ class Testnet(INetwork):
     })
 
 
-class Ton(ICryptocurrency):
+class TheOpenNetwork(ICryptocurrency):
 
-    NAME = "Ton"
+    NAME = "The-Open-Network"
     SYMBOL = "TON"
     INFO = Info({
         "SOURCE_CODE": "https://github.com/ton-blockchain/ton",
@@ -48,7 +48,7 @@ class Ton(ICryptocurrency):
         ]
     })
     ECC = SLIP10Ed25519ECC
-    COIN_TYPE = CoinTypes.Ton
+    COIN_TYPE = CoinTypes.TheOpenNetwork
     SUPPORT_BIP38 = False
     NETWORKS = Networks({
         "MAINNET": Mainnet, "TESTNET": Testnet
@@ -68,12 +68,12 @@ class Ton(ICryptocurrency):
     })
     DEFAULT_HD = HDS.BIP32
     # Path of TON wallets that use BIP39 mnemonics, such as Trust Wallet. It isn't applied
-    # automatically; derive it with CustomDerivation(path=Ton.DEFAULT_PATH) on the BIP32 HD.
+    # automatically; derive it with CustomDerivation(path=TheOpenNetwork.DEFAULT_PATH) on the BIP32 HD.
     DEFAULT_PATH = f"m/44'/{COIN_TYPE}'/0'"
     ADDRESSES = Addresses({
-        "TON": "Ton"
+        "THE_OPEN_NETWORK": "The-Open-Network"
     })
-    DEFAULT_ADDRESS = ADDRESSES.TON
+    DEFAULT_ADDRESS = ADDRESSES.THE_OPEN_NETWORK
     SEMANTICS = [
         "p2pkh"
     ]
