@@ -69,7 +69,7 @@ class Stellar(ICryptocurrency):
         "PRIVATE_KEY": "private_key",
         "PUBLIC_KEY": "public_key"
     })
-    DEFAULT_ADDRESS_TYPE = ADDRESS_TYPES.PRIVATE_KEY
+    DEFAULT_ADDRESS_TYPE = ADDRESS_TYPES.PUBLIC_KEY
     PARAMS = Params({
         "CHECKSUM_LENGTH": 2,
         "ADDRESS_TYPES": {

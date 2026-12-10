@@ -19,7 +19,7 @@
             },
             "Stellar": {
                 "name": "Stellar",
-                "encode": "SDIUNFSYH3URISDYMNNVK7KRLJICWBBWNAMN7Z3WK43XI22PK6LY2GKP",
+                "encode": "GDIUNFSYH3URISDYMNNVK7KRLJICWBBWNAMN7Z3WK43XI22PK6LY3CZQ",
                 "decode": "d14696583ee9144878635b557d515a502b04366818dfe7765737746b4f57978d"
             },
             "Tezos": {
