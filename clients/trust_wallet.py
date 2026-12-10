@@ -24,7 +24,7 @@ mnemonic: BIP39Mnemonic = BIP39Mnemonic(
 )
 
 standards: dict = {
-    "the_open_network": {
+    "ton": {
         "hd": BIP32HD,
         "derivation": CustomDerivation(path=TheOpenNetwork.DEFAULT_PATH)  # m/44'/607'/0'
     }
@@ -38,9 +38,9 @@ print("Mnemonic:", mnemonic.mnemonic(), "\n")
 # TON, Trust Wallet uses the v4r2 wallet contract and shows its non-bounceable address
 ton_hdwallet: HDWallet = generate_trust_wallet_hdwallet(
     cryptocurrency=TheOpenNetwork,
-    hd=standards["the_open_network"]["hd"],
+    hd=standards["ton"]["hd"],
     network=TheOpenNetwork.NETWORKS.MAINNET,
-    derivation=standards["the_open_network"]["derivation"]
+    derivation=standards["ton"]["derivation"]
 )
 print(f"{ton_hdwallet.cryptocurrency()} ({ton_hdwallet.symbol()}) wallet:", json.dumps(dict(
     path=ton_hdwallet.path(),
