@@ -30,6 +30,7 @@ def test_symbols():
 	assert BEET == "BEET"
 	assert BELA == "BELA"
 	assert BNB == "BNB"
+	assert BIS == "BIS"
 	assert BTDX == "BTDX"
 	assert BTC == "BTC"
 	assert BCA == "BCA"

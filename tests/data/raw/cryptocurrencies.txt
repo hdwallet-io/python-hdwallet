@@ -21,6 +21,7 @@ Bata                    BTA         89                mainnet               SLIP
 Beetle-Coin             BEET        800               mainnet               SLIP10-Secp256k1
 Bela-Coin               BELA        73                mainnet               SLIP10-Secp256k1
 Binance                 BNB         714               mainnet               SLIP10-Secp256k1
+Bismuth                 BIS         209           mainnet, testnet          SLIP10-Secp256k1
 Bit-Cloud               BTDX        218               mainnet               SLIP10-Secp256k1
 Bitcoin                 BTC          0       mainnet, testnet, regtest      SLIP10-Secp256k1
 Bitcoin-Atom            BCA         185               mainnet               SLIP10-Secp256k1

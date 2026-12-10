@@ -186,6 +186,14 @@ This library simplifies the process of generating a new HDWallet's for:
     - ``BIP44`` ``BIP32``
     - ❌
     - ``Cosmos`` ``Ethereum``
+  * - `Bismuth <https://github.com/bismuthfoundation/Bismuth>`_
+    - BIS
+    - 209
+    - ``mainnet`` ``testnet``
+    - SLIP10-Secp256k1
+    - ``BIP44`` ``BIP32``
+    - ✅
+    - ``P2PKH``
   * - `Bit-Cloud <https://github.com/LIMXTEC/Bitcloud>`_
     - BTDX
     - 218

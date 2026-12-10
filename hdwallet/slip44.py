@@ -28,6 +28,7 @@ class CoinTypes:  # https://github.com/satoshilabs/slips/blob/master/slip-0044.m
     BeetleCoin: int = 800
     BelaCoin: int = 73
     Binance: int = 714
+    Bismuth: int = 209
     BitCloud: int = 218
     Bitcoin: int = 0
     BitcoinAtom: int = 185

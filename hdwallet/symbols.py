@@ -48,6 +48,7 @@ BEET: str = "BEET"
 BELA: str = "BELA"
 # Binance
 BNB: str = "BNB"
+BIS: str = "BIS"
 # Bit Cloud
 BTDX: str = "BTDX"
 # Bitcoin
@@ -450,6 +451,7 @@ __all__: List[str] = [
     "BEET",
     "BELA",
     "BNB",
+    "BIS",
     "BTDX",
     "BTC",
     "BCA",
