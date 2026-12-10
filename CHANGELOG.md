@@ -1,11 +1,22 @@
 # Changelog
 
-## [v3.7.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.7.0) (2026-12-09)
+## [v3.7.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.7.0) (2026-12-10)
 
 [Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.6.1...v3.7.0)
 
+**New Cryptocurrencies:**
+
+| Name                                | Symbol | Coin Type |       Networks       |
+|:------------------------------------|:------:|:---------:|:--------------------:|
+| [Bismuth](https://bismuthcoin.org)  |  BIS   |    209    | `mainnet`, `testnet` |
+| [The-Open-Network](https://ton.org) |  TON   |    607    | `mainnet`, `testnet` |
+
 **New Additions:**
 
+- Add: Bismuth cryptocurrency with `Bis1` mainnet & `tBis` testnet P2PKH addresses. [@alias-bitsignal](https://github.com/alias-bitsignal)
+- Add: The-Open-Network cryptocurrency with `v4r2` & `v5r1` wallet addresses, bounceable and non-bounceable, on mainnet & testnet. [@itsm3abena](https://github.com/itsm3abena)
+- Add: Trust Wallet client example, which generates the Trust Wallet The-Open-Network wallet (`clients/trust_wallet.py`)
+- Add: test of hardened derivation from an xpublic key, which must raise an error. [@chenluyong](https://github.com/chenluyong)
 - Add: CashTokens token-aware CashAddr addresses for Bitcoin Cash, with `address_type="token"` (`bitcoincash:z...`). [@hantyrram](https://github.com/hantyrram)
 - Add: optional `coincurve` extra (`pip install hdwallet[coincurve]`); without it, the pure-Python `ecdsa` SLIP10-Secp256k1 backend is selected automatically
 - Add: `py.typed` marker, so type checkers treat `hdwallet` as a typed package. [@ketpatil77](https://github.com/ketpatil77)
@@ -40,12 +51,13 @@
 - Update: `pycryptodome` 3.20,<5 package. [@itzzdev09](https://github.com/itzzdev09)
 - Update: `coincurve` 20.0.0,<22 package, now an optional extra. [@Formator](https://github.com/Formator)
 - Update: `cbor2` 5.6.1,<7 package
-- Update: `bip38` 1.5.0,<2 cli package
+- Update: `bip38` 1.5.1,<2 cli package (adds Bismuth)
 - Update: `sphinx` 8.1.3,<10 & `furo` 2025.12.19 docs packages
 - Update: `pytest` 8.3.2,<10 tests package
 
 **Closed issues:**
 
+- [[#103](https://github.com/hdwallet-io/python-hdwallet/issues/103)] TON network support
 - [[#121](https://github.com/hdwallet-io/python-hdwallet/issues/121)] Missing py.typed
 - [[#126](https://github.com/hdwallet-io/python-hdwallet/issues/126)] Error decoding bchtest or bchreg addresses, no token support
 - [[#131](https://github.com/hdwallet-io/python-hdwallet/issues/131)] Make coincurve optional (not installable on Python 3.14)
