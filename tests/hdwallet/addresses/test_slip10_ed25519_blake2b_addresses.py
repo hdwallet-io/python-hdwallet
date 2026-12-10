@@ -23,3 +23,21 @@ def test_nano_address(data):
         address=data["addresses"]["SLIP10-Ed25519-Blake2b"]["addresses"]["Nano"]["encode"]
     ) == data["addresses"]["SLIP10-Ed25519-Blake2b"]["addresses"]["Nano"]["decode"]
 
+
+def test_nano_address_legacy_prefix(data):
+
+    address = data["addresses"]["SLIP10-Ed25519-Blake2b"]["addresses"]["Nano"]["encode"]
+    assert NanoAddress.decode(
+        address="xrb_" + address[len("nano_"):]
+    ) == data["addresses"]["SLIP10-Ed25519-Blake2b"]["addresses"]["Nano"]["decode"]
+
+
+def test_nano_address_nonzero_padding(data):
+
+    address = data["addresses"]["SLIP10-Ed25519-Blake2b"]["addresses"]["Nano"]["encode"]
+    assert address[len("nano_")] == "1"
+    # "4" keeps the low bit of "1" (so the key and checksum still match) but sets a padding bit
+    with pytest.raises(ValueError, match="Invalid padding"):
+        NanoAddress.decode(address="nano_4" + address[len("nano_") + 1:])
+    with pytest.raises(ValueError, match="Invalid padding"):
+        NanoAddress.decode(address="xrb_4" + address[len("nano_") + 1:])
