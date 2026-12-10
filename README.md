@@ -455,16 +455,27 @@ If you find this library valuable, you can support by donating to one of the add
 
 <table>
   <tr>
-    <td align="center" style="padding: 25px;"><img src="https://raw.githubusercontent.com/meherett/meherett.github.io/refs/heads/master/public/png/donations/bitcoin.png" alt="Bitcoin donation QR code" width="225"></td>
-    <td align="center" style="padding: 25px;"><img src="https://raw.githubusercontent.com/meherett/meherett.github.io/refs/heads/master/public/png/donations/evm.png" alt="EVM-Chains donation QR code" width="225"></td>
+    <td rowspan="3" align="center"><img src="https://raw.githubusercontent.com/meherett/meherett.github.io/refs/heads/master/public/png/donations/bitcoin.png" alt="Bitcoin donation QR code" width="110"></td>
+    <th align="left" width="420">Bitcoin & Bitcoin Cash</th>
   </tr>
   <tr>
-    <th align="center">Bitcoin</th>
-    <th align="center">EVM-Chains</th>
+    <td>1ERyccKLgR58BCgCBjB9Gc7SFCuCpNF2jd</td>
   </tr>
   <tr>
-    <td align="center">1ERyccKLgR58BCgCBjB9Gc7SFCuCpNF2jd</td>
-    <td align="center">0x95588Af254B66f766Ce79fCC2F3aA92A77C89f1c</td>
+    <td>BTC & BCH</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td rowspan="3" align="center"><img src="https://raw.githubusercontent.com/meherett/meherett.github.io/refs/heads/master/public/png/donations/evm.png" alt="EVM-Chains donation QR code" width="110"></td>
+    <th align="left" width="420">Ethereum, BNB Chain, Polygon, ...</th>
+  </tr>
+  <tr>
+    <td>0x95588Af254B66f766Ce79fCC2F3aA92A77C89f1c</td>
+  </tr>
+  <tr>
+    <td>ETH, BNB, POL, USDT, USDC, ...</td>
   </tr>
 </table>
 
