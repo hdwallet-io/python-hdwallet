@@ -1,6 +1,6 @@
 # Changelog
 
-## [v3.7.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.7.0) (2026-12-10)
+## [v3.7.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.7.0) (2026-12-11)
 
 [Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.6.1...v3.7.0)
 
@@ -35,7 +35,9 @@
 
 **Fix Bugs:**
 
-- Fix: `pip install hdwallet` failing on Python 3.14 while building coincurve
+- Fix: `pip install hdwallet` failing while building coincurve, on Python 3.14, on Windows without a C compiler and with Poetry
+- Fix: invalid Stellar addresses, which were encoded with the secret seed version byte (`S...`) instead of the account ID one (`G...`)
+- Fix: derivations deeper than 255, which created extended keys that couldn't be serialized; they now raise `DerivationError`
 - Fix: BitcoinCash address implementation
 - Fix: `XPublicKeyError` of `from_xpublic_key` in HDWallet
 - Fix: Electrum-V1 & V2 HD name check of address in HDWallet
@@ -57,7 +59,14 @@
 
 **Closed issues:**
 
+- [[#57](https://github.com/hdwallet-io/python-hdwallet/issues/57)] Create BitcoinCash from privatekey [bitcoincash:qr...]
+- [[#79](https://github.com/hdwallet-io/python-hdwallet/issues/79)] Generate public address for different account index using root public key
+- [[#87](https://github.com/hdwallet-io/python-hdwallet/issues/87)] Typing issue in get_semantic and downstream consequences
+- [[#92](https://github.com/hdwallet-io/python-hdwallet/issues/92)] cant generate p2wpkh address for Litecoin semantic is None
 - [[#103](https://github.com/hdwallet-io/python-hdwallet/issues/103)] TON network support
+- [[#113](https://github.com/hdwallet-io/python-hdwallet/issues/113)] error when installing in cmd windows
+- [[#114](https://github.com/hdwallet-io/python-hdwallet/issues/114)] Is it intentional to allow deriving keys with depth over 255 that cannot be dumped?
+- [[#116](https://github.com/hdwallet-io/python-hdwallet/issues/116)] Poetry install crash
 - [[#121](https://github.com/hdwallet-io/python-hdwallet/issues/121)] Missing py.typed
 - [[#126](https://github.com/hdwallet-io/python-hdwallet/issues/126)] Error decoding bchtest or bchreg addresses, no token support
 - [[#131](https://github.com/hdwallet-io/python-hdwallet/issues/131)] Make coincurve optional (not installable on Python 3.14)
