@@ -267,6 +267,10 @@ class CardanoHD(BIP32HD):
         :rtype: CardanoHD or None
         """
 
+        # BIP32 serializes the depth as a single byte, so extended keys can't be deeper than 255
+        if self._depth >= 255:
+            raise DerivationError("Derivation depth can't exceed 255")
+
         hmac_half_length: int = hashlib.sha512().digest_size // 2
 
         if self._cardano_type == Cardano.TYPES.BYRON_LEGACY:
