@@ -5,9 +5,14 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit
 
+import pytest
+
 from hdwallet import HDWallet
 from hdwallet.cryptocurrencies import CRYPTOCURRENCIES
-from hdwallet.derivations import DERIVATIONS
+from hdwallet.derivations import (
+    DERIVATIONS, CustomDerivation
+)
+from hdwallet.exceptions import DerivationError
 from hdwallet.hds import HDS
 from hdwallet.seeds import BIP39Seed
 
@@ -244,3 +249,33 @@ def test_bip32_from_xpublic_key_uncompressed(data):
         address=cryptocurrency.ADDRESSES.P2WSH_IN_P2SH,
         script_address_prefix=cryptocurrency.NETWORKS.MAINNET.SCRIPT_ADDRESS_PREFIX
     ) == dump["derivation"]["addresses"]["p2wsh_in_p2sh"]
+
+
+def test_bip32_from_xpublic_key_hardened_derivation(data):
+
+    # An xpublic key can't derive hardened indexes (BIP32), but derives the
+    # same non-hardened public keys as its xprivate key
+    _data: dict = data["hdwallet"]["BIP32"]["compressed"]
+    cryptocurrency = CRYPTOCURRENCIES.cryptocurrency(_data["cryptocurrency"])
+
+    def hdwallet() -> HDWallet:
+        return HDWallet(
+            cryptocurrency=cryptocurrency, hd=HDS.hd(_data["hd"]), network=_data["network"]
+        )
+
+    with pytest.raises(DerivationError, match="Hardened derivation path is invalid for xpublic key"):
+        hdwallet().from_xpublic_key(xpublic_key=_data["root_xpublic_key"]).from_derivation(
+            derivation=CustomDerivation(path="m/0'/0")
+        )
+
+    xpublic_hdwallet: HDWallet = hdwallet().from_xpublic_key(
+        xpublic_key=_data["root_xpublic_key"]
+    ).from_derivation(derivation=CustomDerivation(path="m/0/1"))
+    xprivate_hdwallet: HDWallet = hdwallet().from_xprivate_key(
+        xprivate_key=_data["root_xprivate_key"]
+    ).from_derivation(derivation=CustomDerivation(path="m/0/1"))
+
+    assert xpublic_hdwallet.xprivate_key() is None
+    assert xpublic_hdwallet.public_key() == xprivate_hdwallet.public_key()
+    assert xpublic_hdwallet.xpublic_key() == xprivate_hdwallet.xpublic_key()
+    assert xpublic_hdwallet.address() == xprivate_hdwallet.address()
