@@ -27,6 +27,11 @@
                 "encode": "tz1PBvuXpgELdV3JuNYwbd5DXHWvrj9gS5JJ",
                 "decode": "26f0dbb538759db4e8256a6f11ba88ec9c214f11"
             },
+            "Ton": {
+                "name": "Ton",
+                "encode": "UQAdGH9zh3uTnsckECChKLGOEmHbOqBJM6P3d2GPHhAtuzS2",
+                "decode": "1d187f73877b939ec7241020a128b18e1261db3aa04933a3f777618f1e102dbb"
+            },
             "Sui": {
                 "name": "Sui",
                 "encode": "0xdff86ae2063acd23c139b94598d8b4b7347bd9794c301bbaeeea12fe6b330178",

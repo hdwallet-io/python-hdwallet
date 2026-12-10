@@ -1530,6 +1530,14 @@ This library simplifies the process of generating a new HDWallet's for:
     - ``BIP44`` ``BIP32``
     - ✅
     - ``P2PKH`` ``P2SH``
+  * - `Ton <https://github.com/ton-blockchain/ton>`_
+    - TON
+    - 607
+    - ``mainnet`` ``testnet``
+    - SLIP10-Ed25519
+    - ``BIP44`` ``BIP32``
+    - ❌
+    - ``Ton``
   * - `Tron <https://github.com/tronprotocol/java-tron>`_
     - TRX
     - 195

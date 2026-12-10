@@ -198,6 +198,7 @@ def test_symbols():
 	assert THETA == "THETA"
 	assert THT == "THT"
 	assert TOA == "TOA"
+	assert TON == "TON"
 	assert TRX == "TRX"
 	assert TWINS == "TWINS"
 	assert USC == "USC"

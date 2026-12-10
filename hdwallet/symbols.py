@@ -48,6 +48,7 @@ BEET: str = "BEET"
 BELA: str = "BELA"
 # Binance
 BNB: str = "BNB"
+# Bismuth
 BIS: str = "BIS"
 # Bit Cloud
 BTDX: str = "BTDX"
@@ -383,6 +384,8 @@ THETA: str = "THETA"
 THT: str = "THT"
 # TOA Coin
 TOA: str = "TOA"
+# The Open Network
+TON: str = "TON"
 # Tron
 TRX: str = "TRX"
 # TWINS
@@ -619,6 +622,7 @@ __all__: List[str] = [
     "THETA",
     "THT",
     "TOA",
+    "TON",
     "TRX",
     "TWINS",
     "USC",
