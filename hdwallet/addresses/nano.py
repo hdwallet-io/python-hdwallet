@@ -25,6 +25,7 @@ from .iaddress import IAddress
 class NanoAddress(IAddress):
 
     address_prefix: str = Nano.PARAMS.ADDRESS_PREFIX
+    legacy_address_prefix: str = Nano.PARAMS.LEGACY_ADDRESS_PREFIX
     alphabet: str = Nano.PARAMS.ALPHABET
     payload_padding_decoded: bytes = Nano.PARAMS.PAYLOAD_PADDING_DECODED
     payload_padding_encoded: str = Nano.PARAMS.PAYLOAD_PADDING_ENCODED
@@ -83,10 +84,14 @@ class NanoAddress(IAddress):
         :rtype: str
         """
 
-        prefix_got: str = address[:len(cls.address_prefix)]
-        if cls.address_prefix != prefix_got:
-            raise ValueError(f"Invalid prefix (expected: {cls.address_prefix}, got: {prefix_got})")
-        address_no_prefix: str = address[len(cls.address_prefix):]
+        # The legacy "xrb_" prefix is still accepted by the Nano node for the same accounts
+        if address.startswith(cls.legacy_address_prefix):
+            address_no_prefix: str = address[len(cls.legacy_address_prefix):]
+        else:
+            prefix_got: str = address[:len(cls.address_prefix)]
+            if cls.address_prefix != prefix_got:
+                raise ValueError(f"Invalid prefix (expected: {cls.address_prefix}, got: {prefix_got})")
+            address_no_prefix: str = address[len(cls.address_prefix):]
 
         address_decode: bytes = get_bytes(decode(
             cls.payload_padding_encoded + address_no_prefix, custom_alphabet=cls.alphabet
@@ -97,6 +102,11 @@ class NanoAddress(IAddress):
         )
         if len(address_decode) != expected_length:
             raise ValueError(f"Invalid length (expected: {expected_length}, got: {len(address_decode)})")
+
+        # The first character only carries 1 bit of the public key; its 4 high bits must be zero
+        padding_got: bytes = address_decode[:len(cls.payload_padding_decoded)]
+        if padding_got != cls.payload_padding_decoded:
+            raise ValueError(f"Invalid padding (expected: {bytes_to_string(cls.payload_padding_decoded)}, got: {bytes_to_string(padding_got)})")
 
         checksum: bytes = address_decode[len(cls.payload_padding_decoded):][-1 * 5:]
         public_key: bytes = address_decode[len(cls.payload_padding_decoded):][:-1 * 5]
