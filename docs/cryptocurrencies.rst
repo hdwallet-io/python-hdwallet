@@ -225,7 +225,7 @@ This library simplifies the process of generating a new HDWallet's for:
     - SLIP10-Secp256k1
     - ``BIP44`` ``BIP32``
     - ❌
-    - ``P2PKH`` ``P2SH`` ``P2WPKH`` ``P2WPKH-In-P2SH`` ``P2WSH`` ``P2WSH-In-P2SH``
+    - ``BitcoinCash`` ``P2PKH`` ``P2SH``
   * - `Bitcoin-Cash-SLP <https://github.com/bitcoincashorg/bitcoincash.org>`_
     - SLP
     - 145
@@ -233,7 +233,7 @@ This library simplifies the process of generating a new HDWallet's for:
     - SLIP10-Secp256k1
     - ``BIP44`` ``BIP32``
     - ❌
-    - ``P2PKH`` ``P2SH`` ``P2WPKH`` ``P2WPKH-In-P2SH`` ``P2WSH`` ``P2WSH-In-P2SH``
+    - ``BitcoinCash`` ``P2PKH`` ``P2SH``
   * - `Bitcoin-Gold <https://github.com/BTCGPU/BTCGPU>`_
     - BTG
     - 156
@@ -521,7 +521,7 @@ This library simplifies the process of generating a new HDWallet's for:
     - SLIP10-Secp256k1
     - ``BIP44`` ``BIP32``
     - ❌
-    - ``P2PKH`` ``P2SH`` ``P2WPKH`` ``P2WPKH-In-P2SH`` ``P2WSH`` ``P2WSH-In-P2SH``
+    - ``BitcoinCash`` ``P2PKH`` ``P2SH``
   * - `E-coin <https://github.com/ecoinclub/ecoin>`_
     - ECN
     - 115
