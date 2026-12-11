@@ -67,6 +67,7 @@ class Nano(ICryptocurrency):
     DEFAULT_SEMANTIC = "p2pkh"
     PARAMS = Params({
         "ADDRESS_PREFIX": "nano_",
+        "LEGACY_ADDRESS_PREFIX": "xrb_",
         "ALPHABET": "13456789abcdefghijkmnopqrstuwxyz",
         "PAYLOAD_PADDING_DECODED": b"\x00\x00\x00",
         "PAYLOAD_PADDING_ENCODED": "1111"

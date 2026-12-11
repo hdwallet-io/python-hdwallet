@@ -25,7 +25,7 @@ from .iaddress import IAddress
 class NanoAddress(IAddress):
 
     address_prefix: str = Nano.PARAMS.ADDRESS_PREFIX
-    legacy_address_prefix: str = "xrb_"
+    legacy_address_prefix: str = Nano.PARAMS.LEGACY_ADDRESS_PREFIX
     alphabet: str = Nano.PARAMS.ALPHABET
     payload_padding_decoded: bytes = Nano.PARAMS.PAYLOAD_PADDING_DECODED
     payload_padding_encoded: str = Nano.PARAMS.PAYLOAD_PADDING_ENCODED
