@@ -49,7 +49,12 @@ def test_bip39_mnemonics(data):
 
             mnemonic = BIP39Mnemonic.from_words(words=__["words"], language=language)
             assert len(mnemonic.split()) == __["words"]
-            assert BIP39Mnemonic(mnemonic=mnemonic).language().lower() == language
+            # Random mnemonics can be valid in more than one wordlist (e.g. chinese-simplified and
+            # chinese-traditional), so check the words against the requested language's wordlist
+            # instead of the detected language; the fixed mnemonics below check language detection
+            assert BIP39Mnemonic.is_valid(mnemonic=mnemonic)
+            words_list: set = set(BIP39Mnemonic.normalize(BIP39Mnemonic.get_words_list_by_language(language=language)))
+            assert all(word in words_list for word in BIP39Mnemonic.normalize(mnemonic))
 
             assert BIP39Mnemonic.from_entropy(entropy=__["entropy"], language=language) == __["languages"][language]
             assert BIP39Mnemonic.decode(mnemonic=__["languages"][language]) == __["entropy"]
