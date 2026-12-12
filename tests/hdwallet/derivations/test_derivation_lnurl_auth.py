@@ -29,6 +29,13 @@ def test_lnurl_auth_derivation(data):
     assert derivation.depth() == _data["default"]["depth"]
     assert LNURLAuthDerivation.hashing_key_path() == _data["default"]["path"]
 
+    # Test vector of the LUD-05 specification
+    derivation = LNURLAuthDerivation(
+        hashing_key=_data["lud-05"]["hashing-key"], domain=_data["lud-05"]["domain"]
+    )
+    assert derivation.indexes()[1:] == _data["lud-05"]["path-suffix"]
+    assert derivation.path() == _data["lud-05"]["path"]
+
     for _from in _data["from"]:
 
         derivation = LNURLAuthDerivation(

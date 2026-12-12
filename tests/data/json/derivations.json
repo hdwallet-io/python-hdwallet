@@ -154,6 +154,17 @@
             ],
             "depth": 2
         },
+        "lud-05": {
+            "domain": "site.com",
+            "hashing-key": "7d417a6a5e9a6a4a879aeaba11a11838764c8fa2b959c242d43dea682b3e409b",
+            "path-suffix": [
+                1588488367,
+                2659270754,
+                38110259,
+                4136336762
+            ],
+            "path": "m/138'/1588488367/511787106'/38110259/1988853114'"
+        },
         "seed": "000102030405060708090a0b0c0d0e0f",
         "hashing-key": "68febe924cddfedcbbbcf2e82e6c37cbd462630e13abc4a77255d23432d8cb18",
         "from": [
