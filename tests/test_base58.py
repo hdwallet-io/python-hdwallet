@@ -45,6 +45,20 @@ def test_base58():
     assert eth_check == eth
 
 
+def test_base58_invalid_characters():
+
+    # Characters outside the Base58 alphabet (0, O, I, l, ...) must be rejected
+    for invalid in ["0", "O", "I", "l", "111233QC0", "2O"]:
+        with pytest.raises(ValueError, match="Invalid Base58 character"):
+            decode(invalid)
+
+    # "...Gz..." and "...H0..." used to decode to the same value, so a string
+    # containing the non Base58 character "0" passed the checksum check
+    forged_encoded_raw: str = ENCODED_RAW.replace("xpub6Gz", "xpub6H0", 1)
+    with pytest.raises(ValueError, match="Invalid Base58 character '0'"):
+        check_decode(enc=forged_encoded_raw)
+
+
 def test_keccak():
     """Keccak 256 hash is required by several crypto algorithms.  Ensure our hash implementations
     are correct.
