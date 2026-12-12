@@ -1,5 +1,21 @@
 # Changelog
 
+## [v3.7.1](https://github.com/hdwallet-io/python-hdwallet/tree/v3.7.1) (2026-12-12)
+
+[Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.7.0...v3.7.1)
+
+**Fix Bugs:**
+
+- Fix: Base58 decode of characters outside the alphabet (`0`, `O`, `I`, `l`, ...), which were read as the digit -1, so a Base58Check string with an invalid character could still pass the checksum. [@dhyabi2](https://github.com/dhyabi2)
+- Fix: Nano address decode, which accepts the legacy `xrb_` prefix and rejects nonzero padding bits, like the Nano node. [@dhyabi2](https://github.com/dhyabi2)
+- Fix: random BIP39 mnemonic language test, which failed when a mnemonic was valid in more than one wordlist
+- Fix: Bitcoin Cash, Bitcoin-Cash-SLP & eCash addresses in the documentation, and the missing BitcoinCash & The-Open-Network addresses in the README & documentation
+
+**Merged pull requests:**
+
+- [[#134](https://github.com/hdwallet-io/python-hdwallet/pull/134)] Nano address decode: accept legacy xrb_ prefix, reject nonzero padding bits
+- [[#136](https://github.com/hdwallet-io/python-hdwallet/pull/136)] Fix: Base58 decode rejects characters outside the alphabet
+
 ## [v3.7.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.7.0) (2026-12-11)
 
 [Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.6.1...v3.7.0)
