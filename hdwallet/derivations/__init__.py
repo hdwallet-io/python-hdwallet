@@ -22,6 +22,7 @@ from .custom import CustomDerivation
 from .electrum import ElectrumDerivation
 from .monero import MoneroDerivation
 from .hdw import HDWDerivation
+from .lnurl_auth import LNURLAuthDerivation
 from .iderivation import IDerivation
 
 
@@ -34,27 +35,29 @@ class DERIVATIONS:
 
     Here are available entropy names and classes:
 
-    +--------------+-------------------------------------------------------------+
-    | Name         | Class                                                       |
-    +==============+=============================================================+
-    | BIP44        | :class:`hdwallet.derivations.bip44.BIP44Derivation`         |
-    +--------------+-------------------------------------------------------------+
-    | BIP49        | :class:`hdwallet.derivations.bip49.BIP49Derivation`         |
-    +--------------+-------------------------------------------------------------+
-    | BIP84        | :class:`hdwallet.derivations.bip84.BIP84Derivation`         |
-    +--------------+-------------------------------------------------------------+
-    | BIP86        | :class:`hdwallet.derivations.bip86.BIP86Derivation`         |
-    +--------------+-------------------------------------------------------------+
-    | CIP1852      | :class:`hdwallet.derivations.cip1852.CIP1852Derivation`     |
-    +--------------+-------------------------------------------------------------+
-    | Custom       | :class:`hdwallet.derivations.custom.CustomDerivation`       |
-    +--------------+-------------------------------------------------------------+
-    | Electrum     | :class:`hdwallet.derivations.electrum.ElectrumDerivation`   |
-    +--------------+-------------------------------------------------------------+
-    | Monero       | :class:`hdwallet.derivations.monero.MoneroDerivation`       |
-    +--------------+-------------------------------------------------------------+
-    | HDW          | :class:`hdwallet.derivations.hdw.HDWDerivation`             |
-    +--------------+-------------------------------------------------------------+
+    +--------------+--------------------------------------------------------------+
+    | Name         | Class                                                        |
+    +==============+==============================================================+
+    | BIP44        | :class:`hdwallet.derivations.bip44.BIP44Derivation`          |
+    +--------------+--------------------------------------------------------------+
+    | BIP49        | :class:`hdwallet.derivations.bip49.BIP49Derivation`          |
+    +--------------+--------------------------------------------------------------+
+    | BIP84        | :class:`hdwallet.derivations.bip84.BIP84Derivation`          |
+    +--------------+--------------------------------------------------------------+
+    | BIP86        | :class:`hdwallet.derivations.bip86.BIP86Derivation`          |
+    +--------------+--------------------------------------------------------------+
+    | CIP1852      | :class:`hdwallet.derivations.cip1852.CIP1852Derivation`      |
+    +--------------+--------------------------------------------------------------+
+    | Custom       | :class:`hdwallet.derivations.custom.CustomDerivation`        |
+    +--------------+--------------------------------------------------------------+
+    | Electrum     | :class:`hdwallet.derivations.electrum.ElectrumDerivation`    |
+    +--------------+--------------------------------------------------------------+
+    | Monero       | :class:`hdwallet.derivations.monero.MoneroDerivation`        |
+    +--------------+--------------------------------------------------------------+
+    | HDW          | :class:`hdwallet.derivations.hdw.HDWDerivation`              |
+    +--------------+--------------------------------------------------------------+
+    | LNURL-Auth   | :class:`hdwallet.derivations.lnurl_auth.LNURLAuthDerivation` |
+    +--------------+--------------------------------------------------------------+
     """
 
     dictionary: Dict[str, Type[IDerivation]] = {
@@ -66,7 +69,8 @@ class DERIVATIONS:
         CustomDerivation.name(): CustomDerivation,
         ElectrumDerivation.name(): ElectrumDerivation,
         MoneroDerivation.name(): MoneroDerivation,
-        HDWDerivation.name(): HDWDerivation
+        HDWDerivation.name(): HDWDerivation,
+        LNURLAuthDerivation.name(): LNURLAuthDerivation
     }
 
     @classmethod

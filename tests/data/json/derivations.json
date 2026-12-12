@@ -142,5 +142,74 @@
             "address": 5,
             "path": "m/1'/5/5"
         }
+    },
+    "LNURL-Auth": {
+        "default": {
+            "name": "LNURL-Auth",
+            "purpose": 138,
+            "path": "m/138'/0",
+            "indexes": [
+                2147483786,
+                0
+            ],
+            "depth": 2
+        },
+        "lud-05": {
+            "domain": "site.com",
+            "hashing-key": "7d417a6a5e9a6a4a879aeaba11a11838764c8fa2b959c242d43dea682b3e409b",
+            "path-suffix": [
+                1588488367,
+                2659270754,
+                38110259,
+                4136336762
+            ],
+            "path": "m/138'/1588488367/511787106'/38110259/1988853114'"
+        },
+        "seed": "000102030405060708090a0b0c0d0e0f",
+        "hashing-key": "68febe924cddfedcbbbcf2e82e6c37cbd462630e13abc4a77255d23432d8cb18",
+        "from": [
+            {
+                "domain": "site.com",
+                "path": "m/138'/79655297'/2016792201/271330487/1364589443'",
+                "indexes": [
+                    2147483786,
+                    2227138945,
+                    2016792201,
+                    271330487,
+                    3512073091
+                ],
+                "depth": 5,
+                "private-key": "472d46801cf24027f1bc52cdcc606b53f3b519bd9d3df28e844e978e2f4b9d23",
+                "public-key": "0202c2f917944d813fe4d10c90e274eed6e505b59e5d04c93f43606c68d6095b4c"
+            },
+            {
+                "domain": "x.y.z.com",
+                "path": "m/138'/39766757'/1659577840/437008832/1099107672'",
+                "indexes": [
+                    2147483786,
+                    2187250405,
+                    1659577840,
+                    437008832,
+                    3246591320
+                ],
+                "depth": 5,
+                "private-key": "40020cc76ed46d4b888969ff284a31281aec15328bb1e067af0877933db30f19",
+                "public-key": "02d4cf9c663940cff9b677d55deb9201d73b0f5b6ef53cc99ded5f1ae419b71b2d"
+            },
+            {
+                "domain": "lnurl.fiatjaf.com",
+                "path": "m/138'/2065594378'/419202405/1379130842/1069395821",
+                "indexes": [
+                    2147483786,
+                    4213078026,
+                    419202405,
+                    1379130842,
+                    1069395821
+                ],
+                "depth": 5,
+                "private-key": "7d2ceb839216b41451712e852e00c34e510900ca736dedc2eefbbfc66578072a",
+                "public-key": "032015210fa6fbd02a3ee7a9cadf391ad0af98246a43b7aac1f068df1c549c1210"
+            }
+        ]
     }
 }
