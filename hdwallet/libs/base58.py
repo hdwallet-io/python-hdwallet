@@ -65,10 +65,14 @@ def decode(data, alphabet=__base58_alphabet):
     if bytes != str:
         data = bytes(data, "ascii")
 
+    alphabet_bytes = alphabet.encode("utf-8")
     val = 0
     prefix = 0
     for c in data:
-        val = (val * len(alphabet)) + alphabet.encode("utf-8").find(c)
+        index = alphabet_bytes.find(c)
+        if index == -1:
+            raise ValueError(f"Invalid Base58 character {chr(c)!r}")
+        val = (val * len(alphabet)) + index
         if val == 0:
             prefix += 1
 
