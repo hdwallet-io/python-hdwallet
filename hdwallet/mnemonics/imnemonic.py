@@ -70,7 +70,7 @@ class IMnemonic(ABC):
         :rtype: str
         """
 
-        raise NotImplemented
+        raise NotImplementedError
 
     def language(self) -> str:
         """
