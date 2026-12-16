@@ -7,9 +7,9 @@ Derivations
 
 >>> from hdwallet.derivations import DERIVATIONS
 >>> DERIVATIONS.names()
-['BIP44', 'BIP49', 'BIP84', 'BIP86', 'CIP1852', 'Custom', 'Electrum', 'Monero']
+['BIP44', 'BIP49', 'BIP84', 'BIP86', 'CIP1852', 'Custom', 'Electrum', 'Monero', 'HDW', 'LNURL-Auth']
 >>> DERIVATIONS.classes()
-[<class 'hdwallet.derivations.bip44.BIP44Derivation'>, <class 'hdwallet.derivations.bip49.BIP49Derivation'>, <class 'hdwallet.derivations.bip84.BIP84Derivation'>, <class 'hdwallet.derivations.bip86.BIP86Derivation'>, <class 'hdwallet.derivations.cip1852.CIP1852Derivation'>, <class 'hdwallet.derivations.custom.CustomDerivation'>, <class 'hdwallet.derivations.electrum.ElectrumDerivation'>, <class 'hdwallet.derivations.monero.MoneroDerivation'>]
+[<class 'hdwallet.derivations.bip44.BIP44Derivation'>, <class 'hdwallet.derivations.bip49.BIP49Derivation'>, <class 'hdwallet.derivations.bip84.BIP84Derivation'>, <class 'hdwallet.derivations.bip86.BIP86Derivation'>, <class 'hdwallet.derivations.cip1852.CIP1852Derivation'>, <class 'hdwallet.derivations.custom.CustomDerivation'>, <class 'hdwallet.derivations.electrum.ElectrumDerivation'>, <class 'hdwallet.derivations.monero.MoneroDerivation'>, <class 'hdwallet.derivations.hdw.HDWDerivation'>, <class 'hdwallet.derivations.lnurl_auth.LNURLAuthDerivation'>]
 >>> DERIVATIONS.derivation(name="BIP44")
 <class 'hdwallet.derivations.bip44.BIP44Derivation'>
 >>> DERIVATIONS.is_derivation(name="BIP44")
@@ -274,3 +274,34 @@ True
 'SLIP10-Ed25519-Monero'
 >>> hdw_derivation.address()
 0
+
+.. autoclass:: hdwallet.derivations.lnurl_auth.LNURLAuthDerivation
+    :members:
+
+>>> from hdwallet import HDWallet
+>>> from hdwallet.cryptocurrencies import Bitcoin
+>>> from hdwallet.hds import BIP32HD
+>>> from hdwallet.seeds import BIP39Seed
+>>> from hdwallet.derivations.lnurl_auth import LNURLAuthDerivation
+>>> LNURLAuthDerivation.name()
+'LNURL-Auth'
+>>> lnurl_auth_derivation: LNURLAuthDerivation = LNURLAuthDerivation()
+>>> lnurl_auth_derivation.path()
+"m/138'/0"
+>>> hdwallet: HDWallet = HDWallet(cryptocurrency=Bitcoin, hd=BIP32HD)
+>>> hdwallet.from_seed(seed=BIP39Seed(seed="000102030405060708090a0b0c0d0e0f"))
+<hdwallet.hdwallet.HDWallet object at 0x000002060AFB2130>
+>>> hdwallet.from_derivation(derivation=lnurl_auth_derivation)
+<hdwallet.hdwallet.HDWallet object at 0x000002060AFB2130>
+>>> hashing_key: str = hdwallet.private_key()
+>>> hashing_key
+'68febe924cddfedcbbbcf2e82e6c37cbd462630e13abc4a77255d23432d8cb18'
+>>> lnurl_auth_derivation: LNURLAuthDerivation = LNURLAuthDerivation(hashing_key=hashing_key, domain="site.com")
+>>> lnurl_auth_derivation.path()
+"m/138'/79655297'/2016792201/271330487/1364589443'"
+>>> lnurl_auth_derivation.indexes()
+[2147483786, 2227138945, 2016792201, 271330487, 3512073091]
+>>> hdwallet.update_derivation(derivation=lnurl_auth_derivation)
+<hdwallet.hdwallet.HDWallet object at 0x000002060AFB2130>
+>>> hdwallet.public_key()
+'0202c2f917944d813fe4d10c90e274eed6e505b59e5d04c93f43606c68d6095b4c'
