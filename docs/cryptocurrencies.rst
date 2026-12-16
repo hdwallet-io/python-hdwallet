@@ -949,11 +949,11 @@ This library simplifies the process of generating a new HDWallet's for:
   * - `Mazacoin <https://github.com/MazaCoin/maza>`_
     - MZC
     - 13
-    - ``mainnet``
+    - ``mainnet`` ``testnet``
     - SLIP10-Secp256k1
-    - ``BIP44`` ``BIP32``
+    - ``BIP84``, ``BIP44`` ``BIP32``
     - ✅
-    - ``P2PKH`` ``P2SH``
+    - ``P2PKH`` ``P2SH`` ``P2WPKH`` ``P2WPKH-In-P2SH`` ``P2WSH`` ``P2WSH-In-P2SH``
   * - `Megacoin <https://github.com/LIMXTEC/Megacoin>`_
     - MEC
     - 217
