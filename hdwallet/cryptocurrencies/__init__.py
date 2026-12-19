@@ -201,6 +201,7 @@ from .theopennetwork import TheOpenNetwork
 from .theta import Theta
 from .thoughtai import ThoughtAI
 from .toacoin import TOACoin
+from .triangles import Triangles
 from .tron import Tron
 from .twins import TWINS
 from .ultimatesecurecash import UltimateSecureCash
@@ -420,6 +421,7 @@ class CRYPTOCURRENCIES:
         Theta.NAME: Theta,
         ThoughtAI.NAME: ThoughtAI,
         TOACoin.NAME: TOACoin,
+        Triangles.NAME: Triangles,
         Tron.NAME: Tron,
         TWINS.NAME: TWINS,
         UltimateSecureCash.NAME: UltimateSecureCash,
