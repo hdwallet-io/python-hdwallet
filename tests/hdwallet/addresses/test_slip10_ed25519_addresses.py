@@ -13,6 +13,7 @@ from hdwallet.addresses.algorand import AlgorandAddress
 from hdwallet.addresses.aptos import AptosAddress
 from hdwallet.addresses.multiversx import MultiversXAddress
 from hdwallet.addresses.near import NearAddress
+from hdwallet.addresses.polkadot import PolkadotAddress
 from hdwallet.addresses.solana import SolanaAddress
 from hdwallet.addresses.stellar import StellarAddress
 from hdwallet.addresses.the_open_network import TheOpenNetworkAddress
@@ -42,6 +43,18 @@ def test_multiversx_address(data):
     assert MultiversXAddress.decode(
         address=data["addresses"]["SLIP10-Ed25519"]["addresses"]["MultiversX"]["encode"]
     ) == data["addresses"]["SLIP10-Ed25519"]["addresses"]["MultiversX"]["decode"]
+
+
+def test_polkadot_address(data):
+
+    assert PolkadotAddress.name() == data["addresses"]["SLIP10-Ed25519"]["addresses"]["Polkadot"]["name"]
+    assert PolkadotAddress.encode(
+        public_key=data["addresses"]["SLIP10-Ed25519"]["public-key"]
+    ) == data["addresses"]["SLIP10-Ed25519"]["addresses"]["Polkadot"]["encode"]
+
+    assert PolkadotAddress.decode(
+        address=data["addresses"]["SLIP10-Ed25519"]["addresses"]["Polkadot"]["encode"]
+    ) == data["addresses"]["SLIP10-Ed25519"]["addresses"]["Polkadot"]["decode"]
 
 
 def test_solana_address(data):

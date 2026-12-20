@@ -1250,6 +1250,14 @@ This library simplifies the process of generating a new HDWallet's for:
     - ``BIP32``, ``BIP44``
     - ✅
     - ``P2PKH``, ``P2SH``
+  * - `Polkadot <https://github.com/paritytech/polkadot-sdk>`_
+    - DOT
+    - 354
+    - ``mainnet``
+    - SLIP10-Ed25519
+    - ``BIP32``
+    - ❌
+    - ``Polkadot``
   * - `Polygon <https://github.com/maticnetwork/whitepaper>`_
     - MATIC
     - 60

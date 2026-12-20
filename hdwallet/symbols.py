@@ -314,6 +314,8 @@ PI: str = "PI"
 PINK: str = "PINK"
 # Pivx
 PIVX: str = "PIVX"
+# Polkadot
+DOT: str = "DOT"
 # Polygon
 MATIC: str = "MATIC"
 # PoSW Coin
@@ -587,6 +589,7 @@ __all__: List[str] = [
     "PI",
     "PINK",
     "PIVX",
+    "DOT",
     "MATIC",
     "POSW",
     "POT",
