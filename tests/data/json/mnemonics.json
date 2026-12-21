@@ -125,8 +125,8 @@
             "mnemonic-types": {
                 "standard": {
                     "chinese-simplified": {
-                        "mnemonic": "凭 八 响 帐 乙 牢 碗 头 术 透 德 砖",
-                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aa685"
+                        "mnemonic": "咱 八 响 帐 乙 牢 碗 头 术 透 德 砖",
+                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aa574"
                     },
                     "english": {
                         "mnemonic": "artefact click cross until gentle sound stay box cattle lounge dirt senior",
@@ -137,14 +137,14 @@
                         "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aa6c6"
                     },
                     "spanish": {
-                        "mnemonic": "poema captar clima treinta ganar saber semana bache bufón lugar cutis recreo",
-                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aa5ba"
+                        "mnemonic": "pasar captar clima treinta ganar saber semana bache bufón lugar cutis recreo",
+                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aa561"
                     }
                 },
                 "segwit": {
                     "chinese-simplified": {
-                        "mnemonic": "纠 八 响 帐 乙 牢 碗 头 术 透 德 砖",
-                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aa649"
+                        "mnemonic": "商 离 响 帐 乙 牢 碗 头 术 透 德 砖",
+                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aa98b"
                     },
                     "english": {
                         "mnemonic": "merit cliff cross until gentle sound stay box cattle lounge dirt senior",
@@ -155,14 +155,14 @@
                         "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aaa97"
                     },
                     "spanish": {
-                        "mnemonic": "fiebre carga clima treinta ganar saber semana bache bufón lugar cutis recreo",
-                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680ad2c5"
+                        "mnemonic": "relleno cara clima treinta ganar saber semana bache bufón lugar cutis recreo",
+                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680ab632"
                     }
                 },
                 "standard-2fa": {
                     "chinese-simplified": {
-                        "mnemonic": "园 离 响 帐 乙 牢 碗 头 术 透 德 砖",
-                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aac9b"
+                        "mnemonic": "防 华 响 帐 乙 牢 碗 头 术 透 德 砖",
+                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680ab20f"
                     },
                     "english": {
                         "mnemonic": "noodle climb cross until gentle sound stay box cattle lounge dirt senior",
@@ -173,14 +173,14 @@
                         "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aad96"
                     },
                     "spanish": {
-                        "mnemonic": "utopía capucha clima treinta ganar saber semana bache bufón lugar cutis recreo",
-                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aaf9e"
+                        "mnemonic": "sonrisa captar clima treinta ganar saber semana bache bufón lugar cutis recreo",
+                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aa6d8"
                     }
                 },
                 "segwit-2fa": {
                     "chinese-simplified": {
-                        "mnemonic": "梁 离 响 帐 乙 牢 碗 头 术 透 德 砖",
-                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aac23"
+                        "mnemonic": "敬 八 响 帐 乙 牢 碗 头 术 透 德 砖",
+                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aa5b6"
                     },
                     "english": {
                         "mnemonic": "hamster climb cross until gentle sound stay box cattle lounge dirt senior",
@@ -191,8 +191,8 @@
                         "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aad52"
                     },
                     "spanish": {
-                        "mnemonic": "pupila capucha clima treinta ganar saber semana bache bufón lugar cutis recreo",
-                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680aadf7"
+                        "mnemonic": "experto cárcel clima treinta ganar saber semana bache bufón lugar cutis recreo",
+                        "entropy-suitable": "0c3a7d6111221a9a9f3f309ee2680ac29a"
                     }
                 }
             }
@@ -205,8 +205,8 @@
             "mnemonic-types": {
                 "standard": {
                     "chinese-simplified": {
-                        "mnemonic": "引 索 送 卢 秋 者 称 独 服 简 筑 绘 比 越 数 街 贸 俩 它 景 击 覆 熙 奥",
-                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2b9eb"
+                        "mnemonic": "族 索 送 卢 秋 者 称 独 服 简 筑 绘 比 越 数 街 贸 俩 它 景 击 覆 熙 奥",
+                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2b9ba"
                     },
                     "english": {
                         "mnemonic": "loan memory erupt view ill bicycle cushion fatal emerge false logic speed bargain control bacon obvious october wave ask inject enroll tackle silent south",
@@ -217,14 +217,14 @@
                         "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2ba22"
                     },
                     "spanish": {
-                        "mnemonic": "careta matriz enfado uva igual ataque collar exponer echar examen lombriz salmón arpa cetro archivo nave néctar venta ángulo inútil eludir suerte resumen sacar",
-                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2b959"
+                        "mnemonic": "crimen matriz enfado uva igual ataque collar exponer echar examen lombriz salmón arpa cetro archivo nave néctar venta ángulo inútil eludir suerte resumen sacar",
+                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2b9d3"
                     }
                 },
                 "segwit": {
                     "chinese-simplified": {
-                        "mnemonic": "奏 索 送 卢 秋 者 称 独 服 简 筑 绘 比 越 数 街 贸 俩 它 景 击 覆 熙 奥",
-                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2bbd2"
+                        "mnemonic": "策 托 送 卢 秋 者 称 独 服 简 筑 绘 比 越 数 街 贸 俩 它 景 击 覆 熙 奥",
+                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2f286"
                     },
                     "english": {
                         "mnemonic": "art mention erupt view ill bicycle cushion fatal emerge false logic speed bargain control bacon obvious october wave ask inject enroll tackle silent south",
@@ -235,14 +235,14 @@
                         "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2d155"
                     },
                     "spanish": {
-                        "mnemonic": "coco mecha enfado uva igual ataque collar exponer echar examen lombriz salmón arpa cetro archivo nave néctar venta ángulo inútil eludir suerte resumen sacar",
-                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2d9a6"
+                        "mnemonic": "pacto medio enfado uva igual ataque collar exponer echar examen lombriz salmón arpa cetro archivo nave néctar venta ángulo inútil eludir suerte resumen sacar",
+                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2ed41"
                     }
                 },
                 "standard-2fa": {
                     "chinese-simplified": {
-                        "mnemonic": "令 脂 送 卢 秋 者 称 独 服 简 筑 绘 比 越 数 街 贸 俩 它 景 击 覆 熙 奥",
-                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2ca9d"
+                        "mnemonic": "厅 索 送 卢 秋 者 称 独 服 简 筑 绘 比 越 数 街 贸 俩 它 景 击 覆 熙 奥",
+                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2bed0"
                     },
                     "english": {
                         "mnemonic": "devote menu erupt view ill bicycle cushion fatal emerge false logic speed bargain control bacon obvious october wave ask inject enroll tackle silent south",
@@ -253,14 +253,14 @@
                         "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2caed"
                     },
                     "spanish": {
-                        "mnemonic": "tira matriz enfado uva igual ataque collar exponer echar examen lombriz salmón arpa cetro archivo nave néctar venta ángulo inútil eludir suerte resumen sacar",
-                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2bf44"
+                        "mnemonic": "batalla mayor enfado uva igual ataque collar exponer echar examen lombriz salmón arpa cetro archivo nave néctar venta ángulo inútil eludir suerte resumen sacar",
+                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2c8e6"
                     }
                 },
                 "segwit-2fa": {
                     "chinese-simplified": {
-                        "mnemonic": "饲 索 送 卢 秋 者 称 独 服 简 筑 绘 比 越 数 街 贸 俩 它 景 击 覆 熙 奥",
-                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2bc12"
+                        "mnemonic": "给 托 送 卢 秋 者 称 独 服 简 筑 绘 比 越 数 街 贸 俩 它 景 击 覆 熙 奥",
+                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2f105"
                     },
                     "english": {
                         "mnemonic": "private memory erupt view ill bicycle cushion fatal emerge false logic speed bargain control bacon obvious october wave ask inject enroll tackle silent south",
@@ -271,8 +271,8 @@
                         "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2d53e"
                     },
                     "spanish": {
-                        "mnemonic": "pomada matriz enfado uva igual ataque collar exponer echar examen lombriz salmón arpa cetro archivo nave néctar venta ángulo inútil eludir suerte resumen sacar",
-                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2bdc1"
+                        "mnemonic": "salud máximo enfado uva igual ataque collar exponer echar examen lombriz salmón arpa cetro archivo nave néctar venta ángulo inútil eludir suerte resumen sacar",
+                        "entropy-suitable": "d0390f742597401abdfcc898a228bd895d11071492455386cc57b87f3e99e2c68c"
                     }
                 }
             }

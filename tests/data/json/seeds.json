@@ -2435,11 +2435,11 @@
         "12": {
             "standard": {
                 "chinese-simplified": {
-                    "mnemonic": "轧 驻 省 刮 碰 示 拖 黎 典 班 其 抹",
-                    "non-passphrase-seed": "9c5af65ec3d73641f7a691ab41185ca3217d5592a3356547e4d9ff3d4f13b812f0edff3734d271f463935fe25bdd5699882a4594941f210355368bdddb0de607",
+                    "mnemonic": "莫 驻 省 刮 碰 示 拖 黎 典 班 其 抹",
+                    "non-passphrase-seed": "30a6b78d11f181a87cb52fa2dcdb297bd35fc4ba528a8d43479b56c15bac1008e8cc3845305d075a6b7a769d2400de7bf476f525a4a5a5175ca8609880cdf7f2",
                     "passphrases": {
-                        "hdwallet": "371cc005017bc30ba69d36fb16843c488562e20ed49c203204b94c9120c5a1e38f988eca33474541b4b4aed81f3dc0215b018d29c895f107861e819bfd7620c2",
-                        "ゆしゅつ": "e435d04ca4213f9327e858c97a53c297860fa416ec9b2b4e3df2aebda08fe69e389c102b3c7ece7735e116ffa6b33bf988c4f0b6342637722872fab8f3a6414a"
+                        "hdwallet": "c7815479e5c41c296a8ae5dd07bdd04292596adcca22fa0878ee15c4206dbf8222819dedc6e9fef07fb8f7b2abb46f153643e87852607fe1d05bd613e5354e91",
+                        "ゆしゅつ": "cd97cea9618c7e1244cd3e9d66504bd8d036021dc8b99350a76b319124ed4f5ca16b311d2c4f33465e89a832c0b707b94c2eaa3ff5f82336a96a91e25e0cbe63"
                     }
                 },
                 "english": {
@@ -2459,21 +2459,21 @@
                     }
                 },
                 "spanish": {
-                    "mnemonic": "rebote deuda océano seguir moda dental imperio sardina finito amasar tinta quemar",
-                    "non-passphrase-seed": "0457f4bceef19347143f7a8210c66e10ce2fa4bf1e1a6cd3e79ef66f4c0d432b24a40fc718054cbc0149d6f33abc030a744ee13bbf2fddf2d8c67b8b9d98fa18",
+                    "mnemonic": "riego deuda océano seguir moda dental imperio sardina finito amasar tinta quemar",
+                    "non-passphrase-seed": "649d7bdcbeaa8ea1bf72d9b352322ad95be512bb232d6e3d61584586f4ac382da6aff824dbc2b9a0cdd0196b38cf56700ebfdcfcb92e04e636fadebf7e578e88",
                     "passphrases": {
-                        "hdwallet": "ec01762b64aa958965872608d5911126648776e9da5e303c68744d16540e5dd0e1ae93ecc739d9c03faea4829e83e1957b2b5692fb865a98fc8f9ffcd29b8a8f",
-                        "ゆしゅつ": "7ed4b7c6a21eb6359922eaf7d5a6a1ef284316a0d7873e839570595452060ee5426e6b961d20ea21546525777890b857ddd118efd335d346dc456d677a2cf7bf"
+                        "hdwallet": "50d15e2d8e918f82ac53bab937af82a14002d6a46986e77212d2037576f8445c8721203c2dadab92bd7664a09ac241345560e8efabe6eae26b3b32eed0d0b1f9",
+                        "ゆしゅつ": "67e4fe5d49a652641d42a57059d5bbd3d21b34a1786cd351c7f98db10a62dd22f244eaaf38e31a56292d41d243e01adb54aacfc304e638ce9782292e5fa8dba5"
                     }
                 }
             },
             "segwit": {
                 "chinese-simplified": {
-                    "mnemonic": "发 位 砍 抹 弯 胞 生 忧 灰 谷 展 盗",
-                    "non-passphrase-seed": "a68778e894b2686c9112f041955ca983622b6e0a5e1b4e55814bb239cdb32a8b6ab4218d60e7e42dd066ea34905e2f5d80188e1f1f8aa26c445274badf1fbd00",
+                    "mnemonic": "保 位 砍 抹 弯 胞 生 忧 灰 谷 展 盗",
+                    "non-passphrase-seed": "5a137a8392ade1e4ac1d54d41970d71ac9aafa0289ab5ad0092a10506144af82674b68c9dff69c7909011b47c53c1415cf2d80d4ef9ec8f60526f002a5e44538",
                     "passphrases": {
-                        "hdwallet": "4d6145a828f35b417846055f3478603582e4ec226c39dbb046d679e1d3ed1d2c8c1a08fa1b68467ad5ebc53ad2ef54d23b964851d3ad3f1832994ea091ef899b",
-                        "ゆしゅつ": "ddf065106e0e2e038805511467568c816ff5621d8219e961a202870194a24703f18cf39e0ffa7f5b4f628291fad8909f6178378cca82e7e524c61b621f0ffc65"
+                        "hdwallet": "6edc1c9d79c87f3100bccc0fb2fc7b823651a0564c76d61ef01ee771debbe41ac20bd81f98a5367499cdacc82f25c28fbf87bdd4d0ce0e552fefa51fd6f9db04",
+                        "ゆしゅつ": "5f604189fd0b063a1384fe9bc6c05239d376f0ba35556763e490b5e3ef127d3521c8bf00da87d1cffc22cd241481619303ee0c9a3ff1e4e31dda3eb72e923762"
                     }
                 },
                 "english": {
@@ -2493,21 +2493,21 @@
                     }
                 },
                 "spanish": {
-                    "mnemonic": "mosca musgo votar álbum pecho papá salud candil raspa yerno paquete manga",
-                    "non-passphrase-seed": "074198c8ca22f7aee6c7d60dcd8dab54507a5b1df018ae661a67efc8fc58d675f48d9b320f84f5da914172bcc10c94fe6cc3c50465c395cd32477f3306e3160d",
+                    "mnemonic": "balde música votar álbum pecho papá salud candil raspa yerno paquete manga",
+                    "non-passphrase-seed": "ab141710619265182b7fc8d3a4549ff179fc64bdcdacf50fa5da6e7f4b0498050fa9bf553f32ad594b7b96558f7b995725ee80e5f3057d679018a55f485ba0e9",
                     "passphrases": {
-                        "hdwallet": "1b0c520f7d6337eccb7cecad10b2fb8bdff2f96f9052ffe382a5917fb371ff95696c24cb47f8327097ba2dae7b3cf09251fb044ee76cccfe2b4109ff1de370c9",
-                        "ゆしゅつ": "d13d7e734678940673b3bff30bd5dacfc723746f2f35799a65002fc7d3f62f745e61da8243c581d39d18b36bdfed507995e180674ed6bcc205e36fda0714dea4"
+                        "hdwallet": "56690ad298eb747db3dc8d80de5316867aec473893d0fea347c5b7bd9ccd83f6d6e5cc6dcbe1c6605fa740cb14ae2b92a13b760bed3611bb83b80cf128dcf74b",
+                        "ゆしゅつ": "a8237da7c76dc86b9edcc207e1d90234db86ec5e272ee83dc1a13c99a0d389566af5f98c4fbcda6aaeec733488b4efa276e4c18439923f45fd6f01aa331554c7"
                     }
                 }
             },
             "standard-2fa": {
                 "chinese-simplified": {
-                    "mnemonic": "湿 拔 逆 顶 害 果 综 汉 袖 闭 揉 店",
-                    "non-passphrase-seed": "2fca76a104366dabbf8bb45207d2ae1198181c937c96cbbfa3ce7d8f0de29b7caec5a9c9bbde4c10a7fabc148788a37101d906c1e2456cdda6d80598619d7688",
+                    "mnemonic": "向 戴 逆 顶 害 果 综 汉 袖 闭 揉 店",
+                    "non-passphrase-seed": "d71e52f5f2b4cd7b0bc8d76603c2ee7fceee7fd3ea4379d8c35678c11866fc96f8458403d0665db2a7375ec2b5dcd7975929a02c04dc65c8ddd09a76d04394e3",
                     "passphrases": {
-                        "hdwallet": "957c6e79973dc06a0bee797d9deb0fdff871a82d50736610b09be98eabb8240dff8949be2acc75370015f0d489c7deceda09c3bb53313861337475fecbc411ed",
-                        "ゆしゅつ": "a05caac820f43386bcae643071f1138c4199c18c40bd73b467e1f9e48790b5d11a934588c616085489f8fd71da8bc917a52b5b533ef42793f7bfc7c6820bdf20"
+                        "hdwallet": "fc3e43197616c5c5c1a1e5564693d3222ccc93d306a327d62287bb361c73850694924ad51ed07d6737a8026557d14d85bb19bd5e0572fd3040ed73f15512d16d",
+                        "ゆしゅつ": "ba9ad02ce3615d3485cac6c712425430ac463c7faf05280b65bc81660ce85bd45a941d059f803dadeeaf1e0788fdf404eb98a5cb4acadeb51f64e9afa9cb2b91"
                     }
                 },
                 "english": {
@@ -2527,21 +2527,21 @@
                     }
                 },
                 "spanish": {
-                    "mnemonic": "cañón gustar rugir ruina fiar célula iglú usar armonía manta malo sensor",
-                    "non-passphrase-seed": "2d3db72aa1a7d70edd95170b77b1d5b5268d84d1aaf64306bd30fd6b2bf844577cd63e9b31b33db8b6365145a8ead3a62c5ef6bf4e05615a0c96b679a4a375ef",
+                    "mnemonic": "picar hábil rugir ruina fiar célula iglú usar armonía manta malo sensor",
+                    "non-passphrase-seed": "d8f7c0dd497750223b122481251c32d1e575f96880baf3eec0b31d325b9e8c5ed9421977558ceffb85330a86dd267e313c847187249c6c5821e600dd2b131ddf",
                     "passphrases": {
-                        "hdwallet": "4c8a1556c7a442b61c730c21021176dbd821e7c6f734ae2ceb9b305feaf98afd0df9f73ca1c1ddd2a09a7473c41ae818ec45fd5660e107b093d06b073492d276",
-                        "ゆしゅつ": "eca4118e1e52f370358727ed01c91541f711341efaefcc237cf12945bedd4e008236977242d08070a1aedeeb6b4bee5c1ad5adabe6b607e783e4b786ec8be4a9"
+                        "hdwallet": "1177c56818b30f03443dfb5702969766e6c617c53ae4210eb2c941073f1674a133d914db9935dacc2e107fab200d2c732765db6583fd6b66573d047606c23919",
+                        "ゆしゅつ": "3945f7dc7fb4557bfa74a1ecd80855e496ba6d023de0098f3a6b064b81f631ca00d0f716e019205159d3c3fe81725580a9876e61c17467c589449630015e0534"
                     }
                 }
             },
             "segwit-2fa": {
                 "chinese-simplified": {
-                    "mnemonic": "乳 箱 奉 促 储 格 穆 稀 右 章 祸 霸",
-                    "non-passphrase-seed": "14b5783f9ddb6f5312a7563f19d0a89b7e542ef832115ad4aeafa4b7a249e02fb79fff3edab2febd1b58130062e6fa6a7d96021f457ceb99ea7f005e8688b8e3",
+                    "mnemonic": "硅 吹 奉 促 储 格 穆 稀 右 章 祸 霸",
+                    "non-passphrase-seed": "ce12f54b7ec49c47858946d0c0abb0641cb6be3308b37323036ecc1092cbd8e55fe753ddbd70de1211c9c241138f6626d603fab3bf580ac2de29f8918b3495ca",
                     "passphrases": {
-                        "hdwallet": "dc9cffdfa71affb36a8e5fe0280afb6d58c2a3d849ddd7eecc09435d9dd0b4b2308141b1660509977473044d76b783751a093b6119a3b5d97199eb5c784efee0",
-                        "ゆしゅつ": "1ee16648b00698743452bd566af6832cdc24601448d8c9d34625c5fc92320113fa4eb01acec5f8c3ef00e0b299045d6cc22d5bc9b30a3570164d92d979d7be2d"
+                        "hdwallet": "37c6745df38167d4e13614a09a4dc86405d3841e5efd8ed1aa77cf5f875156c2840cf8e1c41cdf811864faeec9fe767fa3cd3aee538d16a7ecad81309afdf399",
+                        "ゆしゅつ": "c3004007aa3e087f32eeefc241cb49066d11682cf63805784abfc399513d2e37de23d09a9fa1690de1bacea74098295803fc734ffe718cf17c9b6cde87a30fa8"
                     }
                 },
                 "english": {
@@ -2561,11 +2561,11 @@
                     }
                 },
                 "spanish": {
-                    "mnemonic": "diluir causa museo nasal pestaña risa feliz sartén hormiga sufrir ángulo tabique",
-                    "non-passphrase-seed": "7b37095acfa2210b9d8a6a0114e8ba6f52c0d1ecf5f92fae6f2b6281a8a715d06d79d7b348cf6fa7de4c94d1386ff670cff619d9196ee59a273c8d7c79e9068a",
+                    "mnemonic": "multa cazo museo nasal pestaña risa feliz sartén hormiga sufrir ángulo tabique",
+                    "non-passphrase-seed": "a7e2283e851e4388ef5d7057dace2592a79c9fa07fb817f7faf4919f26656c6d08f613967324cced3cc33962f788a875b269533fbba860addf536155d39988b4",
                     "passphrases": {
-                        "hdwallet": "1b3fd97fba5d89aead4ff51442b1887bdda0237194e48aee0a19b18569483be3949887e80083e7f203607ae7d60df7ec1ddf35055a5af54cc661c5c3a3eeaa49",
-                        "ゆしゅつ": "4c29843c4d6da0809da28b57ae4c05d50db1246c4c93ec038275d67059200a6da72be27238a7a00cd38f484fe68c3f5ad9b1edd72cafb39135e552b87ee8113e"
+                        "hdwallet": "4f738b7ed8fda6b523cab8e0879c5a687c7a305c3e50cb4ac76625c2c6fbccd6e4c175675dbb5cfa07da1e7ee9c0eeecb66b1a84ff5ac19595d1b8f5cafb6bb4",
+                        "ゆしゅつ": "5a42d79152251d16d25148a888cd3336fa13a4b2216a4bcb8938e3703c117603414bb9ecca597e3533ebb108b5b4b7da6434dacde1b6c46d32ea575b4b1284dc"
                     }
                 }
             }
@@ -2573,11 +2573,11 @@
         "24": {
             "standard": {
                 "chinese-simplified": {
-                    "mnemonic": "招 铺 码 被 腰 属 赴 遭 稿 变 埔 操 乳 街 袁 孩 休 李 被 翼 贯 必 以 勇",
-                    "non-passphrase-seed": "d84b3890265135de4626a16ab4fdcac2483da15e9887eb9643024def06dd89a228f9837d91ef3c81027e0c50af2d8bbf1522f4078c294df2b7431fea2993f7f4",
+                    "mnemonic": "涉 铺 码 被 腰 属 赴 遭 稿 变 埔 操 乳 街 袁 孩 休 李 被 翼 贯 必 以 勇",
+                    "non-passphrase-seed": "70f6ac1eb6606b6b58da7f99a83640579b492c6d31328627bb74e046fd27fd1502a4c94f62ac5e9fe80284f3c69feb23551514dadd11464a6123db6a4e550fee",
                     "passphrases": {
-                        "hdwallet": "1492eed7b47ce020977f9c13bd4c49d8f67a67b50e327870aa369cd202e4187db7ccaac60f7b2469c728e312644f9a92bc533d75820dfc090dd059da9bdf059f",
-                        "ゆしゅつ": "1ed0790d08b2f8683b4ac26b58b259dbce9f4bd01e03220c95c97a018557c06ab8edf3d9ca8a9c242dfa7c50e43aba54c1cff0a29b50dadec6a46865a98a9e39"
+                        "hdwallet": "40725442b79cada144062994e061979156da1a67801c7db63ce6d8b9ecd218ce78191cd697ef3d32060e20dcde6409721732ac056da6d2d48d76997e870ddb44",
+                        "ゆしゅつ": "800944808e1946fb844acbb2488b48526ee098d8093ceb986bc942fe5814911c84b1dc3aee2c8ae534932542cc1ac11f39238e9d48eb41ec0c3dab258def99f3"
                     }
                 },
                 "english": {
@@ -2597,21 +2597,21 @@
                     }
                 },
                 "spanish": {
-                    "mnemonic": "petróleo monarca lista suegra nueve saldo hoguera dátil yate venta ron festín enero llaga huir veinte dinero aseo pomada barba abrir valle león pluma",
-                    "non-passphrase-seed": "d4bd216991415235763ddfe46b18324ed6d984501168fabf9d906a7d7821da04d35a9d3f96acb4139771c49217f2bb8fbe6d8d96595332406a20a159fa74b8bf",
+                    "mnemonic": "rosa monarca lista suegra nueve saldo hoguera dátil yate venta ron festín enero llaga huir veinte dinero aseo pomada barba abrir valle león pluma",
+                    "non-passphrase-seed": "5e95c3ef52e782c81d598fff0013ef952318a00d541fd1f222865aeeada82eedb1e414715f9252439eaaa0840708c3b4801a526888f00e8d1ddc3c37ff993327",
                     "passphrases": {
-                        "hdwallet": "13d36bb9a32a74b9d846f2451508ed3c31c441e856af2d0117f409de29647010ad9497a42a755b562ba50c4c20dfcb6b1615f1d91e8b773220f779f5bee0b813",
-                        "ゆしゅつ": "d4e78b55aed42bbfb26bb801a39b405f1964faf9d3c2869520f395bce63937fa0ae7107e3ae40915bda88ed07c73be88576479fc6e6adf9aeaa2cdb461af9acb"
+                        "hdwallet": "c74e06b2121724bb771daa4a382140715ae6a47f0981f5da3c33cf661dc63eb77e9ca660372f8bf571e3c59d7a426736c7f5b3d67a6a38d8feb658a32c989796",
+                        "ゆしゅつ": "3cc8bc6b067d12bd2de9a3352d583f7abcfa2aef5322be40db7a6cd12d83c33107bef2456557ca98616dcf2d70b4cfa2fb5b57c3ac0707fd73035c199e950fe8"
                     }
                 }
             },
             "segwit": {
                 "chinese-simplified": {
-                    "mnemonic": "牧 签 狂 波 璃 融 朋 谱 错 勇 掌 仍 捞 池 瘦 劣 驶 峡 劳 强 征 文 贮 彭",
-                    "non-passphrase-seed": "eb3a963959ddb47a54b5203a5ef40df155d1c5be691faf5ca8a0a6b6ec843d51f82939d31eb03c3c64d49455474ebfe13f3c0542b19e73455605d48ce8861dfb",
+                    "mnemonic": "应 闹 狂 波 璃 融 朋 谱 错 勇 掌 仍 捞 池 瘦 劣 驶 峡 劳 强 征 文 贮 彭",
+                    "non-passphrase-seed": "2082e64bcfc860cb4a2d301f7daa42456b149a8417c15cea7560fd64e4fcb7e69ea1050f82cfc24c05a2ca70c816b21d06cd6fa8c595b8bf3f297bb55a863b4c",
                     "passphrases": {
-                        "hdwallet": "552bfb4c061e6c3cb16e033d3a90cde460ad115ad846edd172ab791b5a9ef454687022ead9934655be08f2760498f823beb25f82241c7653cdd79e7c7b5967fb",
-                        "ゆしゅつ": "7adf9d53a9875441daefc0a855c4085f119534b4576b8b8cae0e09d26e93ffdd4375a6ae513d7ca00982e3ea2bcd75153ab37d4e27b7745eab16dceab5ef994d"
+                        "hdwallet": "76ad938016f17fe0e8221f4669baeeabfd68fc8cc61732895ad2e609d8536df40898413b288895b7a2c715ab4282f1a8d1b273de32e99a3f08db76e2aa2a8bba",
+                        "ゆしゅつ": "58d287c3063dffbf2977d4e497c50b88b77524a990a2737299154f8351e14b66add4ab73b7461e0a6fa13e40943f16e6af1ac2fa9a4a4442f347770d04f9ac1b"
                     }
                 },
                 "english": {
@@ -2631,21 +2631,21 @@
                     }
                 },
                 "spanish": {
-                    "mnemonic": "educar sondeo ronda bobina ética cinco marea exigir chacal azul retrato grupo delgado mito ron apuro esposa agonía mozo puchero carbón vivo ficha menor",
-                    "non-passphrase-seed": "1ccf0113cf81e9782871816de8a95d486035c53163fe19ab3296d27e80a2d67a6f133cb8b0b5728ce737030bb26357d0a99a5c463492adc2c1c764b25b6d3c07",
+                    "mnemonic": "folio sonido ronda bobina ética cinco marea exigir chacal azul retrato grupo delgado mito ron apuro esposa agonía mozo puchero carbón vivo ficha menor",
+                    "non-passphrase-seed": "7ba027bd8524d245ff20c70781623f545835a587ada541ce7b82015c14615fd9cb76c8673abd864cb9fec4c2d9bc6dac059121c61b032e3d1113f82ef8ab240a",
                     "passphrases": {
-                        "hdwallet": "e0b2dc347b084e5e728a603242bc32c69baee98c539dc9ef5e09f6490158ce2ecb14200e3eb47f4e3f60f0da918d5f13e75303f43f69ea03ed69abdf2026faef",
-                        "ゆしゅつ": "43b90e4fe98dd8677f1407099377490f77ba9ac6ef89ba5aac130c462873e05dc46a24cba918070ce2e8fddb88525131acfa2baae212016688518d4469be5a8c"
+                        "hdwallet": "0125a92c7290f33ae6c9b73e39533991aad82c4c21ed7e8a1ac5e5103ddc35acbfbc8ee3e380fa61fe451045cb71097ec957ab066e354ef199f9aecfdb1f5e87",
+                        "ゆしゅつ": "a6e6dd816a69ca86980b98f3fc3d2977b74a0640a0a0a05ae99fd304f651d78ad240832ca90b272994fdc01e5beef401156fece62bdda1c8588839bf59ff30e6"
                     }
                 }
             },
             "standard-2fa": {
                 "chinese-simplified": {
-                    "mnemonic": "苦 吃 端 鸿 莱 深 忍 烦 单 授 绳 探 温 丘 滴 正 更 旋 周 总 潮 远 吊 萧",
-                    "non-passphrase-seed": "130eb673c644c368c58263fbf1d7115bd0d3ef552e45b34e18b250659e2359548a886caa9b8e5b17b9ac379684ab69b56429e12334ae4fab0a489527404da9cb",
+                    "mnemonic": "乡 富 端 鸿 莱 深 忍 烦 单 授 绳 探 温 丘 滴 正 更 旋 周 总 潮 远 吊 萧",
+                    "non-passphrase-seed": "ad69e024997f6733fd9da7d8f1c2ef909108f0b32f8dd5e15abc3923fc23d4826d3826c237117a16a1a8e6ff0f4d61b9c6661e8ac84e4a135dad9560970a4875",
                     "passphrases": {
-                        "hdwallet": "ddbd44a55007822ac51f029fa8d59f1cb7fc08a59057de725dc6768a565ef5d56537de6ae4d32a85aa3d8c3c17a34c0c91e69d6f692789c006016b47b67a1bc3",
-                        "ゆしゅつ": "682e2c8882b74b64fc41a0879a66b41584f6c3a385ded42aef3344f56aa43a62297671033ade8b3937d8debca76996130e23ac81e9e40fdb180d756d14f3135b"
+                        "hdwallet": "d7b7b55372475dab4198a2a90a190fee4061172d428a70722cc11ceb034c3076d3e24a79b43b49e612533ed3a49a39406782e5684bc9f3cbcab9743281f4f918",
+                        "ゆしゅつ": "4c64bddd1734468d847e7cddcbdb241b04394210312be376c18bed0cb896389d481f30b628d7d8266e13b30069d1fa228f818f5fc81594aaa3da8419bcd694dd"
                     }
                 },
                 "english": {
@@ -2665,21 +2665,21 @@
                     }
                 },
                 "spanish": {
-                    "mnemonic": "perfil rigor helado miope tajo litio topar supremo gastar limón ilegal casco severo excusa trago volcán zumo ahogo burla saxofón adulto suegra riqueza teléfono",
-                    "non-passphrase-seed": "78c5c7e81c9e70c371898557581b8c44423cf8783b1b42f7a4b3c94efa2949749ed25098227da02a16bd02aa7fca4c0525cf62cd9f26448f247b5075a8aaee67",
+                    "mnemonic": "tapia rincón helado miope tajo litio topar supremo gastar limón ilegal casco severo excusa trago volcán zumo ahogo burla saxofón adulto suegra riqueza teléfono",
+                    "non-passphrase-seed": "c1bdb6e676261b17b89c79354f3cae58c2269da84f61fcfd37b3507cc68dc3a5286540f6e9c168956fd149681c06b10897d721830f2fd30cec5baf2ef49136c6",
                     "passphrases": {
-                        "hdwallet": "83cc2cab5443311d6371ab9d90f4017b2bc9557ea7c5a6d64007863cccb1cd958843645a6f77ee17dedde358b4ff7cb06f1c877537bcba193f8480c0229f09bf",
-                        "ゆしゅつ": "d61fd626edbeb45ec4da5c5c15f3984d734ed573b9ddd43c84e706cc5345789712f905bc2ab06e2d34ae9e87925c3315ce8795995128f55f9ea180691d94aea5"
+                        "hdwallet": "c601fb5b7619f342c95ae17e664b0639da844521aac9bb4c87e3aaea53367fef36418414b04bf2a63b5effa9d0a086ca81e9f15a12a713408a5fe7760434351d",
+                        "ゆしゅつ": "035533062f91c1bf1f8a04d5ce3a205e55379d195655fc369f029b77b91b4253b8d3a26739dd28604c4b01e9c8efab3434e7877627e9c8f81bd1e2bd1f1d2bc6"
                     }
                 }
             },
             "segwit-2fa": {
                 "chinese-simplified": {
-                    "mnemonic": "申 驳 稻 独 环 忽 宗 替 障 诚 乘 鞋 碎 死 疯 胞 绍 店 护 子 秒 撤 文 肚",
-                    "non-passphrase-seed": "6778f700c77e3b4abde5e9e90c5189dbbae8bc3102a81147c8bebda72d58db742310392ad23cbf3d392043a1da145ad6b28e8727483ceff2d7694ed2c0c32829",
+                    "mnemonic": "践 肠 稻 独 环 忽 宗 替 障 诚 乘 鞋 碎 死 疯 胞 绍 店 护 子 秒 撤 文 肚",
+                    "non-passphrase-seed": "a84489215466e545399d53d4ada00ea7576dd51da2e469b857d417adb22818c97d91dde2a95bea2118c44f786a8d3b901ecb72de0f03ed68075ff93fabbd1993",
                     "passphrases": {
-                        "hdwallet": "1139d1a3a5790dcc5380e654f2d7ea71269ec7d669ab880174e55ef9ec4f3840be4d3f160d87f1934d491fc3689d7a658e39faeb02562225292944078f5fde94",
-                        "ゆしゅつ": "bc3d2a672bf6b7cf37395dfc0c77ede336dea458dad86bd731ca02220cecef1ac58d87a3c4a7a4c8c15c73bd52b72e98134dbd8bee5d04c86589394297c02158"
+                        "hdwallet": "4fa7aa57cba3823a2685a8c2337ffaa64539f26ecae3ff5e233ac9a86ca9b79c42d2d68451b08ceb5f74ddb684b65975d15f5f1ecd415ed8f25aaf57be4a8c65",
+                        "ゆしゅつ": "299159e23a0ee50e6f4247326fc4d3b2e3a36024af93ed97c3d3632ccfd0da4b4c302031bf6db21eb921a30f5b1f3b2817aef9b9e87f931a8711342881d75ef8"
                     }
                 },
                 "english": {
@@ -2699,11 +2699,11 @@
                     }
                 },
                 "spanish": {
-                    "mnemonic": "sur comer vaca rayo alivio ciclón cuadro pelo pañuelo onda opaco piojo forma neón escena reposo rojo brazo parte vena rama suegra vídeo rosa",
-                    "non-passphrase-seed": "92ba28c6b6c9c497d60494db6bdcee637f7aa970a8c552367bd40e42a402b2035e943f5152d3476fbc18aad6ed7f1b0390cf46481de242d9e6db0376d002ef7b",
+                    "mnemonic": "tosco comida vaca rayo alivio ciclón cuadro pelo pañuelo onda opaco piojo forma neón escena reposo rojo brazo parte vena rama suegra vídeo rosa",
+                    "non-passphrase-seed": "3d3a6f4bb5031edfaf8d6e8706b84d78305062bda5f2e97a5f16d1f31b6ae07de8cd8a369b7cb2c714502196a6dd92fb421eb1cdc6ff7056a4b9da87decfb99e",
                     "passphrases": {
-                        "hdwallet": "ae560b172e3807ce9f40cd1bf67ca405450c27767a0ce91d44706c2a2d0e548e38710fc2654a7274c5323ac6fcc63969399740d43dabba4df73f7434a5646273",
-                        "ゆしゅつ": "3f786632a8a4e7378b0f6dff3e251066578fbabdf3e292191b7a0d6e94ca76ebd09e0b3c13915501a0e895d6fa5f015a49cda88fec258ac62b419cad79ff65da"
+                        "hdwallet": "ed390026d1e6dc46f23717d6e4755eee38e2f5b2967f1e9bd603a18ee548e5408b8d29875e880b3a6b2b90dcf8ff1684f2f18c064b39ee67f92e38a8abe461a4",
+                        "ゆしゅつ": "27a597a2d861ee0cf43974533bb964f58e6ec47142ac6c530e315534805614e1f175933a58293a730515f4658506ab6f4df4545c115d554c3ce5085b91d944fc"
                     }
                 }
             }

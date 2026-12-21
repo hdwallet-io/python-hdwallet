@@ -8,8 +8,6 @@ from typing import (
     Optional, Union
 )
 
-import unicodedata
-
 from ...crypto import pbkdf2_hmac_sha512
 from ...exceptions import MnemonicError
 from ...utils import bytes_to_string
@@ -73,9 +71,7 @@ class ElectrumV2Seed(ISeed):
         if not ElectrumV2Mnemonic.is_valid(mnemonic=mnemonic, mnemonic_type=mnemonic_type):
             raise MnemonicError(f"Invalid {cls.name()} mnemonic words")
 
-        salt: str = unicodedata.normalize("NFKD", (
-            (cls.seed_salt_modifier + passphrase) if passphrase else cls.seed_salt_modifier
-        ))
+        salt: str = cls.seed_salt_modifier + ElectrumV2Mnemonic.normalize_text(passphrase or "")
         return bytes_to_string(pbkdf2_hmac_sha512(
-            password=mnemonic, salt=salt, iteration_num=cls.seed_pbkdf2_rounds
+            password=ElectrumV2Mnemonic.normalize_text(mnemonic), salt=salt, iteration_num=cls.seed_pbkdf2_rounds
         ))
