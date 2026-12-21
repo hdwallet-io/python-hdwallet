@@ -27,6 +27,7 @@ from .p2wpkh import P2WPKHAddress
 class P2WSHAddress(P2WPKHAddress):
 
     witness_version: int = Bitcoin.NETWORKS.MAINNET.WITNESS_VERSIONS.P2WSH
+    witness_program_length: int = 32
 
     @staticmethod
     def name() -> str:

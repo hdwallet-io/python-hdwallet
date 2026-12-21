@@ -26,6 +26,7 @@ class P2WPKHAddress(IAddress):
     
     hrp: str = Bitcoin.NETWORKS.MAINNET.HRP
     witness_version: int = Bitcoin.NETWORKS.MAINNET.WITNESS_VERSIONS.P2WPKH
+    witness_program_length: int = 20
 
     @staticmethod
     def name() -> str:
@@ -87,4 +88,10 @@ class P2WPKHAddress(IAddress):
         witness_version, address_decode = segwit_decode(
             kwargs.get("hrp", cls.hrp), address
         )
+
+        if witness_version != cls.witness_version:
+            raise ValueError(f"Invalid witness version (expected: {cls.witness_version}, got: {witness_version})")
+        if len(address_decode) != cls.witness_program_length:
+            raise ValueError(f"Invalid length (expected: {cls.witness_program_length}, got: {len(address_decode)})")
+
         return bytes_to_string(address_decode)
