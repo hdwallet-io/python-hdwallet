@@ -77,4 +77,6 @@ class CosmosAddress(IAddress):
         hrp, address_decode = bech32_decode(
             kwargs.get("hrp", cls.hrp), address
         )
+        if address_decode is None:
+            raise ValueError("Invalid Bech32 address")
         return bytes_to_string(address_decode)

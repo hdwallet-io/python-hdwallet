@@ -76,6 +76,8 @@ class InjectiveAddress(IAddress):
         hrp, address_decode = bech32_decode(
             kwargs.get("hrp", cls.hrp), address
         )
+        if address_decode is None:
+            raise ValueError("Invalid Bech32 address")
 
         expected_length: int = 20
         if len(address_decode) != expected_length:

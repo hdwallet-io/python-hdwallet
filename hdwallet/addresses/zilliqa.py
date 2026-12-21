@@ -75,6 +75,8 @@ class ZilliqaAddress(IAddress):
         hrp, address_decode = bech32_decode(
             kwargs.get("hrp", cls.hrp), address
         )
+        if address_decode is None:
+            raise ValueError("Invalid Bech32 address")
 
         if len(address_decode) != 20:
             raise ValueError(f"Invalid length (expected: {20}, got: {len(address_decode)})")

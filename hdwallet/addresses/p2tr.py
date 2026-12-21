@@ -155,6 +155,8 @@ class P2TRAddress(IAddress):
         witness_version, address_decode = segwit_decode(
             kwargs.get("hrp", cls.hrp), address
         )
+        if address_decode is None:
+            raise ValueError("Invalid SegWit address")
 
         expected_length: int = SLIP10Secp256k1PublicKey.compressed_length() - 1
         if len(address_decode) != expected_length:

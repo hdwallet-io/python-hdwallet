@@ -103,9 +103,12 @@ def convertbits(data, frombits, tobits, pad=True):
 def bech32_decode(hrp, addr):
     """Compute a Bech32 string given HRP and data values."""
     hrpgot, data = base_bech32_decode(addr)
-    if hrpgot != hrp:
+    if hrpgot != hrp or not data:
         return None, None
-    return data[0], bytes(bytearray(convertbits(data, 5, 8, False)))
+    decoded = convertbits(data, 5, 8, False)
+    if decoded is None:
+        return None, None
+    return data[0], bytes(bytearray(decoded))
 
 
 def bech32_encode(hrp, witprog):
