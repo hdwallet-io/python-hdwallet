@@ -388,6 +388,8 @@ THT: str = "THT"
 # TOA Coin
 TOA: str = "TOA"
 # The Open Network
+# Triangles
+TRI: str = "TRI"
 # Tron
 TRX: str = "TRX"
 # TWINS
@@ -626,6 +628,7 @@ __all__: List[str] = [
     "THETA",
     "THT",
     "TOA",
+    "TRI",
     "TRX",
     "TWINS",
     "USC",
