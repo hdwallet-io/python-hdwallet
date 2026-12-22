@@ -6,10 +6,11 @@
 # file COPYING or https://opensource.org/license/mit
 
 from hdwallet import HDWallet
-from hdwallet.cryptocurrencies import CRYPTOCURRENCIES
-from hdwallet.derivations import DERIVATIONS
-from hdwallet.mnemonics import ElectrumV2Mnemonic
-from hdwallet.hds import HDS
+from hdwallet.cryptocurrencies import CRYPTOCURRENCIES, Bitcoin
+from hdwallet.derivations import DERIVATIONS, ElectrumDerivation
+from hdwallet.mnemonics import ElectrumV2Mnemonic, ELECTRUM_V2_MNEMONIC_TYPES
+from hdwallet.consts import MODES, PUBLIC_KEY_TYPES
+from hdwallet.hds import HDS, ElectrumV2HD
 
 
 def test_segiwt_from_mnemonic(data):
@@ -68,3 +69,26 @@ def test_segiwt_from_mnemonic(data):
     del dump["derivations"]
     dump["derivation"] = data["hdwallet"]["Electrum-V2"]["segwit"]["derivations"][-1].copy()
     assert hdwallet.dump() == dump
+
+
+def test_segwit_from_mnemonic_also_valid_bip39():
+
+    # Electrum's tests/test_commands.py (test_getprivatekeyforpath) restores this
+    # segwit mnemonic, which is also a valid BIP39 mnemonic, and gets this key at m/0/10000
+    hdwallet: HDWallet = HDWallet(
+        cryptocurrency=Bitcoin,
+        hd=ElectrumV2HD,
+        network=Bitcoin.NETWORKS.TESTNET,
+        mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.SEGWIT,
+        mode=MODES.SEGWIT,
+        public_key_type=PUBLIC_KEY_TYPES.COMPRESSED
+    ).from_mnemonic(
+        mnemonic=ElectrumV2Mnemonic(
+            mnemonic="north rent dawn bunker hamster invest wagon market romance pig either squeeze",
+            mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.SEGWIT
+        )
+    ).from_derivation(
+        derivation=ElectrumDerivation(change=0, address=10000)
+    )
+
+    assert hdwallet.wif() == "cUzm7zPpWgLYeURgff4EsoMjhskCpsviBH4Y3aZcrBX8UJSRPjC2"
