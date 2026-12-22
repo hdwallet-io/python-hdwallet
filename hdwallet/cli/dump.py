@@ -69,6 +69,7 @@ def dump(**kwargs) -> None:
             staking_public_key=kwargs.get("staking_public_key"),
             mode=kwargs.get("mode"),
             mnemonic_type=kwargs.get("mnemonic_type"),
+            legacy=kwargs.get("legacy"),
             checksum=kwargs.get("checksum"),
             payment_id=kwargs.get("payment_id"),
             semantic=semantic
@@ -95,7 +96,8 @@ def dump(**kwargs) -> None:
                 hdwallet.from_mnemonic(
                     mnemonic=MNEMONICS.mnemonic(name=kwargs.get("mnemonic_client")).__call__(
                         mnemonic=kwargs.get("mnemonic"),
-                        mnemonic_type=kwargs.get("mnemonic_type")
+                        mnemonic_type=kwargs.get("mnemonic_type"),
+                        legacy=kwargs.get("legacy")
                     )
                 )
             else:

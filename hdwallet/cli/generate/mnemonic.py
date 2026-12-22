@@ -76,9 +76,11 @@ def generate_mnemonic(**kwargs) -> None:
                         entropy=kwargs.get("entropy"),
                         language=language,
                         mnemonic_type=kwargs.get("mnemonic_type"),
-                        max_attempts=kwargs.get("max_attempts")
+                        max_attempts=kwargs.get("max_attempts"),
+                        legacy=kwargs.get("legacy")
                     ),
-                    mnemonic_type=kwargs.get("mnemonic_type")
+                    mnemonic_type=kwargs.get("mnemonic_type"),
+                    legacy=kwargs.get("legacy")
                 )
             elif kwargs.get("client") == MoneroMnemonic.name():
                 mnemonic: IMnemonic = MoneroMnemonic(
@@ -101,9 +103,11 @@ def generate_mnemonic(**kwargs) -> None:
                         words=words,
                         language=language,
                         mnemonic_type=kwargs.get("mnemonic_type"),
-                        max_attempts=kwargs.get("max_attempts")
+                        max_attempts=kwargs.get("max_attempts"),
+                        legacy=kwargs.get("legacy")
                     ),
-                    mnemonic_type=kwargs.get("mnemonic_type")
+                    mnemonic_type=kwargs.get("mnemonic_type"),
+                    legacy=kwargs.get("legacy")
                 )
             else:
                 mnemonic: IMnemonic = MNEMONICS.mnemonic(name=kwargs.get("client")).__call__(
@@ -119,6 +123,8 @@ def generate_mnemonic(**kwargs) -> None:
         }
         if mnemonic.name() == ElectrumV2Mnemonic.name():
             output["mnemonic_type"] = kwargs.get("mnemonic_type")
+            if kwargs.get("legacy"):
+                output["legacy"] = True
         click.echo(json.dumps(
             output, indent=kwargs.get("indent", 4), ensure_ascii=kwargs.get("ensure_ascii", False)
         ))

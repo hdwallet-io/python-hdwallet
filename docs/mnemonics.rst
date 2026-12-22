@@ -147,6 +147,17 @@ True
 >>> ElectrumV2Mnemonic.is_valid(mnemonic="纠 八 响 帐 乙 牢 碗 头 术 透 德 砖", mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.SEGWIT)
 True
 
+Electrum-V2 mnemonics are normalized like Electrum's ``normalize_text`` (lower case, accents removed, no spaces
+between CJK characters). Mnemonics made by hdwallet v3.7.1 and earlier, which were normalized with NFKD only, can be
+opened with ``legacy=True``:
+
+>>> ElectrumV2Mnemonic.is_valid(mnemonic="松 因 鼻 综 走 遇 欧 冒 们 橡 二 皮 纷 什 督 绳 激 结 零 疾 纶 悉 紧 和", mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.STANDARD)
+False
+>>> ElectrumV2Mnemonic.is_valid(mnemonic="松 因 鼻 综 走 遇 欧 冒 们 橡 二 皮 纷 什 督 绳 激 结 零 疾 纶 悉 紧 和", mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.STANDARD, legacy=True)
+True
+>>> ElectrumV2Mnemonic(mnemonic="松 因 鼻 综 走 遇 欧 冒 们 橡 二 皮 纷 什 督 绳 激 结 零 疾 纶 悉 紧 和", mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.STANDARD, legacy=True).legacy()
+True
+
 .. autoclass:: hdwallet.mnemonics.monero.mnemonic.MoneroMnemonic
     :members:
 

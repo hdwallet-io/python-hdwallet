@@ -4,11 +4,11 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit
 
+import unicodedata
+
 from typing import (
     Optional, Union
 )
-
-import unicodedata
 
 from ...crypto import pbkdf2_hmac_sha512
 from ...exceptions import MnemonicError
@@ -51,7 +51,8 @@ class ElectrumV2Seed(ISeed):
         cls,
         mnemonic: Union[str, IMnemonic],
         passphrase: Optional[str] = None,
-        mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.STANDARD
+        mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.STANDARD,
+        legacy: bool = False
     ) -> str:
         """
         Converts an Electrum V2 mnemonic phrase to its corresponding seed.
@@ -62,20 +63,31 @@ class ElectrumV2Seed(ISeed):
         :type passphrase: Optional[str]
         :param mnemonic_type: The type of Electrum V2 mnemonic, defaults to STANDARD.
         :type mnemonic_type: str
+        :param legacy: Derive the seed the way hdwallet did before it followed Electrum's
+            ``normalize_text``: the words in NFKD and lower case, and the passphrase in NFKD only.
+            Opens Electrum-V2 mnemonics that earlier versions generated, most Spanish and Chinese ones
+            not being valid Electrum seeds. Also used when ``mnemonic`` is an `ElectrumV2Mnemonic`
+            created with ``legacy=True``. Defaults to `False`.
+        :type legacy: bool
 
         :return: The derived seed as a string.
         :rtype: str
         """
 
+        if isinstance(mnemonic, ElectrumV2Mnemonic) and mnemonic.legacy():
+            legacy = True
         mnemonic = (
             mnemonic.mnemonic() if isinstance(mnemonic, IMnemonic) else mnemonic
         )
-        if not ElectrumV2Mnemonic.is_valid(mnemonic=mnemonic, mnemonic_type=mnemonic_type):
+        if not ElectrumV2Mnemonic.is_valid(mnemonic=mnemonic, mnemonic_type=mnemonic_type, legacy=legacy):
             raise MnemonicError(f"Invalid {cls.name()} mnemonic words")
 
-        salt: str = unicodedata.normalize("NFKD", (
-            (cls.seed_salt_modifier + passphrase) if passphrase else cls.seed_salt_modifier
-        ))
+        if legacy:
+            password: str = " ".join(ElectrumV2Mnemonic.normalize(mnemonic))
+            salt: str = unicodedata.normalize("NFKD", cls.seed_salt_modifier + (passphrase or ""))
+        else:
+            password: str = ElectrumV2Mnemonic.normalize_text(mnemonic)
+            salt: str = cls.seed_salt_modifier + ElectrumV2Mnemonic.normalize_text(passphrase or "")
         return bytes_to_string(pbkdf2_hmac_sha512(
-            password=mnemonic, salt=salt, iteration_num=cls.seed_pbkdf2_rounds
+            password=password, salt=salt, iteration_num=cls.seed_pbkdf2_rounds
         ))

@@ -6,6 +6,7 @@
 # file COPYING or https://opensource.org/license/mit
 
 import json
+import unicodedata
 
 from hdwallet.cli.__main__ import cli_main
 
@@ -110,3 +111,13 @@ def test_cli_mnemonic(data, cli_tester):
                         mnemonic=mnemonic_data["languages"][language]
                     )
 
+
+
+def test_cli_mnemonic_electrum_v2_legacy(cli_tester):
+
+    output = json.loads(cli_tester.invoke(cli_main, [
+        "generate", "mnemonic", "--client", "Electrum-V2", "--language", "spanish", "--mnemonic-type", "standard",
+        "--entropy", "e8f32e723decf4051aefac8e2c93c9c5b214313817cdb01a1494b917c8436b35", "--legacy", "true"
+    ]).output)
+    assert output["mnemonic"] == unicodedata.normalize("NFKD", "lección anís temor moho canica luz líquido rostro acoso regalo altar flota morsa burla imán paso freír asiento laico sutil tenaz roce dueño abrazo")
+    assert output["legacy"] is True

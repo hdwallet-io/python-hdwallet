@@ -28,7 +28,8 @@ def generate_seed(**kwargs) -> None:
 
         if kwargs.get("client") == "Electrum-V2":
             if not MNEMONICS.mnemonic(name="Electrum-V2").is_valid(
-                mnemonic=kwargs.get("mnemonic"), mnemonic_type=kwargs.get("mnemonic_type")
+                mnemonic=kwargs.get("mnemonic"), mnemonic_type=kwargs.get("mnemonic_type"),
+                legacy=kwargs.get("legacy")
             ):
                 click.echo(click.style(f"Invalid Electrum-V2 mnemonic"), err=True)
                 sys.exit()
@@ -59,7 +60,8 @@ def generate_seed(**kwargs) -> None:
                 seed=ElectrumV2Seed.from_mnemonic(
                     mnemonic=kwargs.get("mnemonic"),
                     passphrase=kwargs.get("passphrase"),
-                    mnemonic_type=kwargs.get("mnemonic_type")
+                    mnemonic_type=kwargs.get("mnemonic_type"),
+                    legacy=kwargs.get("legacy")
                 )
             )
         else:
@@ -76,6 +78,8 @@ def generate_seed(**kwargs) -> None:
             output["cardano_type"] = kwargs.get("cardano_type")
         elif seed.name() == ElectrumV2Seed.name():
             output["mnemonic_type"] = kwargs.get("mnemonic_type")
+            if kwargs.get("legacy"):
+                output["legacy"] = True
         click.echo(json.dumps(
             output, indent=kwargs.get("indent", 4), ensure_ascii=kwargs.get("ensure_ascii", False)
         ))
