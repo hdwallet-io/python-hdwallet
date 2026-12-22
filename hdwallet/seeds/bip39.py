@@ -67,9 +67,12 @@ class BIP39Seed(ISeed):
         if not BIP39Mnemonic.is_valid(mnemonic=mnemonic):
             raise MnemonicError(f"Invalid {cls.name()} mnemonic words")
 
+        # BIP39 hashes the sentence in NFKD; is_valid() accepts other forms
+        # (composed accents, U+3000 separators, upper case), so hash the words it checked.
+        normalized_mnemonic: str = " ".join(BIP39Mnemonic.normalize(mnemonic))
         salt: str = unicodedata.normalize("NFKD", (
             (cls.seed_salt_modifier + passphrase) if passphrase else cls.seed_salt_modifier
         ))
         return bytes_to_string(pbkdf2_hmac_sha512(
-            password=mnemonic, salt=salt, iteration_num=cls.seed_pbkdf2_rounds
+            password=normalized_mnemonic, salt=salt, iteration_num=cls.seed_pbkdf2_rounds
         ))
