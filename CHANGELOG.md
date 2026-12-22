@@ -14,12 +14,12 @@
 
 **New Additions:**
 
-- Add: Internet-Computer cryptocurrency with the `account-id` (default, as Trust Wallet and exchanges show it) and `principal` addresses (#48)
+- Add: Internet-Computer cryptocurrency with the `account-id` (default, as Trust Wallet and exchanges show it) and `principal` addresses (#48). @meherett
 - Add: Polkadot cryptocurrency for Ed25519 accounts, with SS58 addresses on any network format (`0` Polkadot, `2` Kusama, `42` Substrate); Sr25519 (the Polkadot.js default) is not supported yet. @itsm3abena
 - Add: Triangles cryptocurrency with SLIP-0044 coin type 2223. @SamiAhmed7777
 - Add: LNURL-Auth (LUD-05) linking key derivation. @itsm3abena
 - Add: SegWit addresses, message prefix and testnet to Mazacoin. @SamiAhmed7777
-- Add: `legacy` option of Electrum-V2 (`ElectrumV2Mnemonic`, `ElectrumV2Seed`, `HDWallet` and the CLI `--legacy`), which opens mnemonics made by v3.7.1 and earlier with their old normalization
+- Add: `legacy` option of Electrum-V2 (`ElectrumV2Mnemonic`, `ElectrumV2Seed`, `HDWallet` and the CLI `--legacy`), which opens mnemonics made by v3.7.1 and earlier with their old normalization. @meherett
 
 **Fix Bugs:**
 
@@ -29,7 +29,7 @@
 - Fix: BIP32 rejects the invalid extended keys of test vector 5. @mounirrquiba
 - Fix: Bech32 and SegWit address decoding raises an error instead of returning `None`, and P2WPKH & P2WSH decoding checks the witness version and program length. @gtsmmst @mounirrquiba
 - Fix: `NotImplementedError` raised instead of `NotImplemented`. @itzzdev09
-- Fix: `hdwallet dumps` for The-Open-Network and Tezos, and `--include` is no longer replaced by the default columns of some cryptocurrencies
+- Fix: `hdwallet dumps` for The-Open-Network and Tezos, and `--include` is no longer replaced by the default columns of some cryptocurrencies. @meherett
 
 **Merged pull requests:**
 
@@ -53,8 +53,8 @@
 
 - Fix: Base58 decode of characters outside the alphabet (`0`, `O`, `I`, `l`, ...), which were read as the digit -1, so a Base58Check string with an invalid character could still pass the checksum. @dhyabi2
 - Fix: Nano address decode, which accepts the legacy `xrb_` prefix and rejects nonzero padding bits, like the Nano node. @dhyabi2
-- Fix: random BIP39 mnemonic language test, which failed when a mnemonic was valid in more than one wordlist
-- Fix: Bitcoin Cash, Bitcoin-Cash-SLP & eCash addresses in the documentation, and the missing BitcoinCash & The-Open-Network addresses in the README & documentation
+- Fix: random BIP39 mnemonic language test, which failed when a mnemonic was valid in more than one wordlist. @meherett
+- Fix: Bitcoin Cash, Bitcoin-Cash-SLP & eCash addresses in the documentation, and the missing BitcoinCash & The-Open-Network addresses in the README & documentation. @meherett
 
 **Merged pull requests:**
 
@@ -76,47 +76,47 @@
 
 - Add: Bismuth cryptocurrency with `Bis1` mainnet & `tBis` testnet P2PKH addresses. @alias-bitsignal
 - Add: The-Open-Network cryptocurrency with `v4r2` & `v5r1` wallet addresses, bounceable and non-bounceable, on mainnet & testnet. @itsm3abena
-- Add: Trust Wallet client example, which generates the Trust Wallet The-Open-Network wallet (`clients/trust_wallet.py`)
+- Add: Trust Wallet client example, which generates the Trust Wallet The-Open-Network wallet (`clients/trust_wallet.py`). @meherett
 - Add: test of hardened derivation from an xpublic key, which must raise an error. @chenluyong
 - Add: CashTokens token-aware CashAddr addresses for Bitcoin Cash, with `address_type="token"` (`bitcoincash:z...`). @hantyrram
-- Add: optional `coincurve` extra (`pip install hdwallet[coincurve]`); without it, the pure-Python `ecdsa` SLIP10-Secp256k1 backend is selected automatically
+- Add: optional `coincurve` extra (`pip install hdwallet[coincurve]`); without it, the pure-Python `ecdsa` SLIP10-Secp256k1 backend is selected automatically. @meherett
 - Add: `py.typed` marker, so type checkers treat `hdwallet` as a typed package. @ketpatil77
-- Add: Python 3.14 support
-- Add: Base cryptocurrency symbol
+- Add: Python 3.14 support. @meherett
+- Add: Base cryptocurrency symbol. @meherett
 
 **Enhancements:**
 
-- Change: packaging from `setup.py` & `requirements/*.txt` to `pyproject.toml` (PEP 621), with the SPDX `MIT` license expression (PEP 639)
-- Change: CI into separate tests & publish workflows; releases are published to PyPI with Trusted Publishing and to GitHub with the same files
-- Update: spec-compliant CashAddr decoding, which verifies the checksum when the prefix is omitted and rejects mixed case, wrong version bytes and wrong hash sizes
-- Update: eCash cryptocurrency configs
-- Update: documentation on Read the Docs with Ubuntu 24.04 & Python 3.13 (Sphinx 9.2), and the README donation section
-- Drop: Python 3.9 support (end-of-life since October 2025); Python 3.9 users keep receiving v3.6.1
-- Drop: unused `use_default_path` option of HDWallet
+- Change: packaging from `setup.py` & `requirements/*.txt` to `pyproject.toml` (PEP 621), with the SPDX `MIT` license expression (PEP 639). @meherett
+- Change: CI into separate tests & publish workflows; releases are published to PyPI with Trusted Publishing and to GitHub with the same files. @meherett
+- Update: spec-compliant CashAddr decoding, which verifies the checksum when the prefix is omitted and rejects mixed case, wrong version bytes and wrong hash sizes. @meherett
+- Update: eCash cryptocurrency configs. @meherett
+- Update: documentation on Read the Docs with Ubuntu 24.04 & Python 3.13 (Sphinx 9.2), and the README donation section. @meherett
+- Drop: Python 3.9 support (end-of-life since October 2025); Python 3.9 users keep receiving v3.6.1. @meherett
+- Drop: unused `use_default_path` option of HDWallet. @meherett
 
 **Fix Bugs:**
 
-- Fix: `pip install hdwallet` failing while building coincurve, on Python 3.14, on Windows without a C compiler and with Poetry
-- Fix: invalid Stellar addresses, which were encoded with the secret seed version byte (`S...`) instead of the account ID one (`G...`)
-- Fix: derivations deeper than 255, which created extended keys that couldn't be serialized; they now raise `DerivationError`
-- Fix: BitcoinCash address implementation
-- Fix: `XPublicKeyError` of `from_xpublic_key` in HDWallet
-- Fix: Electrum-V1 & V2 HD name check of address in HDWallet
-- Fix: serialize version int type
-- Fix: `keccak256` function name typo of crypto
+- Fix: `pip install hdwallet` failing while building coincurve, on Python 3.14, on Windows without a C compiler and with Poetry. @meherett
+- Fix: invalid Stellar addresses, which were encoded with the secret seed version byte (`S...`) instead of the account ID one (`G...`). @meherett
+- Fix: derivations deeper than 255, which created extended keys that couldn't be serialized; they now raise `DerivationError`. @meherett
+- Fix: BitcoinCash address implementation. @meherett
+- Fix: `XPublicKeyError` of `from_xpublic_key` in HDWallet. @meherett
+- Fix: Electrum-V1 & V2 HD name check of address in HDWallet. @meherett
+- Fix: serialize version int type. @meherett
+- Fix: `keccak256` function name typo of crypto. @meherett
 - Fix: missing requirements files in the source distribution, which prevented building a wheel from it. @ketpatil77
-- Fix: tox environments, which never installed the package and ran every environment on one interpreter
-- Fix: documentation build errors of the CLI `--indexes` option
+- Fix: tox environments, which never installed the package and ran every environment on one interpreter. @meherett
+- Fix: documentation build errors of the CLI `--indexes` option. @meherett
 
 **Dependencies:**
 
 - Update: `pynacl` 1.6.2,<2 package (CVE-2025-69277). @loganaden
 - Update: `pycryptodome` 3.20,<5 package. @itzzdev09
 - Update: `coincurve` 20.0.0,<22 package, now an optional extra. @Formator
-- Update: `cbor2` 5.6.1,<7 package
-- Update: `bip38` 1.5.1,<2 cli package (adds Bismuth)
-- Update: `sphinx` 8.1.3,<10 & `furo` 2025.12.19 docs packages
-- Update: `pytest` 8.3.2,<10 tests package
+- Update: `cbor2` 5.6.1,<7 package. @meherett
+- Update: `bip38` 1.5.1,<2 cli package (adds Bismuth). @meherett
+- Update: `sphinx` 8.1.3,<10 & `furo` 2025.12.19 docs packages. @meherett
+- Update: `pytest` 8.3.2,<10 tests package. @meherett
 
 **Closed issues:**
 
@@ -145,11 +145,11 @@
 
 **Enhancements:**
 
-- Update: retrieve ECC name from HD class in HDWallet
+- Update: retrieve ECC name from HD class in HDWallet. @meherett
 
 **Fix Bugs:**
 
-- Fix: parent-fingerprint of AlgorandHD implementation
+- Fix: parent-fingerprint of AlgorandHD implementation. @meherett
 
 ## [v3.6.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.6.0) (2025-07-31)
 
@@ -163,12 +163,12 @@
 
 **New Additions:**
 
-- Add: Algorand foundation xHD (AlgorandHD) implementation
+- Add: Algorand foundation xHD (AlgorandHD) implementation. @meherett
 
 **Enhancements:**
 
-- Modify: BIP32 HD to accept custom ECC on HDWallet class
-- Change: default Algorand cryptocurrency ECC to `Kholaw-Ed25519`
+- Modify: BIP32 HD to accept custom ECC on HDWallet class. @meherett
+- Change: default Algorand cryptocurrency ECC to `Kholaw-Ed25519`. @meherett
 
 ## [v3.5.1](https://github.com/hdwallet-io/python-hdwallet/tree/v3.5.1) (2025-07-20)
 
@@ -176,24 +176,24 @@
 
 **New Additions:**
 
-- Add: `SEMANTICS`, `DEFAULT_SEMANTIC`, `DEFAUT_PATH` & `SUPPORT_BIP38` values in all cryptocurrencies. 
-- Add: `NAME` value in all networks. 
-- Add: `name_only` param for change, role, and ecc indexes on derivation
+- Add: `SEMANTICS`, `DEFAULT_SEMANTIC`, `DEFAUT_PATH` & `SUPPORT_BIP38` values in all cryptocurrencies. @meherett
+- Add: `NAME` value in all networks. @meherett
+- Add: `name_only` param for change, role, and ecc indexes on derivation. @meherett
 
 **Enhancements:**
 
-- Change: getting `raw` of Point to `raw_encode`
-- Modify: ECC implementation for `HDWDerivation`
-- Modify: return language value & `from_entropy` funcs of all Mnemonics
-- Refactor: renamed `ecc` to `eccs`
-- Refactor: renamed `const` to `consts`
+- Change: getting `raw` of Point to `raw_encode`. @meherett
+- Modify: ECC implementation for `HDWDerivation`. @meherett
+- Modify: return language value & `from_entropy` funcs of all Mnemonics. @meherett
+- Refactor: renamed `ecc` to `eccs`. @meherett
+- Refactor: renamed `const` to `consts`. @meherett
 
 **Fix Bugs:**
 
-- Fix: `version` of CardanoHD `root_xprivate_key` & `xprivate_key` functions
-- Fix: Unknown arg name for all Seed `from_mnemonic` functions
-- Fix: `from_index` function setup of `CustomDerivation`
-- Fix: `public_key_type` of Electrum-V2 HD segwit-address
+- Fix: `version` of CardanoHD `root_xprivate_key` & `xprivate_key` functions. @meherett
+- Fix: Unknown arg name for all Seed `from_mnemonic` functions. @meherett
+- Fix: `from_index` function setup of `CustomDerivation`. @meherett
+- Fix: `public_key_type` of Electrum-V2 HD segwit-address. @meherett
 
 ## [v3.4.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.4.0) (2025-03-15)
 
@@ -207,12 +207,12 @@
 
 **New Additions:**
 
-- Add: `is_valid` function for validating entropies & seeds hex string
-- Add: `is_valid_key` function for validating extended(x)-keys string
+- Add: `is_valid` function for validating entropies & seeds hex string. @meherett
+- Add: `is_valid_key` function for validating extended(x)-keys string. @meherett
 
 **Fix Bugs:**
 
-- Fix: Phantom client base58 encode of Solana
+- Fix: Phantom client base58 encode of Solana. @meherett
 
 ## [v3.3.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.3.0) (2025-02-16)
 
@@ -226,13 +226,13 @@
 
 **Improvements:**
 
-- Add: SLIP-0044 coin types on single file
-- Update: All cryptocurrencies coin-type into SLIP44
-- Modify: Both `eCash` & `e-Gulden` class names
+- Add: SLIP-0044 coin types on single file. @meherett
+- Update: All cryptocurrencies coin-type into SLIP44. @meherett
+- Modify: Both `eCash` & `e-Gulden` class names. @meherett
 
 **Fix Bugs:**
 
-- Fix: Osmosis coin-type into `10000118` value
+- Fix: Osmosis coin-type into `10000118` value. @meherett
 
 ## [v3.2.3](https://github.com/hdwallet-io/python-hdwallet/tree/v3.2.3) (2025-01-14)
 
@@ -240,13 +240,13 @@
 
 **Improvements:**
 
-- Update: The HDWDerivation `ecc` parameter now accepts an ECC instance
-- Drop: List items are converted into a string in case of an exception
+- Update: The HDWDerivation `ecc` parameter now accepts an ECC instance. @meherett
+- Drop: List items are converted into a string in case of an exception. @meherett
 
 **Fix Bugs:**
 
-- Fix: HDWDerivation `ecc` constant value on clean
-- Fix: ECC parameter instant checker on HDWDerivation
+- Fix: HDWDerivation `ecc` constant value on clean. @meherett
+- Fix: ECC parameter instant checker on HDWDerivation. @meherett
 
 ## [v3.2.1](https://github.com/hdwallet-io/python-hdwallet/tree/v3.2.1) (2025-01-08)
 
@@ -254,7 +254,7 @@
 
 **Fix Bugs:**
 
-- Fix: import SeedError exception on Cardano seed
+- Fix: import SeedError exception on Cardano seed. @meherett
 
 ## [v3.2.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.2.0) (2024-12-15)
 
@@ -262,13 +262,13 @@
 
 **Improvements:**
 
-- Modify default address assignment to align with HD wallet standards and semantic configurations.
-- Set default Electrum V1 and V2 HD's wif_prefix into `Bitcoin.NETWORKS.MAINNET.WIF_PREFIX`
+- Modify default address assignment to align with HD wallet standards and semantic configurations. @meherett
+- Set default Electrum V1 and V2 HD's wif_prefix into `Bitcoin.NETWORKS.MAINNET.WIF_PREFIX`. @meherett
 
 **Fix Bugs:**
 
-- Fix: WIF value return funcs of BIP32, Electrum-V1 & Electrum-V2 HD's
-- Fix: Tezos address return function
+- Fix: WIF value return funcs of BIP32, Electrum-V1 & Electrum-V2 HD's. @meherett
+- Fix: Tezos address return function. @meherett
 
 **Closed issues:**
 
@@ -280,24 +280,24 @@
 
 **New Additions:**
 
-- Add `WIFError` class on exception
-- Add more const values for `SLIP10_SECP256K1_CONST`
+- Add `WIFError` class on exception. @meherett
+- Add more const values for `SLIP10_SECP256K1_CONST`. @meherett
   - PRIVATE_KEY_UNCOMPRESSED_PREFIX=0x00, 
   - PRIVATE_KEY_COMPRESSED_PREFIX=0x01 
   - CHECKSUM_BYTE_LENGTH=4
 
 **Enhancements:**
 
-- Upgrade Wallet Import Format (WIF) implementations of all functions
-- Update `from_wif`, `root_wif`, and `wif` of BIP32 HD functions
-- Update `from_wif`, `master_wif`, and `wif` of Electrum-V1 HD functions
-- Update `master_wif`, and `wif` of Electrum-V2 HD functions
-- Update `master_wif`, `root_wif`, and `wif` of maine HDWallet functions
-- Moved `get_checksum` function from wif.py into crypto.py
+- Upgrade Wallet Import Format (WIF) implementations of all functions. @meherett
+- Update `from_wif`, `root_wif`, and `wif` of BIP32 HD functions. @meherett
+- Update `from_wif`, `master_wif`, and `wif` of Electrum-V1 HD functions. @meherett
+- Update `master_wif`, and `wif` of Electrum-V2 HD functions. @meherett
+- Update `master_wif`, `root_wif`, and `wif` of maine HDWallet functions. @meherett
+- Moved `get_checksum` function from wif.py into crypto.py. @meherett
 
 **Fix Bugs:**
 
-- Fix Cardano testnet network extended versions
+- Fix Cardano testnet network extended versions. @meherett
 
 **Merge pull requests:**
 
@@ -309,7 +309,7 @@
 
 **Improvements:**
 
-- Include a Source link in our PyPI metadata, pointing directly to this repository. 
+- Include a Source link in our PyPI metadata, pointing directly to this repository. @meherett
 
 ## [v3.0.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.0.0) (2024-11-26)
 
