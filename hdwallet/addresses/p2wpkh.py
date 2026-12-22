@@ -87,4 +87,6 @@ class P2WPKHAddress(IAddress):
         witness_version, address_decode = segwit_decode(
             kwargs.get("hrp", cls.hrp), address
         )
+        if address_decode is None:
+            raise ValueError("Invalid SegWit address")
         return bytes_to_string(address_decode)
