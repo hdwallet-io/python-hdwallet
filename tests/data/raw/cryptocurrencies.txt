@@ -154,6 +154,7 @@ Phore                   PHR         444               mainnet               SLIP
 Pi-Network               PI       314159              mainnet                SLIP10-Ed25519
 Pinkcoin                PINK        117               mainnet               SLIP10-Secp256k1
 Pivx                    PIVX        119           mainnet, testnet          SLIP10-Secp256k1
+Polkadot                DOT         354               mainnet                SLIP10-Ed25519
 Polygon                MATIC        60                mainnet               SLIP10-Secp256k1
 PoSW-Coin               POSW        47                mainnet               SLIP10-Secp256k1
 Potcoin                 POT         81                mainnet               SLIP10-Secp256k1

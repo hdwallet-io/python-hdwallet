@@ -165,6 +165,7 @@ from .phore import Phore
 from .pinetwork import PiNetwork
 from .pinkcoin import Pinkcoin
 from .pivx import Pivx
+from .polkadot import Polkadot
 from .polygon import Polygon
 from .poswcoin import PoSWCoin
 from .potcoin import Potcoin
@@ -384,6 +385,7 @@ class CRYPTOCURRENCIES:
         PiNetwork.NAME: PiNetwork,
         Pinkcoin.NAME: Pinkcoin,
         Pivx.NAME: Pivx,
+        Polkadot.NAME: Polkadot,
         Polygon.NAME: Polygon,
         PoSWCoin.NAME: PoSWCoin,
         Potcoin.NAME: Potcoin,

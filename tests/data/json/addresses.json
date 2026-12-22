@@ -12,6 +12,11 @@
                 "encode": "erd169rfvkp7ay2ys7rrtd2h65262q4sgdngrr07wajhxa6xkn6hj7xsdet995",
                 "decode": "d14696583ee9144878635b557d515a502b04366818dfe7765737746b4f57978d"
             },
+            "Polkadot": {
+                "name": "Polkadot",
+                "encode": "15jPyeeAX1QM9CeLj5xEcMtzship4qYj4iVxVYF82zJa6pCq",
+                "decode": "d14696583ee9144878635b557d515a502b04366818dfe7765737746b4f57978d"
+            },
             "Solana": {
                 "name": "Solana",
                 "encode": "F5vdvUASQmeL76F62X4ff7uR3EQegeCibH7M72pY2qK2",

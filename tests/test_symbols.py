@@ -163,6 +163,7 @@ def test_symbols():
 	assert PI == "PI"
 	assert PINK == "PINK"
 	assert PIVX == "PIVX"
+	assert DOT == "DOT"
 	assert MATIC == "MATIC"
 	assert POSW == "POSW"
 	assert POT == "POT"

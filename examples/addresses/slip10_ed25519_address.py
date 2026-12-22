@@ -6,6 +6,7 @@ from hdwallet.eccs import (
 from hdwallet.addresses import (
     AlgorandAddress,
     MultiversXAddress,
+    PolkadotAddress,
     SolanaAddress,
     StellarAddress,
     TezosAddress,
@@ -40,6 +41,10 @@ multivers_x_public_key: str = MultiversXAddress.decode(
     address=multivers_x_address, hrp=MultiversX.NETWORKS.MAINNET.HRP
 )
 print("MultiversX Address:", multivers_x_address, multivers_x_public_key)
+
+polkadot_address: str = PolkadotAddress.encode(public_key=public_key)
+polkadot_public_key: str = PolkadotAddress.decode(address=polkadot_address)
+print("Polkadot Address:", polkadot_address, polkadot_public_key)
 
 solana_address: str = SolanaAddress.encode(public_key=public_key)
 solana_public_key: str = SolanaAddress.decode(address=solana_address)

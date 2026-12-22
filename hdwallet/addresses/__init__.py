@@ -35,6 +35,7 @@ from .p2wpkh import P2WPKHAddress
 from .p2wpkh_in_p2sh import P2WPKHInP2SHAddress
 from .p2wsh import P2WSHAddress
 from .p2wsh_in_p2sh import P2WSHInP2SHAddress
+from .polkadot import PolkadotAddress
 from .ripple import RippleAddress
 from .solana import SolanaAddress
 from .stellar import StellarAddress
@@ -111,6 +112,8 @@ class ADDRESSES:
     +------------------+--------------------------------------------------------------------+
     | P2WSH-In-P2SH    | :class:`hdwallet.addresses.p2wsh_in_p2sh.P2WSHInP2SHAddress`       |
     +------------------+--------------------------------------------------------------------+
+    | Polkadot         | :class:`hdwallet.addresses.polkadot.PolkadotAddress`               |
+    +------------------+--------------------------------------------------------------------+
     | Ripple           | :class:`hdwallet.addresses.ripple.RippleAddress`                   |
     +------------------+--------------------------------------------------------------------+
     | Solana           | :class:`hdwallet.addresses.solana.SolanaAddress`                   |
@@ -159,6 +162,7 @@ class ADDRESSES:
         P2WPKHInP2SHAddress.name(): P2WPKHInP2SHAddress,
         P2WSHAddress.name(): P2WSHAddress,
         P2WSHInP2SHAddress.name(): P2WSHInP2SHAddress,
+        PolkadotAddress.name(): PolkadotAddress,
         RippleAddress.name(): RippleAddress,
         SolanaAddress.name(): SolanaAddress,
         StellarAddress.name(): StellarAddress,

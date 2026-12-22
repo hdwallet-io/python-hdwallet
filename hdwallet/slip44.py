@@ -161,6 +161,7 @@ class CoinTypes:  # https://github.com/satoshilabs/slips/blob/master/slip-0044.m
     PiNetwork: int = 314159
     Pinkcoin: int = 117
     Pivx: int = 119
+    Polkadot: int = 354
     Polygon: int = 60  # Ethereum
     PoSWCoin: int = 47
     Potcoin: int = 81
