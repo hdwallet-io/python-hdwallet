@@ -1,5 +1,50 @@
 # Changelog
 
+## [v3.8.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.8.0) (2026-12-22)
+
+[Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.7.1...v3.8.0)
+
+**New Cryptocurrencies:**
+
+| Name                                                 | Symbol | Coin Type | Networks  |
+|:-----------------------------------------------------|:------:|:---------:|:---------:|
+| [Internet-Computer](https://internetcomputer.org)    |  ICP   |    223    | `mainnet` |
+| [Polkadot](https://polkadot.com)                     |  DOT   |    354    | `mainnet` |
+| [Triangles](https://github.com/SamiAhmed7777/tri7)   |  TRI   |   2223    | `mainnet` |
+
+**New Additions:**
+
+- Add: Internet-Computer cryptocurrency with the `account-id` (default, as Trust Wallet and exchanges show it) and `principal` addresses (#48)
+- Add: Polkadot cryptocurrency for Ed25519 accounts, with SS58 addresses on any network format (`0` Polkadot, `2` Kusama, `42` Substrate); Sr25519 (the Polkadot.js default) is not supported yet. [@itsm3abena](https://github.com/itsm3abena)
+- Add: Triangles cryptocurrency with SLIP-0044 coin type 2223. [@SamiAhmed7777](https://github.com/SamiAhmed7777)
+- Add: LNURL-Auth (LUD-05) linking key derivation. [@itsm3abena](https://github.com/itsm3abena)
+- Add: SegWit addresses, message prefix and testnet to Mazacoin. [@SamiAhmed7777](https://github.com/SamiAhmed7777)
+- Add: `legacy` option of Electrum-V2 (`ElectrumV2Mnemonic`, `ElectrumV2Seed`, `HDWallet` and the CLI `--legacy`), which opens mnemonics made by v3.7.1 and earlier with their old normalization
+
+**Fix Bugs:**
+
+- Fix: Electrum-V2 mnemonics and passphrases are normalized like Electrum's `normalize_text` (lower case, accents removed, no spaces between CJK characters), so mnemonics with accents or CJK words give the same seed as Electrum. Some Spanish and Chinese mnemonics made by earlier versions are no longer valid; open them with `legacy=True`. [@mounirrquiba](https://github.com/mounirrquiba)
+- Fix: Electrum-V2 mnemonics that are also valid BIP39 mnemonics are accepted, like Electrum does; they are still never generated. [@gtsmmst](https://github.com/gtsmmst)
+- Fix: `BIP39Seed.from_mnemonic` hashes the NFKD-normalized mnemonic, as BIP39 requires. [@mounirrquiba](https://github.com/mounirrquiba)
+- Fix: BIP32 rejects the invalid extended keys of test vector 5. [@mounirrquiba](https://github.com/mounirrquiba)
+- Fix: Bech32 and SegWit address decoding raises an error instead of returning `None`, and P2WPKH & P2WSH decoding checks the witness version and program length. [@gtsmmst](https://github.com/gtsmmst) [@mounirrquiba](https://github.com/mounirrquiba)
+- Fix: `NotImplementedError` raised instead of `NotImplemented`. [@itzzdev09](https://github.com/itzzdev09)
+- Fix: `hdwallet dumps` for The-Open-Network and Tezos, and `--include` is no longer replaced by the default columns of some cryptocurrencies
+
+**Merged pull requests:**
+
+- [[#137](https://github.com/hdwallet-io/python-hdwallet/pull/137)] Lnurl auth linking key
+- [[#138](https://github.com/hdwallet-io/python-hdwallet/pull/138)] Add segwit, message prefix and testnet to Mazacoin
+- [[#139](https://github.com/hdwallet-io/python-hdwallet/pull/139)] Raise NotImplementedError instead of NotImplemented
+- [[#141](https://github.com/hdwallet-io/python-hdwallet/pull/141)] Add native Cryptographic Triangles (TRI) BIP44 wallet support
+- [[#142](https://github.com/hdwallet-io/python-hdwallet/pull/142)] add: Polkadot support to HDWallet
+- [[#143](https://github.com/hdwallet-io/python-hdwallet/pull/143)] Fix: accept Electrum-V2 mnemonics that are also valid BIP39 mnemonics
+- [[#144](https://github.com/hdwallet-io/python-hdwallet/pull/144)] Fix: raise an error when a Bech32 or SegWit address fails to decode
+- [[#145](https://github.com/hdwallet-io/python-hdwallet/pull/145)] Normalize mnemonic before computing BIP39 seed
+- [[#147](https://github.com/hdwallet-io/python-hdwallet/pull/147)] Fix Electrum v2 seed normalization
+- [[#148](https://github.com/hdwallet-io/python-hdwallet/pull/148)] Reject invalid BIP32 vector 5 keys
+- [[#149](https://github.com/hdwallet-io/python-hdwallet/pull/149)] Validate P2WPKH and P2WSH decoding
+
 ## [v3.7.1](https://github.com/hdwallet-io/python-hdwallet/tree/v3.7.1) (2026-12-12)
 
 [Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.7.0...v3.7.1)
