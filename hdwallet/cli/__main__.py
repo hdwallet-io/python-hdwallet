@@ -105,6 +105,9 @@ def cli_entropy(**kwargs) -> None:
     "-mt", "--mnemonic-type", type=str, default="standard", help="Set Mnemonic type for Electrum-V2", show_default=True
 )
 @click.option(
+    "-lg", "--legacy", type=bool, default=False, help="Set Legacy normalization for Electrum-V2 (hdwallet v3.7.1 and earlier)", show_default=True
+)
+@click.option(
     "-max", "--max-attempts", type=int, default=(10 ** 60), help="Set Max attempts for Electrum-V2", show_default=True
 )
 @click.option(
@@ -134,6 +137,9 @@ def cli_mnemonic(**kwargs) -> None:
 )
 @click.option(
     "-mt", "--mnemonic-type", type=str, default="standard", help="Set Mnemonic type for Electrum-V2", show_default=True
+)
+@click.option(
+    "-lg", "--legacy", type=bool, default=False, help="Set Legacy normalization for Electrum-V2 (hdwallet v3.7.1 and earlier)", show_default=True
 )
 def cli_seed(**kwargs) -> None:
     return generate_seed(**kwargs)
@@ -255,6 +261,9 @@ def cli_seed(**kwargs) -> None:
 )
 @click.option(
     "-mt", "--mnemonic-type", type=str, default=ELECTRUM_V2_MNEMONIC_TYPES.STANDARD, help="Select Mnemonic type of Electrum-V2", show_default=True
+)
+@click.option(
+    "-lg", "--legacy", type=bool, default=False, help="Select Legacy normalization for Electrum-V2 (hdwallet v3.7.1 and earlier)", show_default=True
 )
 @click.option(
     "-cs", "--checksum", type=bool, default=False, help="Set Checksum for Monero", show_default=True
@@ -388,6 +397,9 @@ def cli_dump(**kwargs) -> None:  # cli_dumps(max_content_width=120)
 )
 @click.option(
     "-mt", "--mnemonic-type", type=str, default=ELECTRUM_V2_MNEMONIC_TYPES.STANDARD, help="Select Mnemonic type of Electrum-V2", show_default=True
+)
+@click.option(
+    "-lg", "--legacy", type=bool, default=False, help="Select Legacy normalization for Electrum-V2 (hdwallet v3.7.1 and earlier)", show_default=True
 )
 @click.option(
     "-cs", "--checksum", type=bool, default=False, help="Set Checksum for Monero", show_default=True

@@ -9,6 +9,7 @@ from hdwallet import HDWallet
 from hdwallet.cryptocurrencies import CRYPTOCURRENCIES
 from hdwallet.derivations import DERIVATIONS
 from hdwallet.mnemonics import ElectrumV2Mnemonic
+from hdwallet.entropies import ElectrumV2Entropy
 from hdwallet.hds import HDS
 
 
@@ -68,3 +69,30 @@ def test_standard_from_mnemonic(data):
     del dump["derivations"]
     dump["derivation"] = data["hdwallet"]["Electrum-V2"]["standard"]["derivations"][-1].copy()
     assert hdwallet.dump() == dump
+
+
+def test_standard_from_mnemonic_legacy():
+
+    # Made by hdwallet v3.7.1 with the passphrase "Señor", before Electrum-V2 followed Electrum's normalize_text
+    mnemonic = "松 因 鼻 综 走 遇 欧 冒 们 橡 二 皮 纷 什 督 绳 激 结 零 疾 纶 悉 紧 和"
+    seed = "6bb825fa611ef6cd223079d11ec0e26a7cd3240f82b39865c3da3151cce2aa6dae83900897187ef602999b5497075725d26eb31ca6893e476f7806b2901aeb0f"
+    cryptocurrency = CRYPTOCURRENCIES.cryptocurrency("Bitcoin")
+
+    hdwallet: HDWallet = HDWallet(
+        cryptocurrency=cryptocurrency, hd=HDS.hd("Electrum-V2"), passphrase="Señor", mnemonic_type="standard"
+    ).from_mnemonic(
+        mnemonic=ElectrumV2Mnemonic(mnemonic=mnemonic, mnemonic_type="standard", legacy=True)
+    )
+    assert hdwallet.legacy()
+    assert hdwallet.seed() == seed
+    assert hdwallet.address() == "16THBnQrshZ8CbHefaaM3hbAMudNPujNGo"
+    assert hdwallet.dump()["legacy"] is True
+
+    hdwallet: HDWallet = HDWallet(
+        cryptocurrency=cryptocurrency, hd=HDS.hd("Electrum-V2"), language="chinese-simplified",
+        passphrase="Señor", mnemonic_type="standard", legacy=True
+    ).from_entropy(
+        entropy=ElectrumV2Entropy("e8f32e723decf4051aefac8e2c93c9c5b214313817cdb01a1494b917c8436b35")
+    )
+    assert hdwallet.mnemonic() == mnemonic
+    assert hdwallet.seed() == seed

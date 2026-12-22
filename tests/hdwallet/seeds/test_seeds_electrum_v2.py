@@ -108,3 +108,71 @@ def test_electrum_v2_seeds_normalized_like_electrum():
 
     with pytest.raises(MnemonicError, match="Invalid Electrum-V2 mnemonic words"):
         ElectrumV2Seed.from_mnemonic(mnemonic=ELECTRUM_SEED_VECTORS[4][0], mnemonic_type="standard")
+
+
+# Made by hdwallet v3.7.1 from the entropy e8f32e723decf4051aefac8e2c93c9c5b214313817cdb01a1494b917c8436b35
+# with the passphrase "Señor", when Electrum-V2 mnemonics were normalized with NFKD only
+LEGACY_SEED_VECTORS = [
+    (
+        "lección anís temor moho canica luz líquido rostro acoso regalo altar flota morsa burla imán paso freír asiento laico sutil tenaz roce dueño abrazo",
+        "spanish", "standard",
+        "4c14728b560402566449735fbd53b82f16b7d9f9bc5a7c3ea40a4447ddc2ffba859d43cf15fd0dee8cf5216e5886a888ef807c6fd51f00e1aaef7e5819917ba0"
+    ),
+    (
+        "ozono anís temor moho canica luz líquido rostro acoso regalo altar flota morsa burla imán paso freír asiento laico sutil tenaz roce dueño abrazo",
+        "spanish", "segwit",
+        "403ea62f522248b826a3bec79a0c5307a6b36669daf5f0d692acbeda5b67aacd06db951f62e30eefab0626079349d14fe930a7ae8c6c03d9fd9582606ebf9f5b"
+    ),
+    (
+        "松 因 鼻 综 走 遇 欧 冒 们 橡 二 皮 纷 什 督 绳 激 结 零 疾 纶 悉 紧 和",
+        "chinese-simplified", "standard",
+        "6bb825fa611ef6cd223079d11ec0e26a7cd3240f82b39865c3da3151cce2aa6dae83900897187ef602999b5497075725d26eb31ca6893e476f7806b2901aeb0f"
+    ),
+    (
+        "兰 由 鼻 综 走 遇 欧 冒 们 橡 二 皮 纷 什 督 绳 激 结 零 疾 纶 悉 紧 和",
+        "chinese-simplified", "segwit",
+        "d83f061a6f7151dfef8ffd58c9d863228815118f4f8d1ff3a5425cbcc15afaca20a85d403748972b0699e7ede1b65513119af587f4651c073c1879f653c96ed8"
+    ),
+]
+
+
+def test_electrum_v2_seeds_legacy():
+
+    entropy = "e8f32e723decf4051aefac8e2c93c9c5b214313817cdb01a1494b917c8436b35"
+    for mnemonic, language, mnemonic_type, seed in LEGACY_SEED_VECTORS:
+        # The legacy option generates and opens them as before
+        assert ElectrumV2Mnemonic.from_entropy(
+            entropy=entropy, language=language, mnemonic_type=mnemonic_type, legacy=True
+        ) == unicodedata.normalize("NFKD", mnemonic)
+        assert ElectrumV2Mnemonic.is_valid(mnemonic=mnemonic, mnemonic_type=mnemonic_type, legacy=True)
+        assert ElectrumV2Mnemonic.encode(
+            entropy=ElectrumV2Mnemonic.decode(mnemonic=mnemonic, mnemonic_type=mnemonic_type, legacy=True),
+            language=language, mnemonic_type=mnemonic_type, legacy=True
+        ) == unicodedata.normalize("NFKD", mnemonic)
+        assert ElectrumV2Seed.from_mnemonic(
+            mnemonic=mnemonic, passphrase="Señor", mnemonic_type=mnemonic_type, legacy=True
+        ) == seed
+        # An ElectrumV2Mnemonic made with legacy=True carries it to the seed
+        legacy_mnemonic = ElectrumV2Mnemonic(mnemonic=mnemonic, mnemonic_type=mnemonic_type, legacy=True)
+        assert legacy_mnemonic.legacy()
+        assert ElectrumV2Seed.from_mnemonic(
+            mnemonic=legacy_mnemonic, passphrase="Señor", mnemonic_type=mnemonic_type
+        ) == seed
+
+        # Electrum's normalization gives a different mnemonic and seed for the same entropy
+        assert ElectrumV2Mnemonic.from_entropy(
+            entropy=entropy, language=language, mnemonic_type=mnemonic_type
+        ) != unicodedata.normalize("NFKD", mnemonic)
+        if ElectrumV2Mnemonic.is_valid(mnemonic=mnemonic, mnemonic_type=mnemonic_type):
+            assert ElectrumV2Seed.from_mnemonic(
+                mnemonic=mnemonic, passphrase="Señor", mnemonic_type=mnemonic_type
+            ) != seed
+        else:
+            with pytest.raises(MnemonicError, match="Invalid Electrum-V2 mnemonic words"):
+                ElectrumV2Seed.from_mnemonic(mnemonic=mnemonic, passphrase="Señor", mnemonic_type=mnemonic_type)
+
+    # legacy=False is Electrum's normalization, the default
+    mnemonic, passphrase, mnemonic_type, seed = ELECTRUM_SEED_VECTORS[3]
+    assert ElectrumV2Seed.from_mnemonic(
+        mnemonic=mnemonic, passphrase=passphrase, mnemonic_type=mnemonic_type, legacy=False
+    ) == seed

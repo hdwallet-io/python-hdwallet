@@ -99,6 +99,8 @@ True
 'Electrum-V2'
 >>> electrumv2_seed.seed()
 'a15b1990667046d688eb0fed7fd8789487c0b919dff86778bf31b5abb83a5d8471bcc9d4a1d2f97eef84ab334bbb30804b4001f73ae7b02353c1e2040f758bb5'
+>>> ElectrumV2Seed.from_mnemonic(mnemonic="松 因 鼻 综 走 遇 欧 冒 们 橡 二 皮 纷 什 督 绳 激 结 零 疾 纶 悉 紧 和", passphrase="Señor", legacy=True)
+'6bb825fa611ef6cd223079d11ec0e26a7cd3240f82b39865c3da3151cce2aa6dae83900897187ef602999b5497075725d26eb31ca6893e476f7806b2901aeb0f'
 
 .. autoclass:: hdwallet.seeds.monero.MoneroSeed
     :members:

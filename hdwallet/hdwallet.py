@@ -73,6 +73,7 @@ class HDWallet:
     # Electrum-V2
     _mode: Optional[str] = None  # "standard" or "segwit"
     _mnemonic_type: Optional[str] = None  # "standard" or "segwit"
+    _legacy: bool = False  # the normalization of hdwallet before it followed Electrum's normalize_text
 
     _public_key_type: Optional[str] = None  # "uncompressed" or "compressed"
     _cardano_type: Optional[str] = None
@@ -161,6 +162,9 @@ class HDWallet:
                     expected=ElectrumV2Mnemonic.mnemonic_types.keys(),
                     got=kwargs.get("mnemonic_type")
                 )
+            if not isinstance(kwargs.get("legacy", False), bool):
+                raise Error(f"Invalid {hd.name()} legacy", expected=bool, got=type(kwargs.get("legacy")))
+            self._legacy = kwargs.get("legacy", False)
             self._public_key_type = kwargs.get(
                 "public_key_type", PUBLIC_KEY_TYPES.UNCOMPRESSED
             )
@@ -308,7 +312,8 @@ class HDWallet:
 
         if self._entropy.name() == "Electrum-V2":
             mnemonic: str = ElectrumV2Mnemonic.from_entropy(
-                entropy=self._entropy.entropy(), language=self._language, mnemonic_type=self._mnemonic_type
+                entropy=self._entropy.entropy(), language=self._language,
+                mnemonic_type=self._mnemonic_type, legacy=self._legacy
             )
         elif self._entropy.name() == "Monero":
             mnemonic: str = MoneroMnemonic.from_entropy(
@@ -324,7 +329,7 @@ class HDWallet:
         if self._entropy.name() == "Electrum-V2":
             return self.from_mnemonic(
                 mnemonic=ElectrumV2Mnemonic(
-                    mnemonic=mnemonic, mnemonic_type=self._mnemonic_type
+                    mnemonic=mnemonic, mnemonic_type=self._mnemonic_type, legacy=self._legacy
                 )
             )
         return self.from_mnemonic(
@@ -369,12 +374,16 @@ class HDWallet:
         self._mnemonic = mnemonic
 
         if self._mnemonic.name() == "Electrum-V2":
+            # An ElectrumV2Mnemonic created with legacy=True is opened the legacy way too
+            if isinstance(self._mnemonic, ElectrumV2Mnemonic) and self._mnemonic.legacy():
+                self._legacy = True
             self._entropy = ENTROPIES.entropy(
                 name=self._mnemonic.name()
             ).__call__(
                 entropy=self._mnemonic.decode(
                     mnemonic=self._mnemonic.mnemonic(),
-                    mnemonic_type=self._mnemonic_type
+                    mnemonic_type=self._mnemonic_type,
+                    legacy=self._legacy
                 )
             )
         else:
@@ -401,7 +410,8 @@ class HDWallet:
             seed: str = ElectrumV2Seed.from_mnemonic(
                 mnemonic=self._mnemonic.mnemonic(),
                 passphrase=self.passphrase(),
-                mnemonic_type=self._mnemonic_type
+                mnemonic_type=self._mnemonic_type,
+                legacy=self._legacy
             )
         else:
             seed: str = SEEDS.seed(
@@ -825,6 +835,17 @@ class HDWallet:
         """
 
         return self._mnemonic_type if self._mnemonic_type else None
+
+    def legacy(self) -> bool:
+        """
+        Whether Electrum-V2 mnemonics are opened with the normalization of earlier hdwallet versions
+        (the ``legacy`` option) instead of Electrum's.
+
+        :return: True for the legacy normalization, False for Electrum's.
+        :rtype: bool
+        """
+
+        return self._legacy
 
     def language(self) -> Optional[str]:
         """
@@ -1748,6 +1769,8 @@ class HDWallet:
                     mode=self.mode(),
                     mnemonic_type=self.mnemonic_type()
                 )
+                if self._legacy:
+                    _root.update(legacy=True)
             _root.update(
                 master_private_key=self.master_private_key(),
                 master_wif=self.master_wif(),

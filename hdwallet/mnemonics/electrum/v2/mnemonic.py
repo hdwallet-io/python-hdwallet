@@ -184,7 +184,8 @@ class ElectrumV2Mnemonic(IMnemonic):
         words: int,
         language: str,
         mnemonic_type: str = ELECTRUM_V2_MNEMONIC_TYPES.STANDARD,
-        max_attempts: int = 10 ** 60
+        max_attempts: int = 10 ** 60,
+        legacy: bool = False
     ) -> str:
         """
         Generates a mnemonic phrase from a specified number of words and language.
@@ -202,6 +203,10 @@ class ElectrumV2Mnemonic(IMnemonic):
                              Defaults to 10^60.
         :type max_attempts: int, optional
 
+        :param legacy: Check the version the way hdwallet did before it followed Electrum's
+            ``normalize_text`` (NFKD and lower case only), to open Electrum-V2 mnemonics that earlier
+            versions generated. Defaults to `False`.
+        :type legacy: bool, optional
         :return: The generated mnemonic phrase.
         :rtype: str
 
@@ -216,7 +221,8 @@ class ElectrumV2Mnemonic(IMnemonic):
             ),
             language=language,
             mnemonic_type=mnemonic_type,
-            max_attempts=max_attempts
+            max_attempts=max_attempts,
+            legacy=legacy
         )
 
     @classmethod
@@ -225,7 +231,8 @@ class ElectrumV2Mnemonic(IMnemonic):
         entropy: Union[str, bytes, IEntropy],
         language: str,
         mnemonic_type: str = ELECTRUM_V2_MNEMONIC_TYPES.STANDARD,
-        max_attempts: int = 10 ** 60
+        max_attempts: int = 10 ** 60,
+        legacy: bool = False
     ) -> str:
         """
         Generates a mnemonic phrase from entropy data, ensuring it meets the required strength.
@@ -244,6 +251,10 @@ class ElectrumV2Mnemonic(IMnemonic):
                              Defaults to `10^60`.
         :type max_attempts: int, optional
 
+        :param legacy: Check the version the way hdwallet did before it followed Electrum's
+            ``normalize_text`` (NFKD and lower case only), to open Electrum-V2 mnemonics that earlier
+            versions generated. Defaults to `False`.
+        :type legacy: bool, optional
         :return: The generated mnemonic phrase.
         :rtype: str
         """
@@ -291,7 +302,8 @@ class ElectrumV2Mnemonic(IMnemonic):
                         bip39_words_list=bip39_words_list,
                         bip39_words_list_with_index=bip39_words_list_with_index,
                         electrum_v1_words_list=electrum_v1_words_list,
-                        electrum_v1_words_list_with_index=electrum_v1_words_list_with_index
+                        electrum_v1_words_list_with_index=electrum_v1_words_list_with_index,
+                        legacy=legacy
                     )
                 except EntropyError:
                     continue
@@ -308,7 +320,8 @@ class ElectrumV2Mnemonic(IMnemonic):
         bip39_words_list: Optional[List[str]] = None,
         bip39_words_list_with_index: Optional[dict] = None,
         electrum_v1_words_list: Optional[List[str]] = None,
-        electrum_v1_words_list_with_index: Optional[dict] = None
+        electrum_v1_words_list_with_index: Optional[dict] = None,
+        legacy: bool = False
     ) -> str:
         """
         Generates a mnemonic phrase from entropy data.
@@ -333,6 +346,10 @@ class ElectrumV2Mnemonic(IMnemonic):
         :param electrum_v1_words_list_with_index: Optional dictionary mapping Electrum V1 words to indices.
         :type electrum_v1_words_list_with_index: dict, optional
 
+        :param legacy: Check the version the way hdwallet did before it followed Electrum's
+            ``normalize_text`` (NFKD and lower case only), to open Electrum-V2 mnemonics that earlier
+            versions generated. Defaults to `False`.
+        :type legacy: bool, optional
         :return: The generated mnemonic phrase.
         :rtype: str
         """
@@ -356,14 +373,17 @@ class ElectrumV2Mnemonic(IMnemonic):
             mnemonic=mnemonic,
             mnemonic_type=mnemonic_type,
             electrum_v1_words_list=electrum_v1_words_list,
-            electrum_v1_words_list_with_index=electrum_v1_words_list_with_index
+            electrum_v1_words_list_with_index=electrum_v1_words_list_with_index,
+            legacy=legacy
         ):
             raise EntropyError("Entropy bytes are not suitable for generating a valid mnemonic")
 
         return " ".join(cls.normalize(mnemonic))
 
     @classmethod
-    def decode(cls, mnemonic: str, mnemonic_type: str = ELECTRUM_V2_MNEMONIC_TYPES.STANDARD) -> str:
+    def decode(
+        cls, mnemonic: str, mnemonic_type: str = ELECTRUM_V2_MNEMONIC_TYPES.STANDARD, legacy: bool = False
+    ) -> str:
         """
         Decodes a mnemonic phrase into its original entropy value.
 
@@ -375,6 +395,10 @@ class ElectrumV2Mnemonic(IMnemonic):
         :param mnemonic_type: The type of mnemonic to decode. Defaults to `STANDARD`.
         :type mnemonic_type: str, optional
 
+        :param legacy: Check the version the way hdwallet did before it followed Electrum's
+            ``normalize_text`` (NFKD and lower case only), to open Electrum-V2 mnemonics that earlier
+            versions generated. Defaults to `False`.
+        :type legacy: bool, optional
         :return: The decoded entropy as a string.
         :rtype: str
         """
@@ -383,7 +407,7 @@ class ElectrumV2Mnemonic(IMnemonic):
         if len(words) not in cls.words_list:
             raise MnemonicError("Invalid mnemonic words count", expected=cls.words_list, got=len(words))
 
-        if not cls.is_valid(mnemonic, mnemonic_type=mnemonic_type):
+        if not cls.is_valid(mnemonic, mnemonic_type=mnemonic_type, legacy=legacy):
             raise MnemonicError(f"Invalid {mnemonic_type} mnemonic type words")
 
         words_list, language = cls.find_language(mnemonic=words)
@@ -405,7 +429,8 @@ class ElectrumV2Mnemonic(IMnemonic):
         bip39_words_list: Optional[List[str]] = None,
         bip39_words_list_with_index: Optional[dict] = None,
         electrum_v1_words_list: Optional[List[str]] = None,
-        electrum_v1_words_list_with_index: Optional[dict] = None
+        electrum_v1_words_list_with_index: Optional[dict] = None,
+        legacy: bool = False
     ) -> bool:
         """
         Checks if the given mnemonic is valid according to the specified mnemonic type.
@@ -428,6 +453,10 @@ class ElectrumV2Mnemonic(IMnemonic):
         :param electrum_v1_words_list_with_index: Optional dictionary mapping Electrum V1 words to indices.
         :type electrum_v1_words_list_with_index: dict, optional
 
+        :param legacy: Check the version the way hdwallet did before it followed Electrum's
+            ``normalize_text`` (NFKD and lower case only), to open Electrum-V2 mnemonics that earlier
+            versions generated. Defaults to `False`.
+        :type legacy: bool, optional
         :return: True if the mnemonic is valid according to the specified type, False otherwise.
         :rtype: bool
         """
@@ -437,12 +466,15 @@ class ElectrumV2Mnemonic(IMnemonic):
         ):
             return False
         return cls.is_type(
-            mnemonic=mnemonic, mnemonic_type=mnemonic_type
+            mnemonic=mnemonic, mnemonic_type=mnemonic_type, legacy=legacy
         )
 
     @classmethod
     def is_type(
-        cls, mnemonic: Union[str, List[str]], mnemonic_type: str = ELECTRUM_V2_MNEMONIC_TYPES.STANDARD
+        cls,
+        mnemonic: Union[str, List[str]],
+        mnemonic_type: str = ELECTRUM_V2_MNEMONIC_TYPES.STANDARD,
+        legacy: bool = False
     ) -> bool:
         """
         Checks if the given mnemonic matches the specified mnemonic type.
@@ -452,15 +484,44 @@ class ElectrumV2Mnemonic(IMnemonic):
         :param mnemonic_type: The type of mnemonic to check against. Defaults to `STANDARD`.
         :type mnemonic_type: str, optional
 
+        :param legacy: Check the version the way hdwallet did before it followed Electrum's
+            ``normalize_text`` (NFKD and lower case only), to open Electrum-V2 mnemonics that earlier
+            versions generated. Defaults to `False`.
+        :type legacy: bool, optional
         :return: True if the mnemonic matches the specified type, False otherwise.
         :rtype: bool
         """
         mnemonic: str = mnemonic if isinstance(mnemonic, str) else " ".join(mnemonic)
         return bytes_to_string(hmac_sha512(
-            b"Seed version", cls.normalize_text(mnemonic)
+            b"Seed version", " ".join(cls.normalize(mnemonic)) if legacy else cls.normalize_text(mnemonic)
         )).startswith(
             cls.mnemonic_types[mnemonic_type]
         )
+
+    def __init__(self, mnemonic: Union[str, List[str]], **kwargs) -> None:
+        """
+        Initialize an Electrum-V2 mnemonic.
+
+        :param mnemonic: The mnemonic, as a string or a list of words.
+        :type mnemonic: Union[str, List[str]]
+        :param kwargs: ``mnemonic_type`` and ``legacy``, as for `is_valid`.
+
+        :return: No return
+        :rtype: NoneType
+        """
+
+        super(ElectrumV2Mnemonic, self).__init__(mnemonic, **kwargs)
+        self._legacy: bool = bool(kwargs.get("legacy", False))
+
+    def legacy(self) -> bool:
+        """
+        Whether the mnemonic is checked with the normalization of earlier hdwallet versions.
+
+        :return: True for the legacy normalization, False for Electrum's.
+        :rtype: bool
+        """
+
+        return self._legacy
 
     def mnemonic_type(self) -> str:
         """

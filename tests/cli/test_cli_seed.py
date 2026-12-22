@@ -84,3 +84,19 @@ def test_cli_seed(data, cli_tester):
 
                     assert output["client"] == client
                     assert output["seed"] == seed
+
+def test_cli_seed_electrum_v2_legacy(cli_tester):
+
+    # Made by hdwallet v3.7.1, before Electrum-V2 followed Electrum's normalize_text
+    mnemonic = "lección anís temor moho canica luz líquido rostro acoso regalo altar flota morsa burla imán paso freír asiento laico sutil tenaz roce dueño abrazo"
+    cli_args = [
+        "generate", "seed", "--client", "Electrum-V2", "--mnemonic-type", "standard",
+        "--mnemonic", mnemonic, "--passphrase", "Señor", "--legacy", "true"
+    ]
+    output = json.loads(cli_tester.invoke(cli_main, cli_args).output)
+    assert output["seed"] == "4c14728b560402566449735fbd53b82f16b7d9f9bc5a7c3ea40a4447ddc2ffba859d43cf15fd0dee8cf5216e5886a888ef807c6fd51f00e1aaef7e5819917ba0"
+    assert output["legacy"] is True
+
+    # Without --legacy it is not a valid Electrum-V2 mnemonic
+    cli = cli_tester.invoke(cli_main, cli_args[:-2])
+    assert "Invalid Electrum-V2 mnemonic" in cli.output
