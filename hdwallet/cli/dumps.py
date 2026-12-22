@@ -24,7 +24,7 @@ from ..derivations import (
     IDerivation, DERIVATIONS
 )
 from ..cryptocurrencies import (
-    ICryptocurrency, get_cryptocurrency
+    ICryptocurrency, Tezos, TheOpenNetwork, get_cryptocurrency
 )
 from ..hdwallet import HDWallet
 from . import BIP38_CRYPTOCURRENCIES
@@ -254,17 +254,25 @@ def dumps(**kwargs) -> None:
             "Nano", "Near", "Neo", "OKT-Chain", "Polkadot", "Ripple", "Solana", "Stellar", "Sui", "Tezos", "Tron", "XinFin", "Zilliqa"
         ]
         tmp_cryptocurrency = get_cryptocurrency(symbol=hdwallet.symbol())
-        if hdwallet.cryptocurrency() in ("Bitcoin-Cash", "Bitcoin-Cash-SLP", "eCash"):
+        if kwargs.get("include"):
+            pass  # The columns asked for with --include are kept as they are
+        elif hdwallet.cryptocurrency() in ("Bitcoin-Cash", "Bitcoin-Cash-SLP", "eCash"):
             _include: str = "at:path,addresses:legacy-p2pkh,public_key,wif"
         elif any([address in tmp_addresses for address in tmp_cryptocurrency.ADDRESSES.get_addresses()]):
             _include: str = "at:path,address,public_key,private_key"
 
-        if hdwallet.cryptocurrency() == "Avalanche":
+        if kwargs.get("include"):
+            pass
+        elif hdwallet.cryptocurrency() == "Avalanche":
             _include: str = "at:path,addresses:p-chain,public_key,wif"
         elif hdwallet.cryptocurrency() == "Binance":
             _include: str = "at:path,addresses:chain,public_key,wif"
         elif hdwallet.cryptocurrency() == "Internet-Computer":
             _include: str = f"at:path,addresses:{kwargs.get('address_type') or 'account-id'},public_key,wif"
+        elif hdwallet.cryptocurrency() == "Tezos":
+            _include: str = f"at:path,addresses:{Tezos.DEFAULT_ADDRESS_PREFIX},public_key,private_key"
+        elif hdwallet.cryptocurrency() == "The-Open-Network":
+            _include: str = f"at:path,addresses:{TheOpenNetwork.PARAMS.DEFAULT_WALLET_VERSION},public_key,private_key"
 
 
         hdwallet_csv = csv.DictWriter(
