@@ -15,20 +15,20 @@
 **New Additions:**
 
 - Add: Internet-Computer cryptocurrency with the `account-id` (default, as Trust Wallet and exchanges show it) and `principal` addresses (#48)
-- Add: Polkadot cryptocurrency for Ed25519 accounts, with SS58 addresses on any network format (`0` Polkadot, `2` Kusama, `42` Substrate); Sr25519 (the Polkadot.js default) is not supported yet. [@itsm3abena](https://github.com/itsm3abena)
-- Add: Triangles cryptocurrency with SLIP-0044 coin type 2223. [@SamiAhmed7777](https://github.com/SamiAhmed7777)
-- Add: LNURL-Auth (LUD-05) linking key derivation. [@itsm3abena](https://github.com/itsm3abena)
-- Add: SegWit addresses, message prefix and testnet to Mazacoin. [@SamiAhmed7777](https://github.com/SamiAhmed7777)
+- Add: Polkadot cryptocurrency for Ed25519 accounts, with SS58 addresses on any network format (`0` Polkadot, `2` Kusama, `42` Substrate); Sr25519 (the Polkadot.js default) is not supported yet. @itsm3abena
+- Add: Triangles cryptocurrency with SLIP-0044 coin type 2223. @SamiAhmed7777
+- Add: LNURL-Auth (LUD-05) linking key derivation. @itsm3abena
+- Add: SegWit addresses, message prefix and testnet to Mazacoin. @SamiAhmed7777
 - Add: `legacy` option of Electrum-V2 (`ElectrumV2Mnemonic`, `ElectrumV2Seed`, `HDWallet` and the CLI `--legacy`), which opens mnemonics made by v3.7.1 and earlier with their old normalization
 
 **Fix Bugs:**
 
-- Fix: Electrum-V2 mnemonics and passphrases are normalized like Electrum's `normalize_text` (lower case, accents removed, no spaces between CJK characters), so mnemonics with accents or CJK words give the same seed as Electrum. Some Spanish and Chinese mnemonics made by earlier versions are no longer valid; open them with `legacy=True`. [@mounirrquiba](https://github.com/mounirrquiba)
-- Fix: Electrum-V2 mnemonics that are also valid BIP39 mnemonics are accepted, like Electrum does; they are still never generated. [@gtsmmst](https://github.com/gtsmmst)
-- Fix: `BIP39Seed.from_mnemonic` hashes the NFKD-normalized mnemonic, as BIP39 requires. [@mounirrquiba](https://github.com/mounirrquiba)
-- Fix: BIP32 rejects the invalid extended keys of test vector 5. [@mounirrquiba](https://github.com/mounirrquiba)
-- Fix: Bech32 and SegWit address decoding raises an error instead of returning `None`, and P2WPKH & P2WSH decoding checks the witness version and program length. [@gtsmmst](https://github.com/gtsmmst) [@mounirrquiba](https://github.com/mounirrquiba)
-- Fix: `NotImplementedError` raised instead of `NotImplemented`. [@itzzdev09](https://github.com/itzzdev09)
+- Fix: Electrum-V2 mnemonics and passphrases are normalized like Electrum's `normalize_text` (lower case, accents removed, no spaces between CJK characters), so mnemonics with accents or CJK words give the same seed as Electrum. Some Spanish and Chinese mnemonics made by earlier versions are no longer valid; open them with `legacy=True`. @mounirrquiba
+- Fix: Electrum-V2 mnemonics that are also valid BIP39 mnemonics are accepted, like Electrum does; they are still never generated. @gtsmmst
+- Fix: `BIP39Seed.from_mnemonic` hashes the NFKD-normalized mnemonic, as BIP39 requires. @mounirrquiba
+- Fix: BIP32 rejects the invalid extended keys of test vector 5. @mounirrquiba
+- Fix: Bech32 and SegWit address decoding raises an error instead of returning `None`, and P2WPKH & P2WSH decoding checks the witness version and program length. @gtsmmst @mounirrquiba
+- Fix: `NotImplementedError` raised instead of `NotImplemented`. @itzzdev09
 - Fix: `hdwallet dumps` for The-Open-Network and Tezos, and `--include` is no longer replaced by the default columns of some cryptocurrencies
 
 **Merged pull requests:**
@@ -51,8 +51,8 @@
 
 **Fix Bugs:**
 
-- Fix: Base58 decode of characters outside the alphabet (`0`, `O`, `I`, `l`, ...), which were read as the digit -1, so a Base58Check string with an invalid character could still pass the checksum. [@dhyabi2](https://github.com/dhyabi2)
-- Fix: Nano address decode, which accepts the legacy `xrb_` prefix and rejects nonzero padding bits, like the Nano node. [@dhyabi2](https://github.com/dhyabi2)
+- Fix: Base58 decode of characters outside the alphabet (`0`, `O`, `I`, `l`, ...), which were read as the digit -1, so a Base58Check string with an invalid character could still pass the checksum. @dhyabi2
+- Fix: Nano address decode, which accepts the legacy `xrb_` prefix and rejects nonzero padding bits, like the Nano node. @dhyabi2
 - Fix: random BIP39 mnemonic language test, which failed when a mnemonic was valid in more than one wordlist
 - Fix: Bitcoin Cash, Bitcoin-Cash-SLP & eCash addresses in the documentation, and the missing BitcoinCash & The-Open-Network addresses in the README & documentation
 
@@ -74,13 +74,13 @@
 
 **New Additions:**
 
-- Add: Bismuth cryptocurrency with `Bis1` mainnet & `tBis` testnet P2PKH addresses. [@alias-bitsignal](https://github.com/alias-bitsignal)
-- Add: The-Open-Network cryptocurrency with `v4r2` & `v5r1` wallet addresses, bounceable and non-bounceable, on mainnet & testnet. [@itsm3abena](https://github.com/itsm3abena)
+- Add: Bismuth cryptocurrency with `Bis1` mainnet & `tBis` testnet P2PKH addresses. @alias-bitsignal
+- Add: The-Open-Network cryptocurrency with `v4r2` & `v5r1` wallet addresses, bounceable and non-bounceable, on mainnet & testnet. @itsm3abena
 - Add: Trust Wallet client example, which generates the Trust Wallet The-Open-Network wallet (`clients/trust_wallet.py`)
-- Add: test of hardened derivation from an xpublic key, which must raise an error. [@chenluyong](https://github.com/chenluyong)
-- Add: CashTokens token-aware CashAddr addresses for Bitcoin Cash, with `address_type="token"` (`bitcoincash:z...`). [@hantyrram](https://github.com/hantyrram)
+- Add: test of hardened derivation from an xpublic key, which must raise an error. @chenluyong
+- Add: CashTokens token-aware CashAddr addresses for Bitcoin Cash, with `address_type="token"` (`bitcoincash:z...`). @hantyrram
 - Add: optional `coincurve` extra (`pip install hdwallet[coincurve]`); without it, the pure-Python `ecdsa` SLIP10-Secp256k1 backend is selected automatically
-- Add: `py.typed` marker, so type checkers treat `hdwallet` as a typed package. [@ketpatil77](https://github.com/ketpatil77)
+- Add: `py.typed` marker, so type checkers treat `hdwallet` as a typed package. @ketpatil77
 - Add: Python 3.14 support
 - Add: Base cryptocurrency symbol
 
@@ -104,15 +104,15 @@
 - Fix: Electrum-V1 & V2 HD name check of address in HDWallet
 - Fix: serialize version int type
 - Fix: `keccak256` function name typo of crypto
-- Fix: missing requirements files in the source distribution, which prevented building a wheel from it. [@ketpatil77](https://github.com/ketpatil77)
+- Fix: missing requirements files in the source distribution, which prevented building a wheel from it. @ketpatil77
 - Fix: tox environments, which never installed the package and ran every environment on one interpreter
 - Fix: documentation build errors of the CLI `--indexes` option
 
 **Dependencies:**
 
-- Update: `pynacl` 1.6.2,<2 package (CVE-2025-69277). [@loganaden](https://github.com/loganaden)
-- Update: `pycryptodome` 3.20,<5 package. [@itzzdev09](https://github.com/itzzdev09)
-- Update: `coincurve` 20.0.0,<22 package, now an optional extra. [@Formator](https://github.com/Formator)
+- Update: `pynacl` 1.6.2,<2 package (CVE-2025-69277). @loganaden
+- Update: `pycryptodome` 3.20,<5 package. @itzzdev09
+- Update: `coincurve` 20.0.0,<22 package, now an optional extra. @Formator
 - Update: `cbor2` 5.6.1,<7 package
 - Update: `bip38` 1.5.1,<2 cli package (adds Bismuth)
 - Update: `sphinx` 8.1.3,<10 & `furo` 2025.12.19 docs packages
