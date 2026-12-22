@@ -349,11 +349,12 @@ class ElectrumV2Mnemonic(IMnemonic):
             entropy //= len(words_list)
             mnemonic.append(words_list[word_index])
 
-        if not cls.is_valid(
+        # Like Electrum, never generate a mnemonic that is also a valid BIP39 mnemonic
+        if BIP39Mnemonic.is_valid(
+            mnemonic, words_list=bip39_words_list, words_list_with_index=bip39_words_list_with_index
+        ) or not cls.is_valid(
             mnemonic=mnemonic,
             mnemonic_type=mnemonic_type,
-            bip39_words_list=bip39_words_list,
-            bip39_words_list_with_index=bip39_words_list_with_index,
             electrum_v1_words_list=electrum_v1_words_list,
             electrum_v1_words_list_with_index=electrum_v1_words_list_with_index
         ):
@@ -409,16 +410,18 @@ class ElectrumV2Mnemonic(IMnemonic):
         """
         Checks if the given mnemonic is valid according to the specified mnemonic type.
 
-        This method validates the mnemonic against BIP39 and Electrum V1 mnemonics,
-        and then checks if it matches the specified mnemonic type.
+        This method checks that the mnemonic is not an Electrum V1 mnemonic, and then
+        that it matches the specified mnemonic type. Like in Electrum, a mnemonic that
+        is also a valid BIP39 mnemonic can be valid.
 
         :param mnemonic: The mnemonic phrase to check.
         :type mnemonic: str or List[str]
         :param mnemonic_type: The type of mnemonic to check against. Defaults to `STANDARD`.
         :type mnemonic_type: str, optional
-        :param bip39_words_list: Optional list of BIP39 words for validation.
+        :param bip39_words_list: Unused, kept for backward compatibility. A mnemonic that is
+            also a valid BIP39 mnemonic is not rejected (Electrum accepts it too).
         :type bip39_words_list: List[str], optional
-        :param bip39_words_list_with_index: Optional dictionary mapping BIP39 words to indices.
+        :param bip39_words_list_with_index: Unused, kept for backward compatibility.
         :type bip39_words_list_with_index: dict, optional
         :param electrum_v1_words_list: Optional list of Electrum V1 words for validation.
         :type electrum_v1_words_list: List[str], optional
@@ -429,9 +432,7 @@ class ElectrumV2Mnemonic(IMnemonic):
         :rtype: bool
         """
 
-        if BIP39Mnemonic.is_valid(
-            mnemonic, words_list=bip39_words_list, words_list_with_index=bip39_words_list_with_index
-        ) or ElectrumV1Mnemonic.is_valid(
+        if ElectrumV1Mnemonic.is_valid(
             mnemonic, words_list=electrum_v1_words_list, words_list_with_index=electrum_v1_words_list_with_index
         ):
             return False

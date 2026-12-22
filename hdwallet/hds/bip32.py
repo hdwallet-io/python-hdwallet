@@ -238,6 +238,10 @@ class BIP32HD(IHD):
         version, depth, parent_fingerprint, index, chain_code, key = deserialize(
             key=xprivate_key, encoded=encoded
         )
+        if key[0] != 0x00:
+            raise XPrivateKeyError("Invalid extended(x) private key, private key data must start with 0x00")
+        if depth == 0 and (parent_fingerprint != (integer_to_bytes(0x00) * 4) or index != 0):
+            raise XPrivateKeyError("Invalid extended(x) private key, zero depth with non-zero parent fingerprint or index")
         self._root_chain_code = chain_code
         self._root_private_key = self._ecc.PRIVATE_KEY.from_bytes(key[1:])
         self._root_public_key = self._root_private_key.public_key()
@@ -282,6 +286,8 @@ class BIP32HD(IHD):
         version, depth, parent_fingerprint, index, chain_code, key = deserialize(
             key=xpublic_key, encoded=encoded
         )
+        if depth == 0 and (parent_fingerprint != (integer_to_bytes(0x00) * 4) or index != 0):
+            raise XPublicKeyError("Invalid extended(x) public key, zero depth with non-zero parent fingerprint or index")
         self._root_chain_code = chain_code
         self._root_public_key = self._ecc.PUBLIC_KEY.from_bytes(key)
         self._root_depth = depth

@@ -10,8 +10,9 @@ import os
 import pytest
 
 from hdwallet.mnemonics.electrum.v2.mnemonic import (
-    ElectrumV2Mnemonic, ELECTRUM_V2_MNEMONIC_LANGUAGES, ELECTRUM_V2_MNEMONIC_WORDS
+    ElectrumV2Mnemonic, ELECTRUM_V2_MNEMONIC_LANGUAGES, ELECTRUM_V2_MNEMONIC_WORDS, ELECTRUM_V2_MNEMONIC_TYPES
 )
+from hdwallet.mnemonics.bip39 import BIP39Mnemonic
 from hdwallet.exceptions import (
     Error, MnemonicError, EntropyError
 )
@@ -78,3 +79,24 @@ def test_electrum_v2_mnemonics(data):
             entropy="7c2abbf52d1861b978792df3dc88e7e27dbe36c7a0287893",
             language=ELECTRUM_V2_MNEMONIC_LANGUAGES.ENGLISH
         )
+
+
+def test_electrum_v2_mnemonic_also_valid_bip39():
+
+    # A segwit mnemonic from Electrum's tests (tests/test_commands.py,
+    # test_getprivatekeyforpath) that is also a valid BIP39 mnemonic. Electrum
+    # doesn't generate such mnemonics anymore, but it still restores them.
+    mnemonic = "north rent dawn bunker hamster invest wagon market romance pig either squeeze"
+    assert BIP39Mnemonic.is_valid(mnemonic=mnemonic)
+
+    assert ElectrumV2Mnemonic.is_valid(mnemonic=mnemonic, mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.SEGWIT)
+    assert not ElectrumV2Mnemonic.is_valid(mnemonic=mnemonic, mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.STANDARD)
+    assert ElectrumV2Mnemonic(
+        mnemonic=mnemonic, mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.SEGWIT
+    ).mnemonic() == mnemonic
+
+    # Like Electrum, it is still never generated
+    entropy = ElectrumV2Mnemonic.decode(mnemonic=mnemonic, mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.SEGWIT)
+    assert ElectrumV2Mnemonic.from_entropy(
+        entropy=entropy, language=ELECTRUM_V2_MNEMONIC_LANGUAGES.ENGLISH, mnemonic_type=ELECTRUM_V2_MNEMONIC_TYPES.SEGWIT
+    ) != mnemonic

@@ -496,6 +496,8 @@ class CardanoAddress(IAddress):
         hrp, address_decode = bech32_decode(
             cls.payment_address_hrp[network], address
         )
+        if address_decode is None:
+            raise AddressError("Invalid Bech32 address")
 
         expected_length: int = (28 * 2) + 1
         if len(address_decode) != expected_length:
@@ -560,6 +562,8 @@ class CardanoAddress(IAddress):
         hrp, address_decode = bech32_decode(
             cls.reward_address_hrp[network], address
         )
+        if address_decode is None:
+            raise AddressError("Invalid Bech32 address")
 
         expected_length: int = (28 * 1) + 1
         if len(address_decode) != expected_length:
