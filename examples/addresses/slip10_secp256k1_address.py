@@ -8,7 +8,7 @@ from hdwallet.utils import (
     bytes_to_string, get_bytes
 )
 from hdwallet.cryptocurrencies import (
-    Bitcoin, BitcoinCash, Cosmos, Filecoin, Avalanche, Ergo, OKTChain, Harmony, Zilliqa, Injective
+    Bitcoin, BitcoinCash, Cosmos, Filecoin, Avalanche, Ergo, OKTChain, Harmony, Zilliqa, Injective, InternetComputer
 )
 from hdwallet.addresses import (
     P2PKHAddress,
@@ -32,7 +32,8 @@ from hdwallet.addresses import (
     OKTChainAddress,
     HarmonyAddress,
     ZilliqaAddress,
-    InjectiveAddress
+    InjectiveAddress,
+    InternetComputerAddress
 )
 
 private_key: IPrivateKey = SLIP10Secp256k1PrivateKey.from_bytes(get_bytes(
@@ -245,3 +246,19 @@ injective_address_hash: str = InjectiveAddress.decode(
     address=injective_address, hrp=Injective.NETWORKS.MAINNET.HRP
 )
 print("Injective Address:", injective_address, injective_address_hash)
+
+internet_computer_address: str = InternetComputerAddress.encode(
+    public_key=public_key, address_type=InternetComputer.ADDRESS_TYPES.ACCOUNT_ID
+)
+internet_computer_address_hash: str = InternetComputerAddress.decode(
+    address=internet_computer_address, address_type=InternetComputer.ADDRESS_TYPES.ACCOUNT_ID
+)
+print("Internet-Computer Address:", internet_computer_address, internet_computer_address_hash)
+
+internet_computer_principal: str = InternetComputerAddress.encode(
+    public_key=public_key, address_type=InternetComputer.ADDRESS_TYPES.PRINCIPAL
+)
+internet_computer_principal_hash: str = InternetComputerAddress.decode(
+    address=internet_computer_principal, address_type=InternetComputer.ADDRESS_TYPES.PRINCIPAL
+)
+print("Internet-Computer Principal:", internet_computer_principal, internet_computer_principal_hash)

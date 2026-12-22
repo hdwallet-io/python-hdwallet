@@ -101,6 +101,7 @@ Hush                    HUSH        197               mainnet               SLIP
 Icon                    ICX         74                mainnet               SLIP10-Secp256k1
 Injective               INJ         60                mainnet               SLIP10-Secp256k1
 InsaneCoin              INSN        68                mainnet               SLIP10-Secp256k1
+Internet-Computer       ICP         223               mainnet               SLIP10-Secp256k1
 Internet-Of-People      IOP         66                mainnet               SLIP10-Secp256k1
 IRISnet                 IRIS        566               mainnet               SLIP10-Secp256k1
 IX-Coin                 IXC         86                mainnet               SLIP10-Secp256k1

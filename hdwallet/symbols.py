@@ -208,6 +208,8 @@ ICX: str = "ICX"
 INJ: str = "INJ"
 # InsaneCoin
 INSN: str = "INSN"
+# Internet Computer
+ICP: str = "ICP"
 # Internet Of People
 IOP: str = "IOP"
 # IRISnet
@@ -538,6 +540,7 @@ __all__: List[str] = [
     "ICX",
     "INJ",
     "INSN",
+    "ICP",
     "IOP",
     "IRIS",
     "IXC",

@@ -112,6 +112,7 @@ from .hush import Hush
 from .icon import Icon
 from .injective import Injective
 from .insanecoin import InsaneCoin
+from .internetcomputer import InternetComputer
 from .internetofpeople import InternetOfPeople
 from .irisnet import IRISnet
 from .ixcoin import IXCoin
@@ -333,6 +334,7 @@ class CRYPTOCURRENCIES:
         Icon.NAME: Icon,
         Injective.NAME: Injective,
         InsaneCoin.NAME: InsaneCoin,
+        InternetComputer.NAME: InternetComputer,
         InternetOfPeople.NAME: InternetOfPeople,
         IRISnet.NAME: IRISnet,
         IXCoin.NAME: IXCoin,

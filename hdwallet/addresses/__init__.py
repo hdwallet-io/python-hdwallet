@@ -22,6 +22,7 @@ from .filecoin import FilecoinAddress
 from .harmony import HarmonyAddress
 from .icon import IconAddress
 from .injective import InjectiveAddress
+from .internet_computer import InternetComputerAddress
 from .monero import MoneroAddress
 from .multiversx import MultiversXAddress
 from .nano import NanoAddress
@@ -57,81 +58,83 @@ class ADDRESSES:
 
     Here are available address names and classes:
 
-    +------------------+--------------------------------------------------------------------+
-    | Name             | Class                                                              |
-    +==================+====================================================================+
-    | Algorand         | :class:`hdwallet.addresses.algorand.AlgorandAddress`               |
-    +------------------+--------------------------------------------------------------------+
-    | Aptos            | :class:`hdwallet.addresses.aptos.AptosAddress`                     |
-    +------------------+--------------------------------------------------------------------+
-    | Avalanche        | :class:`hdwallet.addresses.avalanche.AvalancheAddress`             |
-    +------------------+--------------------------------------------------------------------+
-    | BitcoinCash      | :class:`hdwallet.addresses.bitcoincash.BitcoinCash`                |
-    +------------------+--------------------------------------------------------------------+
-    | Cardano          | :class:`hdwallet.addresses.cardano.CardanoAddress`                 |
-    +------------------+--------------------------------------------------------------------+
-    | Cosmos           | :class:`hdwallet.addresses.cosmos.CosmosAddress`                   |
-    +------------------+--------------------------------------------------------------------+
-    | EOS              | :class:`hdwallet.addresses.eos.EOSAddress`                         |
-    +------------------+--------------------------------------------------------------------+
-    | Ergo             | :class:`hdwallet.addresses.ergo.ErgoAddress`                       |
-    +------------------+--------------------------------------------------------------------+
-    | Ethereum         | :class:`hdwallet.addresses.ethereum.EthereumAddress`               |
-    +------------------+--------------------------------------------------------------------+
-    | Filecoin         | :class:`hdwallet.addresses.filecoin.FilecoinAddress`               |
-    +------------------+--------------------------------------------------------------------+
-    | Harmony          | :class:`hdwallet.addresses.harmony.HarmonyAddress`                 |
-    +------------------+--------------------------------------------------------------------+
-    | Icon             | :class:`hdwallet.addresses.icon.IconAddress`                       |
-    +------------------+--------------------------------------------------------------------+
-    | Injective        | :class:`hdwallet.addresses.injective.InjectiveAddress`             |
-    +------------------+--------------------------------------------------------------------+
-    | Monero           | :class:`hdwallet.addresses.monero.MoneroAddress`                   |
-    +------------------+--------------------------------------------------------------------+
-    | MultiversX       | :class:`hdwallet.addresses.multiversx.MultiversXAddress`           |
-    +------------------+--------------------------------------------------------------------+
-    | Nano             | :class:`hdwallet.addresses.nano.NanoAddress`                       |
-    +------------------+--------------------------------------------------------------------+
-    | Near             | :class:`hdwallet.addresses.near.NearAddress`                       |
-    +------------------+--------------------------------------------------------------------+
-    | Neo              | :class:`hdwallet.addresses.neo.NeoAddress`                         |
-    +------------------+--------------------------------------------------------------------+
-    | OKT-Chain        | :class:`hdwallet.addresses.okt_chain.OKTChainAddress`              |
-    +------------------+--------------------------------------------------------------------+
-    | P2PKH            | :class:`hdwallet.addresses.p2pkh.P2PKHAddress`                     |
-    +------------------+--------------------------------------------------------------------+
-    | P2SH             | :class:`hdwallet.addresses.p2sh.P2SHAddress`                       |
-    +------------------+--------------------------------------------------------------------+
-    | P2TR             | :class:`hdwallet.addresses.p2tr.P2TRAddress`                       |
-    +------------------+--------------------------------------------------------------------+
-    | P2WPKH           | :class:`hdwallet.addresses.p2wpkh.P2WPKHAddress`                   |
-    +------------------+--------------------------------------------------------------------+
-    | P2WPKH-In-P2SH   | :class:`hdwallet.addresses.p2wpkh_in_p2sh.P2WPKHInP2SHAddress`     |
-    +------------------+--------------------------------------------------------------------+
-    | P2WSH            | :class:`hdwallet.addresses.p2wsh.P2WSHAddress`                     |
-    +------------------+--------------------------------------------------------------------+
-    | P2WSH-In-P2SH    | :class:`hdwallet.addresses.p2wsh_in_p2sh.P2WSHInP2SHAddress`       |
-    +------------------+--------------------------------------------------------------------+
-    | Polkadot         | :class:`hdwallet.addresses.polkadot.PolkadotAddress`               |
-    +------------------+--------------------------------------------------------------------+
-    | Ripple           | :class:`hdwallet.addresses.ripple.RippleAddress`                   |
-    +------------------+--------------------------------------------------------------------+
-    | Solana           | :class:`hdwallet.addresses.solana.SolanaAddress`                   |
-    +------------------+--------------------------------------------------------------------+
-    | Stellar          | :class:`hdwallet.addresses.stellar.StellarAddress`                 |
-    +------------------+--------------------------------------------------------------------+
-    | Sui              | :class:`hdwallet.addresses.sui.SuiAddress`                         |
-    +------------------+--------------------------------------------------------------------+
-    | Tezos            | :class:`hdwallet.addresses.tezos.TezosAddress`                     |
-    +------------------+--------------------------------------------------------------------+
-    | The-Open-Network | :class:`hdwallet.addresses.the_open_network.TheOpenNetworkAddress` |
-    +------------------+--------------------------------------------------------------------+
-    | Tron             | :class:`hdwallet.addresses.tron.TronAddress`                       |
-    +------------------+--------------------------------------------------------------------+
-    | XinFin           | :class:`hdwallet.addresses.xinfin.XinFinAddress`                   |
-    +------------------+--------------------------------------------------------------------+
-    | Zilliqa          | :class:`hdwallet.addresses.zilliqa.ZilliqaAddress`                 |
-    +------------------+--------------------------------------------------------------------+
+    +-------------------+-----------------------------------------------------------------------+
+    | Name              | Class                                                                 |
+    +===================+=======================================================================+
+    | Algorand          | :class:`hdwallet.addresses.algorand.AlgorandAddress`                  |
+    +-------------------+-----------------------------------------------------------------------+
+    | Aptos             | :class:`hdwallet.addresses.aptos.AptosAddress`                        |
+    +-------------------+-----------------------------------------------------------------------+
+    | Avalanche         | :class:`hdwallet.addresses.avalanche.AvalancheAddress`                |
+    +-------------------+-----------------------------------------------------------------------+
+    | BitcoinCash       | :class:`hdwallet.addresses.bitcoincash.BitcoinCash`                   |
+    +-------------------+-----------------------------------------------------------------------+
+    | Cardano           | :class:`hdwallet.addresses.cardano.CardanoAddress`                    |
+    +-------------------+-----------------------------------------------------------------------+
+    | Cosmos            | :class:`hdwallet.addresses.cosmos.CosmosAddress`                      |
+    +-------------------+-----------------------------------------------------------------------+
+    | EOS               | :class:`hdwallet.addresses.eos.EOSAddress`                            |
+    +-------------------+-----------------------------------------------------------------------+
+    | Ergo              | :class:`hdwallet.addresses.ergo.ErgoAddress`                          |
+    +-------------------+-----------------------------------------------------------------------+
+    | Ethereum          | :class:`hdwallet.addresses.ethereum.EthereumAddress`                  |
+    +-------------------+-----------------------------------------------------------------------+
+    | Filecoin          | :class:`hdwallet.addresses.filecoin.FilecoinAddress`                  |
+    +-------------------+-----------------------------------------------------------------------+
+    | Harmony           | :class:`hdwallet.addresses.harmony.HarmonyAddress`                    |
+    +-------------------+-----------------------------------------------------------------------+
+    | Icon              | :class:`hdwallet.addresses.icon.IconAddress`                          |
+    +-------------------+-----------------------------------------------------------------------+
+    | Injective         | :class:`hdwallet.addresses.injective.InjectiveAddress`                |
+    +-------------------+-----------------------------------------------------------------------+
+    | Internet-Computer | :class:`hdwallet.addresses.internet_computer.InternetComputerAddress` |
+    +-------------------+-----------------------------------------------------------------------+
+    | Monero            | :class:`hdwallet.addresses.monero.MoneroAddress`                      |
+    +-------------------+-----------------------------------------------------------------------+
+    | MultiversX        | :class:`hdwallet.addresses.multiversx.MultiversXAddress`              |
+    +-------------------+-----------------------------------------------------------------------+
+    | Nano              | :class:`hdwallet.addresses.nano.NanoAddress`                          |
+    +-------------------+-----------------------------------------------------------------------+
+    | Near              | :class:`hdwallet.addresses.near.NearAddress`                          |
+    +-------------------+-----------------------------------------------------------------------+
+    | Neo               | :class:`hdwallet.addresses.neo.NeoAddress`                            |
+    +-------------------+-----------------------------------------------------------------------+
+    | OKT-Chain         | :class:`hdwallet.addresses.okt_chain.OKTChainAddress`                 |
+    +-------------------+-----------------------------------------------------------------------+
+    | P2PKH             | :class:`hdwallet.addresses.p2pkh.P2PKHAddress`                        |
+    +-------------------+-----------------------------------------------------------------------+
+    | P2SH              | :class:`hdwallet.addresses.p2sh.P2SHAddress`                          |
+    +-------------------+-----------------------------------------------------------------------+
+    | P2TR              | :class:`hdwallet.addresses.p2tr.P2TRAddress`                          |
+    +-------------------+-----------------------------------------------------------------------+
+    | P2WPKH            | :class:`hdwallet.addresses.p2wpkh.P2WPKHAddress`                      |
+    +-------------------+-----------------------------------------------------------------------+
+    | P2WPKH-In-P2SH    | :class:`hdwallet.addresses.p2wpkh_in_p2sh.P2WPKHInP2SHAddress`        |
+    +-------------------+-----------------------------------------------------------------------+
+    | P2WSH             | :class:`hdwallet.addresses.p2wsh.P2WSHAddress`                        |
+    +-------------------+-----------------------------------------------------------------------+
+    | P2WSH-In-P2SH     | :class:`hdwallet.addresses.p2wsh_in_p2sh.P2WSHInP2SHAddress`          |
+    +-------------------+-----------------------------------------------------------------------+
+    | Polkadot          | :class:`hdwallet.addresses.polkadot.PolkadotAddress`                  |
+    +-------------------+-----------------------------------------------------------------------+
+    | Ripple            | :class:`hdwallet.addresses.ripple.RippleAddress`                      |
+    +-------------------+-----------------------------------------------------------------------+
+    | Solana            | :class:`hdwallet.addresses.solana.SolanaAddress`                      |
+    +-------------------+-----------------------------------------------------------------------+
+    | Stellar           | :class:`hdwallet.addresses.stellar.StellarAddress`                    |
+    +-------------------+-----------------------------------------------------------------------+
+    | Sui               | :class:`hdwallet.addresses.sui.SuiAddress`                            |
+    +-------------------+-----------------------------------------------------------------------+
+    | Tezos             | :class:`hdwallet.addresses.tezos.TezosAddress`                        |
+    +-------------------+-----------------------------------------------------------------------+
+    | The-Open-Network  | :class:`hdwallet.addresses.the_open_network.TheOpenNetworkAddress`    |
+    +-------------------+-----------------------------------------------------------------------+
+    | Tron              | :class:`hdwallet.addresses.tron.TronAddress`                          |
+    +-------------------+-----------------------------------------------------------------------+
+    | XinFin            | :class:`hdwallet.addresses.xinfin.XinFinAddress`                      |
+    +-------------------+-----------------------------------------------------------------------+
+    | Zilliqa           | :class:`hdwallet.addresses.zilliqa.ZilliqaAddress`                    |
+    +-------------------+-----------------------------------------------------------------------+
 
     """
 
@@ -149,6 +152,7 @@ class ADDRESSES:
         HarmonyAddress.name(): HarmonyAddress,
         IconAddress.name(): IconAddress,
         InjectiveAddress.name(): InjectiveAddress,
+        InternetComputerAddress.name(): InternetComputerAddress,
         MoneroAddress.name(): MoneroAddress,
         MultiversXAddress.name(): MultiversXAddress,
         NanoAddress.name(): NanoAddress,

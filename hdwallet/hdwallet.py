@@ -1632,7 +1632,7 @@ class HDWallet:
 
             if (
                 self._cryptocurrency.ADDRESSES.length() > 1 or
-                self._cryptocurrency.NAME in ["Tezos", "The-Open-Network"]
+                self._cryptocurrency.NAME in ["Internet-Computer", "Tezos", "The-Open-Network"]
             ):
                 addresses: dict = { }
                 if self._cryptocurrency.NAME == "Avalanche":
@@ -1654,6 +1654,9 @@ class HDWallet:
                             addresses[f"{address_type}-{address.lower()}"] = self.address(
                                 address=address, address_type=address_type
                             )
+                elif self._cryptocurrency.NAME == "Internet-Computer":
+                    for address_type in self._cryptocurrency.ADDRESS_TYPES.get_address_types():
+                        addresses[address_type] = self.address(address_type=address_type)
                 elif self._cryptocurrency.NAME == "Tezos":
                     addresses[self._cryptocurrency.ADDRESS_PREFIXES.TZ1] = self.address(
                         address_prefix=self._cryptocurrency.ADDRESS_PREFIXES.TZ1

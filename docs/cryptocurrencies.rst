@@ -826,6 +826,14 @@ This library simplifies the process of generating a new HDWallet's for:
     - ``BIP32``, ``BIP44``
     - ✅
     - ``P2PKH``, ``P2SH``
+  * - `Internet-Computer <https://github.com/dfinity/ic>`_
+    - ICP
+    - 223
+    - ``mainnet``
+    - SLIP10-Secp256k1
+    - ``BIP32``, ``BIP44``
+    - ❌
+    - ``Internet-Computer``
   * - `Internet-Of-People <https://github.com/Internet-of-People>`_
     - IOP
     - 66

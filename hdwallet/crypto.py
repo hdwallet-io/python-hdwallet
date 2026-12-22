@@ -253,6 +253,20 @@ def chacha20_poly1305_decrypt(
     return cipher.decrypt_and_verify(encode(cipher_text), encode(tag))
 
 
+def sha224(data: Union[str, bytes]) -> bytes:
+    """
+    Calculate the SHA-224 hash of the given data.
+
+    :param data: The data to hash, as bytes or a string.
+    :type data: Union[str, bytes]
+
+    :return: The SHA-224 hash digest as bytes.
+    :rtype: bytes
+    """
+
+    return hashlib.sha224(get_bytes(data)).digest()
+
+
 def sha256(data: Union[str, bytes]) -> bytes:
     """
     Calculate the SHA-256 hash of the given data.

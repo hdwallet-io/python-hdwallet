@@ -250,7 +250,7 @@ def dumps(**kwargs) -> None:
             raise Exception("Unknown HD")
 
         tmp_addresses = [
-            "Algorand", "Aptos", "Avalanche", "Cosmos", "EOS", "Ergo", "Ethereum", "Filecoin", "Harmony", "Icon", "Injective", "MultiversX",
+            "Algorand", "Aptos", "Avalanche", "Cosmos", "EOS", "Ergo", "Ethereum", "Filecoin", "Harmony", "Icon", "Injective", "Internet-Computer", "MultiversX",
             "Nano", "Near", "Neo", "OKT-Chain", "Polkadot", "Ripple", "Solana", "Stellar", "Sui", "Tezos", "Tron", "XinFin", "Zilliqa"
         ]
         tmp_cryptocurrency = get_cryptocurrency(symbol=hdwallet.symbol())
@@ -263,6 +263,8 @@ def dumps(**kwargs) -> None:
             _include: str = "at:path,addresses:p-chain,public_key,wif"
         elif hdwallet.cryptocurrency() == "Binance":
             _include: str = "at:path,addresses:chain,public_key,wif"
+        elif hdwallet.cryptocurrency() == "Internet-Computer":
+            _include: str = f"at:path,addresses:{kwargs.get('address_type') or 'account-id'},public_key,wif"
 
 
         hdwallet_csv = csv.DictWriter(

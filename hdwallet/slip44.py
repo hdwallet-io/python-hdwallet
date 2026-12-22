@@ -108,6 +108,7 @@ class CoinTypes:  # https://github.com/satoshilabs/slips/blob/master/slip-0044.m
     Icon: int = 74
     Injective: int = 60  # Ethereum
     InsaneCoin: int = 68
+    InternetComputer: int = 223
     InternetOfPeople: int = 66
     IRISnet: int = 566
     IXCoin: int = 86
