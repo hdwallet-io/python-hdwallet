@@ -42,7 +42,7 @@ class EthereumAddress(IAddress):
             if int(address_hash[i], 16) >= 8:
                 output += c.upper()
             else:
-                output += c
+                output += c.lower()
         return output
 
     @classmethod

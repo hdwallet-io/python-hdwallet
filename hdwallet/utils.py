@@ -4,7 +4,7 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit
 
-from random import choice
+from secrets import choice
 from typing import (
     List, Tuple, AnyStr, Optional, Union, Literal
 )

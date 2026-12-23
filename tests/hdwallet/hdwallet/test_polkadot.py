@@ -36,13 +36,14 @@ WALLET_VECTORS: list = [
     ])
 ]
 
-# (public key, SS58 address format, address) of Ed25519 accounts:
-# https://github.com/ebellocchia/bip_utils/blob/master/tests/addr/test_substrate_addr.py
+# (public key, SS58 address format, address) of Ed25519 accounts, addresses checked with scalecodec; the
+# format 2 vector is from https://github.com/ebellocchia/bip_utils/blob/master/tests/addr/test_substrate_addr.py
+# (its other public keys are not in the Ed25519 prime-order subgroup, so they are not Ed25519 public keys)
 ADDRESS_VECTORS: list = [
-    ("46ebddef8cd9bb167dc30878d7113b7e168e6f0646beffd77d69d39bad76b47a", 0, "12bzRJfh7arnnfPPUZHeJUaE62QLEwhK48QnH9LXeK2m1iZU"),
+    ("bc9bc9991e2ef95c835ef44b9b1b6b5e2615e29d1f8457b0e46394fe8a9c5dd5", 0, "15GJHHsLuGzbo5EXwKkn6fbwuaWbdzPCiwgoX7VqA2c4eeCH"),
     ("8ebb52da3030f06e0c0c5f7d0fbacf6a22cedb1229bb4824a230fbe84bf89304", 2, "FoTxsgYKH4AUngJAJNsqgmK85RzCc6cerkrsN18wiFfwBrn"),
-    ("e92b4b43a62fa66293f315486d66a67076e860e2aad76acb8e54f9bb7c925cd9", 42, "5HLRsimRtdb11HX73JtRd79avhCMruocgDJUXdosSJK1s6nz"),
-    ("2b0538c7c738a370385dc9404fbde697e29d1243d7d7f5c5e558bf4be738b82c", 70, "ctpqudSL8v7QCi3dVRZkBK55i6JGLQuyCAxqFsTho4DCMmw87")
+    ("c8d35b9ba5791e02eb437b926f7ac9cb6b335132a07f4fbc0d8964831fc6dc39", 42, "5Gc2DjzzF21Uddk3aYYwjBRsjxVwgudDNnKzn9UzHFJp8gKJ"),
+    ("2bf6deb9b2f60ec281497eb01c005515c8123d50c52ab572f72f384acfb77357", 70, "ctps9QwSgf32DV7a4PpDXWfBH2boVpSvbNTHL9vBS2K8p1bZX")
 ]
 
 

@@ -554,6 +554,23 @@ def test_injective_address(data):
     ) ==  data["addresses"]["SLIP10-Secp256k1"]["addresses"]["Injective"]["uncompressed"]["decode"]
 
 
+def test_ethereum_address_checksum():
+
+    # EIP-55: every letter must have the case the checksum gives it, lower case included
+    address: str = "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
+    assert EthereumAddress.checksum_encode(address[2:].lower()) == address[2:]
+    assert EthereumAddress.checksum_encode(address[2:].upper()) == address[2:]
+    assert EthereumAddress.decode(address) == "5aaeb6053f3e94c9b9a09f33669435e7ef1beaed"
+
+    for invalid in [
+        "0x5AAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",  # 'a' -> 'A', a lower case letter in upper case
+        "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeA8d"   # 'e' -> '8', a different address
+    ]:
+        with pytest.raises(ValueError, match="Invalid checksum encode"):
+            EthereumAddress.decode(invalid)
+        assert EthereumAddress.decode(invalid, skip_checksum_encode=True) == invalid[2:].lower()
+
+
 def test_p2tr_address_leading_zero_bytes():
 
     # BIP340 x-only keys are 32 bytes, also when they start with zero bytes; addresses checked with an

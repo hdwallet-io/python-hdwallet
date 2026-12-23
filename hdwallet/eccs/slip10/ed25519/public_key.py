@@ -9,7 +9,7 @@ from nacl.signing import VerifyKey
 from nacl import exceptions
 
 from ....consts import SLIP10_ED25519_CONST
-from ....libs.ed25519 import point_is_on_curve
+from ....libs.ed25519 import point_is_valid
 from ....utils import bytes_to_integer
 from ...iecc import (
     IPoint, IPublicKey
@@ -59,7 +59,7 @@ class SLIP10Ed25519PublicKey(IPublicKey):
                 and public_key[0] == bytes_to_integer(SLIP10_ED25519_CONST.PUBLIC_KEY_PREFIX)):
             public_key = public_key[1:]
 
-        if not point_is_on_curve(public_key):
+        if not point_is_valid(public_key):
             raise ValueError("Invalid public key bytes")
 
         try:

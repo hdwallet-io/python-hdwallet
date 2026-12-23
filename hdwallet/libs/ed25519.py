@@ -6,6 +6,7 @@ from typing import (
 from binascii import unhexlify
 from nacl.bindings import (
     crypto_core_ed25519_add,
+    crypto_core_ed25519_is_valid_point,
     crypto_scalarmult_ed25519_noclamp,
     crypto_scalarmult_ed25519_base_noclamp,
     crypto_core_ed25519_scalar_reduce
@@ -135,6 +136,17 @@ def point_is_on_curve(point: Union[bytes, Tuple[int, int]]) -> bool:
     x = point[0]
     y = point[1]
     return (-x * x + y * y - 1 - _D * x * x * y * y) % _Q == 0
+
+
+def point_is_valid(point: Union[bytes, Tuple[int, int]]) -> bool:
+    # On the curve, in the prime-order subgroup and not of small order (libsodium)
+    if not point_is_on_curve(point):
+        return False
+    if not isinstance(point, bytes):
+        point = point_encode(point)
+    elif point_is_decoded_bytes(point):
+        point = point_encode(point_bytes_to_coord(point))
+    return crypto_core_ed25519_is_valid_point(point)
 
 
 def point_add(point_1: Union[bytes, Tuple[int, int]],

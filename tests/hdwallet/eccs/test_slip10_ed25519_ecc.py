@@ -9,8 +9,11 @@ from nacl.signing import (
     SigningKey, VerifyKey
 )
 
+import pytest
+
 from hdwallet.eccs import (
-    IPoint, IPublicKey, IPrivateKey
+    IPoint, IPublicKey, IPrivateKey, KholawEd25519PublicKey,
+    SLIP10Ed25519Blake2bPublicKey, SLIP10Ed25519MoneroPublicKey
 )
 from hdwallet.eccs.slip10.ed25519 import (
     SLIP10Ed25519ECC, SLIP10Ed25519Point, SLIP10Ed25519PublicKey, SLIP10Ed25519PrivateKey
@@ -101,3 +104,29 @@ def test_slip10_ed25519_ecc_private_key(data):
     assert isinstance(private_key.public_key(), SLIP10Ed25519PublicKey)
     assert private_key.public_key().raw_uncompressed() == get_bytes(data["eccs"]["SLIP10-Ed25519"]["uncompressed"]["public-key"])
     assert private_key.public_key().raw_compressed() == get_bytes(data["eccs"]["SLIP10-Ed25519"]["compressed"]["public-key"])
+
+
+def test_slip10_ed25519_ecc_invalid_points(data):
+
+    # Points on the curve but not in the prime-order subgroup, which libsodium rejects
+    invalid_points = [
+        "0000000000000000000000000000000000000000000000000000000000000000",  # small order
+        "0100000000000000000000000000000000000000000000000000000000000000",  # identity
+        "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a",  # order 8
+        "98519eadf35b995233b51b5cd23e9cc5a28b639b5a4af0ec903cb960d81b7819"   # generator + order 8 point
+    ]
+    for invalid_point in invalid_points:
+        for public_key_cls in [
+            SLIP10Ed25519PublicKey, SLIP10Ed25519Blake2bPublicKey, SLIP10Ed25519MoneroPublicKey, KholawEd25519PublicKey
+        ]:
+            with pytest.raises(ValueError, match="Invalid public key bytes"):
+                public_key_cls.from_bytes(get_bytes(invalid_point))
+            with pytest.raises(ValueError, match="Invalid public key bytes"):
+                public_key_cls.from_bytes(get_bytes("00" + invalid_point))
+        with pytest.raises(ValueError, match="Invalid point bytes"):
+            SLIP10Ed25519Point.from_bytes(get_bytes(invalid_point))
+
+    public_key = SLIP10Ed25519PublicKey.from_bytes(
+        get_bytes(data["eccs"]["SLIP10-Ed25519"]["compressed"]["public-key"])
+    )
+    assert SLIP10Ed25519Point.from_bytes(public_key.point().raw_encoded()).raw_encoded() == public_key.point().raw_encoded()

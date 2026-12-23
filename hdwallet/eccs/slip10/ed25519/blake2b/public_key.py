@@ -11,7 +11,7 @@ from .....consts import SLIP10_ED25519_CONST
 from ....iecc import (
     IPoint, IPublicKey
 )
-from .....libs.ed25519 import point_is_on_curve
+from .....libs.ed25519 import point_is_valid
 from .....utils import bytes_to_integer
 from .point import SLIP10Ed25519Blake2bPoint
 
@@ -62,7 +62,7 @@ class SLIP10Ed25519Blake2bPublicKey(IPublicKey):
         elif len(public_key) != SLIP10_ED25519_CONST.PUBLIC_KEY_BYTE_LENGTH:
             raise ValueError("Invalid public key bytes")
 
-        if not point_is_on_curve(public_key):
+        if not point_is_valid(public_key):
             raise ValueError("Invalid public key bytes")
 
         return cls(VerifyingKey(public_key))

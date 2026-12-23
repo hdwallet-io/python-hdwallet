@@ -14,7 +14,7 @@ from ....libs.ed25519 import (
     point_encode,
     point_is_encoded_bytes,
     point_is_generator,
-    point_is_on_curve,
+    point_is_valid,
     point_is_decoded_bytes,
     point_coord_to_bytes,
     point_bytes_to_coord,
@@ -69,7 +69,7 @@ class SLIP10Ed25519Point(IPoint):
         :rtype: IPoint
         """
 
-        if not point_is_on_curve(point):
+        if not point_is_valid(point):
             raise ValueError("Invalid point bytes")
         if point_is_decoded_bytes(point):
             point = point_encode(
