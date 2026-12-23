@@ -25,7 +25,7 @@ def generate_mnemonic(**kwargs) -> None:
             click.echo(click.style(
                 f"Wrong mnemonic client, (expected={MNEMONICS.names()}, got='{kwargs.get('client')}')"
             ), err=True)
-            sys.exit()
+            sys.exit(1)
 
         if kwargs.get("language") is None:  # Set default language
             if kwargs.get("client") == AlgorandMnemonic.name():
@@ -60,14 +60,14 @@ def generate_mnemonic(**kwargs) -> None:
                 f"Wrong {kwargs.get('client')} mnemonic language, "
                 f"(expected={MNEMONICS.mnemonic(name=kwargs.get('client')).languages}, got='{language}')"
             ), err=True)
-            sys.exit()
+            sys.exit(1)
 
         if not MNEMONICS.mnemonic(name=kwargs.get("client")).is_valid_words(words=words):
             click.echo(click.style(
                 f"Wrong {kwargs.get('client')} mnemonic words, "
                 f"(expected={MNEMONICS.mnemonic(name=kwargs.get('client')).words}, got='{words}')"
             ), err=True)
-            sys.exit()
+            sys.exit(1)
 
         if kwargs.get("entropy"):
             if kwargs.get("client") == ElectrumV2Mnemonic.name():
@@ -131,4 +131,4 @@ def generate_mnemonic(**kwargs) -> None:
 
     except Exception as exception:
         click.echo(click.style(f"Error: {str(exception)}"), err=True)
-        sys.exit()
+        sys.exit(1)

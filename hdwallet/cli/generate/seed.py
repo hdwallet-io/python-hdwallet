@@ -18,13 +18,13 @@ def generate_seed(**kwargs) -> None:
     try:
         if not kwargs.get("mnemonic"):
             click.echo(click.style(f"Mnemonic is required for {kwargs.get('client')} client"), err=True)
-            sys.exit()
+            sys.exit(1)
 
         if not SEEDS.is_seed(name=kwargs.get("client")):
             click.echo(click.style(
                 f"Wrong seed client, (expected={SEEDS.names()}, got='{kwargs.get('client')}')"
             ), err=True)
-            sys.exit()
+            sys.exit(1)
 
         if kwargs.get("client") == "Electrum-V2":
             if not MNEMONICS.mnemonic(name="Electrum-V2").is_valid(
@@ -32,12 +32,12 @@ def generate_seed(**kwargs) -> None:
                 legacy=kwargs.get("legacy")
             ):
                 click.echo(click.style(f"Invalid Electrum-V2 mnemonic"), err=True)
-                sys.exit()
+                sys.exit(1)
         else:
             mnemonic_name: str = "BIP39" if kwargs.get("client") == CardanoSeed.name() else kwargs.get("client")
             if not MNEMONICS.mnemonic(name=mnemonic_name).is_valid(mnemonic=kwargs.get("mnemonic")):
                 click.echo(click.style(f"Invalid {mnemonic_name} mnemonic"), err=True)
-                sys.exit()
+                sys.exit(1)
 
 
         if kwargs.get("client") == BIP39Seed.name():
@@ -86,4 +86,4 @@ def generate_seed(**kwargs) -> None:
 
     except Exception as exception:
         click.echo(click.style(f"Error: {str(exception)}"), err=True)
-        sys.exit()
+        sys.exit(1)
