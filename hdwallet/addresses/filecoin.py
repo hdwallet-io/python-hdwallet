@@ -111,7 +111,7 @@ class FilecoinAddress(IAddress):
         address_no_prefix: str = address[len(cls.address_prefix):]
 
         if not kwargs.get("address_type"):
-            address_type: int = cls.address_types[Filecoin.PARAMS.DEFAULT_ADDRESS_TYPE]
+            address_type: int = cls.address_types[Filecoin.DEFAULT_ADDRESS_TYPE]
         else:
             if kwargs.get("address_type") not in Filecoin.ADDRESS_TYPES.get_address_types():
                 raise AddressError(

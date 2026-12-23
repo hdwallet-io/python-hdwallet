@@ -331,6 +331,19 @@ def test_filecoin_address(data):
     ) ==  data["addresses"]["SLIP10-Secp256k1"]["addresses"]["Filecoin"]["uncompressed"]["decode"]
 
 
+# TestVectorSecp256k1Address: https://github.com/filecoin-project/go-address/blob/master/address_test.go
+def test_filecoin_address_default_address_type():
+
+    public_key: str = (
+        "049402fac37e6432a416a3a0ca5426b5185ab3b24f6134efa25ce487c82d2e4e"
+        "13bf452511e0d2245421f8613bc10d72fa216666a96c3bc13920d3ff233fd0bc05"
+    )
+    address: str = "f15ihq5ibzwki2b4ep2f46avlkrqzhpqgtga7pdrq"
+
+    assert FilecoinAddress.encode(public_key=public_key) == address
+    assert FilecoinAddress.decode(address=address) == "ea0f0ea039b291a0f08fd179e0556a8c3277c0d3"
+
+
 def test_cosmos_address(data):
 
     assert CosmosAddress.name() == data["addresses"]["SLIP10-Secp256k1"]["addresses"]["Cosmos"]["name"]
