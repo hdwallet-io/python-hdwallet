@@ -4,7 +4,11 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit
 
-from typing import Union
+from typing import (
+    Union, List
+)
+
+import re
 
 from ..exceptions import MnemonicError
 from ..mnemonics import (
@@ -25,6 +29,10 @@ class MoneroSeed(ISeed):
     """
 
     length = 32
+    lengths: List[int] = [
+        32,  # 12 and 13 words
+        64  # 24 and 25 words
+    ]
 
     @classmethod
     def name(cls) -> str:
@@ -36,6 +44,22 @@ class MoneroSeed(ISeed):
         """
 
         return "Monero"
+
+    @classmethod
+    def is_valid(cls, seed: str) -> bool:
+        """
+        Checks if the given seed is valid.
+
+        :param seed: Hex string representing seed
+        :type seed: str
+
+        :return: True if is valid, False otherwise.
+        :rtype: bool
+        """
+
+        return isinstance(seed, str) and bool(re.fullmatch(
+            r'^[0-9a-fA-F]+$', seed
+        )) and len(seed) in cls.lengths
 
     @classmethod
     def from_mnemonic(cls, mnemonic: Union[str, IMnemonic], **kwargs) -> str:

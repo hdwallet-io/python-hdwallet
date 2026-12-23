@@ -11,6 +11,7 @@ from typing import (
 import cbor2
 import re
 
+from ..entropies import BIP39Entropy
 from ..mnemonics import (
     IMnemonic, BIP39Mnemonic
 )
@@ -43,6 +44,9 @@ class CardanoSeed(ISeed):
         32,  # Byron-Icarus and Shelly-Icarus
         128,  # Byron-Ledger and Shelly-Ledger
         64  # Byron-Legacy
+    ]
+    icarus_lengths: List[int] = [
+        strength // 4 for strength in BIP39Entropy.strengths
     ]
 
     def __init__(
@@ -112,7 +116,8 @@ class CardanoSeed(ISeed):
         )): return False
 
         if cardano_type in [Cardano.TYPES.BYRON_ICARUS, Cardano.TYPES.SHELLEY_ICARUS]:
-            return len(seed) == cls.lengths[0]
+            # The seed is the BIP39 entropy, its length depends on the number of mnemonic words
+            return len(seed) in cls.icarus_lengths
         elif cardano_type in [Cardano.TYPES.BYRON_LEDGER, Cardano.TYPES.SHELLEY_LEDGER]:
             return len(seed) == cls.lengths[1]
         elif cardano_type == Cardano.TYPES.BYRON_LEGACY:

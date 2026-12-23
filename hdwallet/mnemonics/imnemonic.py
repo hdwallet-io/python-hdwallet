@@ -13,7 +13,9 @@ from typing import (
 
 import os
 
-from ..exceptions import MnemonicError
+from ..exceptions import (
+    Error, MnemonicError
+)
 from ..entropies import IEntropy
 
 
@@ -184,7 +186,7 @@ class IMnemonic(ABC):
         try:
             cls.decode(mnemonic=mnemonic, **kwargs)
             return True
-        except (ValueError, MnemonicError):
+        except (ValueError, OverflowError, Error):
             return False
 
     @classmethod
