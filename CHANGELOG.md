@@ -1,5 +1,22 @@
 # Changelog
 
+## [v3.8.1](https://github.com/hdwallet-io/python-hdwallet/tree/v3.8.1) (2026-12-23)
+
+[Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.8.0...v3.8.1)
+
+**Enhancements:**
+
+- Update: Triangles supports BIP38, like python-bip38 v1.6.0. [@meherett](https://github.com/meherett)
+- Update: supported cryptocurrencies link of the README & documentation into `https://hdwallet.io/#cryptocurrencies`. [@meherett](https://github.com/meherett)
+
+**Fix Bugs:**
+
+- Fix: P2TR (Taproot) addresses of about 1 of 128 public keys, whose internal or output key x coordinate starts with a zero byte, which lost that byte: the address had a 31-byte witness program (spendable by anyone) or was tweaked from 31 bytes (not derived by any other wallet). P2TR addresses made by v3.0.0 to v3.8.0 should be compared with this version, and coins on a different address moved (GHSA-66v6-5xph-wcp5). [@marco8154](https://github.com/marco8154) [@meherett](https://github.com/meherett)
+- Fix: `BIP32HD.address` uses the witness version of the address type by default, so P2TR gives a version 1 (`bc1p`) address instead of a version 0 (`bc1q`) one (GHSA-66v6-5xph-wcp5). [@marco8154](https://github.com/marco8154) [@meherett](https://github.com/meherett)
+- Fix: Ethereum address decode enforces the lower case letters of the EIP-55 checksum too, so a mistyped address, even one with a changed hex digit, no longer passes the checksum check; this affects every cryptocurrency with Ethereum addresses (GHSA-hpg3-2g87-c3rf). [@oxihash](https://github.com/oxihash) [@meherett](https://github.com/meherett)
+- Fix: Ed25519 public keys and points (`SLIP10-Ed25519`, `-Blake2b`, `-Monero` and `Kholaw-Ed25519`) must be in the prime-order subgroup and not of small order, checked with libsodium, not only on the curve. Keys that fail are not Ed25519 public keys (e.g. Sr25519 keys) and now raise an error (GHSA-qrmp-pv6x-chv5). [@arpitjain099](https://github.com/arpitjain099) [@meherett](https://github.com/meherett)
+- Fix: `generate_passphrase` uses the `secrets` module instead of `random`; entropies and mnemonics were already generated with `os.urandom` and `secrets` (GHSA-x629-xjw7-6jc3). [@RahilSahu](https://github.com/RahilSahu) [@meherett](https://github.com/meherett)
+
 ## [v3.8.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.8.0) (2026-12-22)
 
 [Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.7.1...v3.8.0)
@@ -51,7 +68,7 @@
 
 **Fix Bugs:**
 
-- Fix: Base58 decode of characters outside the alphabet (`0`, `O`, `I`, `l`, ...), which were read as the digit -1, so a Base58Check string with an invalid character could still pass the checksum. [@dhyabi2](https://github.com/dhyabi2)
+- Fix: Base58 decode of characters outside the alphabet (`0`, `O`, `I`, `l`, ...), which were read as the digit -1, so a Base58Check string with an invalid character could still pass the checksum (GHSA-99pc-xw8v-8hpj). [@dhyabi2](https://github.com/dhyabi2) [@rajnisht7](https://github.com/rajnisht7)
 - Fix: Nano address decode, which accepts the legacy `xrb_` prefix and rejects nonzero padding bits, like the Nano node. [@dhyabi2](https://github.com/dhyabi2)
 - Fix: random BIP39 mnemonic language test, which failed when a mnemonic was valid in more than one wordlist. [@meherett](https://github.com/meherett)
 - Fix: Bitcoin Cash, Bitcoin-Cash-SLP & eCash addresses in the documentation, and the missing BitcoinCash & The-Open-Network addresses in the README & documentation. [@meherett](https://github.com/meherett)
@@ -110,7 +127,7 @@
 
 **Dependencies:**
 
-- Update: `pynacl` 1.6.2,<2 package (CVE-2025-69277). [@loganaden](https://github.com/loganaden)
+- Update: `pynacl` 1.6.2,<2 package (CVE-2025-69277, GHSA-6rpw-j9vc-w2wc, GHSA-qrmp-pv6x-chv5). [@loganaden](https://github.com/loganaden) [@arpitjain099](https://github.com/arpitjain099)
 - Update: `pycryptodome` 3.20,<5 package. [@itzzdev09](https://github.com/itzzdev09)
 - Update: `coincurve` 20.0.0,<22 package, now an optional extra. [@Formator](https://github.com/Formator)
 - Update: `cbor2` 5.6.1,<7 package. [@meherett](https://github.com/meherett)
