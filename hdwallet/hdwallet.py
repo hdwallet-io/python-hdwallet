@@ -166,7 +166,9 @@ class HDWallet:
                 raise Error(f"Invalid {hd.name()} legacy", expected=bool, got=type(kwargs.get("legacy")))
             self._legacy = kwargs.get("legacy", False)
             self._public_key_type = kwargs.get(
-                "public_key_type", PUBLIC_KEY_TYPES.UNCOMPRESSED
+                "public_key_type", (
+                    PUBLIC_KEY_TYPES.COMPRESSED if self._mode == MODES.SEGWIT else PUBLIC_KEY_TYPES.UNCOMPRESSED
+                )
             )
         elif hd.name() == "Monero":
             if not kwargs.get("checksum"):
