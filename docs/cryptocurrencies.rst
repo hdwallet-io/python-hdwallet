@@ -1560,7 +1560,7 @@ This library simplifies the process of generating a new HDWallet's for:
     - ``mainnet``
     - SLIP10-Secp256k1
     - ``BIP32``, ``BIP44``
-    - ❌
+    - ✅
     - ``P2PKH``
   * - `Tron <https://github.com/tronprotocol/java-tron>`_
     - TRX

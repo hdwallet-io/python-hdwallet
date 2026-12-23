@@ -26,6 +26,7 @@ def test_triangles_registry():
     assert get_cryptocurrency(TRI) is Triangles
     assert CRYPTOCURRENCIES.cryptocurrency("Triangles") is Triangles
     assert Triangles.COIN_TYPE == 2223
+    assert Triangles.SUPPORT_BIP38
 
 
 def test_triangles_addresses():
