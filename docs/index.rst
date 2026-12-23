@@ -40,7 +40,7 @@ Python-based library implementing a Hierarchical Deterministic (HD) Wallet gener
    * - Features
      - Protocols
    * - Cryptocurrencies
-     - `#supported-cryptocurrencies <https://hdwallet.io/cryptocurrencies>`_
+     - `#supported-cryptocurrencies <https://hdwallet.io/#cryptocurrencies>`_
    * - Entropies
      - ``Algorand``, ``BIP39``, ``Electrum-V1``, ``Electrum-V2``, ``Monero``
    * - Mnemonics
