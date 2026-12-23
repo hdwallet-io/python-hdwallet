@@ -15,6 +15,14 @@ pip install -e .[cli,tests,docs]
 
 ## Pull Request
 
+Please keep the number of pull requests small, so each one can be reviewed and merged:
+
+- Open at most **3 pull requests** at a time. Wait for them to be reviewed before opening more.
+- Group related fixes into **one pull request**, with each fix as its own commit (`Fix: ...`, `Add: ...`).
+- Rebase on the latest `master` before opening it, and run the tests (see [Testing](#testing)).
+
+Pull requests beyond these limits may be closed with a request to combine them.
+
 Add notes for pushing your branch:
 
 > When you are ready to generate a pull request, either for preliminary review, 
