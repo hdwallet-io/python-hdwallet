@@ -2784,7 +2784,7 @@
                 "passphrases": null
             },
             "german": {
-                "mnemonic": "sohn nisten turm ordnen grube flagge laufen maibaum bestand becher brahms rede flagge",
+                "mnemonic": "sohn nisten turm ordnen grube flagge laufen maibaum bestand becher brahms rede grube",
                 "non-passphrase-seed": "8a60b83245923de8395bfa798f89a3a2",
                 "passphrases": null
             },
@@ -2794,7 +2794,7 @@
                 "passphrases": null
             },
             "japanese": {
-                "mnemonic": "なのか いない ならび ぜっく ぐんかん ともだち にしき くすのき きふく おくれる はんらん おとなしい ぜっく",
+                "mnemonic": "なのか いない ならび ぜっく ぐんかん ともだち にしき くすのき きふく おくれる はんらん おとなしい はんらん",
                 "non-passphrase-seed": "c38c7acb77a90287b90b95f855a52331",
                 "passphrases": null
             },
@@ -2809,7 +2809,7 @@
                 "passphrases": null
             },
             "spanish": {
-                "mnemonic": "feria nación pasta grupo puré llanto pañuelo fábrica lento imán aclarar espejo llanto",
+                "mnemonic": "feria nación pasta grupo puré llanto pañuelo fábrica lento imán aclarar espejo espejo",
                 "non-passphrase-seed": "e998271b623c16b3a92b9134899ac661",
                 "passphrases": null
             }
@@ -2836,7 +2836,7 @@
                 "passphrases": null
             },
             "german": {
-                "mnemonic": "nutzhanf beladen handbuch ansporn acker detail fragment anmut kaffee germane luder kolibri biobauer darm daddeln germane fangarm spannung idiot monument hülle neuba ersatz pferd",
+                "mnemonic": "nutzhanf beladen handbuch ansporn acker detail fragment anmut kaffee germane luder kolibri biobauer darm daddeln germane fangarm spannung idiot monument hülle neubau ersatz pferd",
                 "non-passphrase-seed": "22ff255b1daa2537dd9c1e7f0ca23ef2bfd724ff48c63187491efbd3f1564a73",
                 "passphrases": null
             },
@@ -2888,7 +2888,7 @@
                 "passphrases": null
             },
             "german": {
-                "mnemonic": "herkunft orchidee wohl abitur amnesie eiche hirsch ohnmacht kabine lösung erzeuger fohlen hydrant gehirn porträt angebot raserei deponie panorama flagge gage klischee barde rüstung porträt",
+                "mnemonic": "herkunft orchidee wohl abitur amnesie eiche hirsch ohnmacht kabine lösung erzeuger fohlen hydrant gehirn porträt angebot raserei deponie panorama flagge gage klischee barde rüstung abitur",
                 "non-passphrase-seed": "03be1539628b86396583a0d17d6dc111bd38eb5781062b6df90f2f0a6e1223bb",
                 "passphrases": null
             },
@@ -2898,7 +2898,7 @@
                 "passphrases": null
             },
             "japanese": {
-                "mnemonic": "えんぜつ とこや くねくね けっこん けんみん でんち おおや たらす いもたれ いほう おいつく なまいき せっさたくま いわかん だっこ さかみち げざい はっかく そそぐ そんちょう たわむれる げつようび そつぎょう あおぞら いわかん",
+                "mnemonic": "えんぜつ とこや くねくね けっこん けんみん でんち おおや たらす いもたれ いほう おいつく なまいき せっさたくま いわかん だっこ さかみち げざい はっかく そそぐ そんちょう たわむれる げつようび そつぎょう あおぞら おおや",
                 "non-passphrase-seed": "77bdb57afca2fe7053f0d760481d73b44ad49199e75a74a2bb4ef90e997fb35f",
                 "passphrases": null
             },
@@ -2913,7 +2913,7 @@
                 "passphrases": null
             },
             "spanish": {
-                "mnemonic": "inmenso química marco cocina imponer calcio marrón guerra oreja amable afectar radical rancho cielo enemigo brisa náusea caldo pago dedo clase gavilán bobo higiene química",
+                "mnemonic": "inmenso química marco cocina imponer calcio marrón guerra oreja amable afectar radical rancho cielo enemigo brisa náusea caldo pago dedo clase gavilán bobo higiene guerra",
                 "non-passphrase-seed": "3aa31dbbc1c75ca25ac6084d41042aedb07066226de406722daddef0e6f02d61",
                 "passphrases": null
             }
