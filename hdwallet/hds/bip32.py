@@ -230,7 +230,7 @@ class BIP32HD(IHD):
 
         if not is_valid_key(key=xprivate_key, encoded=encoded):
             raise XPrivateKeyError("Invalid extended(x) private key")
-        if len(check_decode(xprivate_key) if encoded else xprivate_key) not in [78, 110]:
+        if len(check_decode(xprivate_key) if encoded else get_bytes(xprivate_key)) not in [78, 110]:
             raise XPrivateKeyError("Invalid extended(x) private key")
         if not is_root_key(key=xprivate_key, encoded=encoded) and strict:
             raise XPrivateKeyError("Invalid root extended(x) private key")
@@ -278,7 +278,7 @@ class BIP32HD(IHD):
 
         if not is_valid_key(key=xpublic_key, encoded=encoded):
             raise XPublicKeyError("Invalid extended(x) public key")
-        if len(check_decode(xpublic_key) if encoded else xpublic_key) != 78:
+        if len(check_decode(xpublic_key) if encoded else get_bytes(xpublic_key)) != 78:
             raise XPublicKeyError("Invalid extended(x) public key")
         if not is_root_key(key=xpublic_key, encoded=encoded) and strict:
             raise XPublicKeyError("Invalid root extended(x) public key")
