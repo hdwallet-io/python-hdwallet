@@ -1060,7 +1060,7 @@ class BIP32HD(IHD):
         public_key_address_prefix: int = Bitcoin.NETWORKS.MAINNET.PUBLIC_KEY_ADDRESS_PREFIX,
         script_address_prefix: int = Bitcoin.NETWORKS.MAINNET.SCRIPT_ADDRESS_PREFIX,
         hrp: str = Bitcoin.NETWORKS.MAINNET.HRP,
-        witness_version: int = Bitcoin.NETWORKS.MAINNET.WITNESS_VERSIONS.P2WPKH,
+        witness_version: Optional[int] = None,
         **kwargs
     ) -> str:
         """
@@ -1074,13 +1074,16 @@ class BIP32HD(IHD):
         :type script_address_prefix: int, optional
         :param hrp: Human-readable part for Bech32 addresses, defaults to ``Bitcoin.NETWORKS.MAINNET.HRP``
         :type hrp: str, optional
-        :param witness_version: Witness version for SegWit addresses, defaults to ``Bitcoin.NETWORKS.MAINNET.WITNESS_VERSIONS.P2WPKH``
+        :param witness_version: Witness version for SegWit addresses, defaults to the Bitcoin mainnet witness version of the address type
         :type witness_version: int, optional
         :param kwargs: Additional keyword arguments for address generation.
 
         :return: The generated address.
         :rtype: str
         """
+
+        if witness_version is None:
+            witness_version = Bitcoin.NETWORKS.MAINNET.WITNESS_VERSIONS.get_witness_version(address)
 
         if address == P2PKHAddress.name():
             return P2PKHAddress.encode(

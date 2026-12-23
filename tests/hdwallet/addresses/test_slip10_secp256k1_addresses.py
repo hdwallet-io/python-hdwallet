@@ -16,6 +16,12 @@ from hdwallet.addresses.p2wpkh_in_p2sh import P2WPKHInP2SHAddress
 from hdwallet.addresses.p2wsh import P2WSHAddress
 from hdwallet.addresses.p2wsh_in_p2sh import P2WSHInP2SHAddress
 from hdwallet.addresses.p2tr import P2TRAddress
+from hdwallet.eccs import SLIP10Secp256k1ECC, SLIP10Secp256k1PrivateKey
+from hdwallet import HDWallet
+from hdwallet.cryptocurrencies import Bitcoin
+from hdwallet.derivations import BIP86Derivation
+from hdwallet.hds import BIP32HD, BIP86HD
+from hdwallet.seeds import BIP39Seed
 from hdwallet.addresses.ethereum import EthereumAddress
 from hdwallet.addresses.xinfin import XinFinAddress
 from hdwallet.addresses.tron import TronAddress
@@ -546,3 +552,32 @@ def test_injective_address(data):
         address=data["addresses"]["SLIP10-Secp256k1"]["addresses"]["Injective"]["uncompressed"]["encode"],
         public_key_type=data["addresses"]["SLIP10-Secp256k1"]["addresses"]["Injective"]["uncompressed"]["args"]["public_key_type"]
     ) ==  data["addresses"]["SLIP10-Secp256k1"]["addresses"]["Injective"]["uncompressed"]["decode"]
+
+
+def test_p2tr_address_leading_zero_bytes():
+
+    # BIP340 x-only keys are 32 bytes, also when they start with zero bytes; addresses checked with an
+    # independent BIP341 implementation
+    for private_key, address in [
+        # the output key starts with a zero byte (was a 31-byte witness program)
+        (125, "bc1pqqs6p2z66wg3x9g8szrdnygj4kck3hp2pymc6g68cmu6ygtakq2swxsyak"),
+        (277, "bc1pqp22l4ewrvkvm7lysldkemxuukhkcyhx8wsk80wf2v3k5mz6weps8ph09s"),
+        # the internal key starts with a zero byte (was tweaked from 31 bytes)
+        (153, "bc1pncadcframlp7eg0gg9acygk52slrgpjh78sfl6622smamtefczysfs6h5w"),
+        (246, "bc1pw0whm6yn2ty70acms2p975k2e3zhhhmte8ljuqvgdg6r77usd42qez3hgd")
+    ]:
+        public_key = SLIP10Secp256k1PrivateKey.from_bytes(private_key.to_bytes(32, "big")).public_key()
+        assert P2TRAddress.encode(public_key) == address
+        assert len(P2TRAddress.decode(address)) == 64
+
+    # The first BIP86 address of the BIP32 test vector 1 seed has an output key with a leading zero byte
+    hdwallet: HDWallet = HDWallet(cryptocurrency=Bitcoin, hd=BIP86HD).from_seed(
+        BIP39Seed("000102030405060708090a0b0c0d0e0f")
+    ).from_derivation(BIP86Derivation(coin_type=0, account=0, change="external-chain", address=0))
+    assert hdwallet.address() == "bc1pqqeyhah6g75dwr942xv40h255q4nshqw4k8ylyhe7plej2eg3mnqz9w4np"
+
+    # BIP32HD uses the witness version of the address type, P2TR is version 1
+    hd: BIP32HD = BIP32HD(ecc=SLIP10Secp256k1ECC).from_seed("000102030405060708090a0b0c0d0e0f")
+    assert hd.address("P2TR") == P2TRAddress.encode(hd.public_key())
+    assert hd.address("P2TR").startswith("bc1p")
+    assert hd.address("P2WPKH").startswith("bc1q")

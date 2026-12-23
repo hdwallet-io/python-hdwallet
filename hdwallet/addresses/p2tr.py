@@ -15,6 +15,7 @@ from ..eccs import (
     IPoint, IPublicKey, SLIP10Secp256k1ECC, SLIP10Secp256k1Point, SLIP10Secp256k1PublicKey, validate_and_get_public_key
 )
 from ..cryptocurrencies import Bitcoin
+from ..consts import SLIP10_SECP256K1_CONST
 from ..crypto import sha256
 from ..utils import (
     get_bytes, integer_to_bytes, bytes_to_integer, bytes_to_string
@@ -70,7 +71,10 @@ class P2TRAddress(IAddress):
         :rtype: bytes
         """
 
-        return cls.tagged_hash(cls.tap_tweak_sha256, integer_to_bytes(pub_key.point().x()))
+        # BIP340 x-only keys are always 32 bytes, leading zero bytes included
+        return cls.tagged_hash(cls.tap_tweak_sha256, integer_to_bytes(
+            pub_key.point().x(), bytes_num=SLIP10_SECP256K1_CONST.POINT_COORDINATE_BYTE_LENGTH
+        ))
 
     @classmethod
     def lift_x(cls, pub_key: IPublicKey) -> IPoint:
@@ -110,7 +114,7 @@ class P2TRAddress(IAddress):
         """
         h = cls.hash_tap_tweak(pub_key)
         out_point = cls.lift_x(pub_key) + (bytes_to_integer(h) * SLIP10Secp256k1ECC.GENERATOR)
-        return integer_to_bytes(out_point.x())
+        return integer_to_bytes(out_point.x(), bytes_num=SLIP10_SECP256K1_CONST.POINT_COORDINATE_BYTE_LENGTH)
 
     @classmethod
     def encode(cls, public_key: Union[bytes, str, IPublicKey], **kwargs: Any) -> str:
