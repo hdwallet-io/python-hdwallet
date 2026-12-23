@@ -176,6 +176,7 @@ class ElectrumV1HD(IHD):
                     get_bytes(public_key)
                 )
 
+            self._seed, self._master_private_key, self._private_key = None, None, None
             self._master_public_key = public_key
             self.__update__()
             return self

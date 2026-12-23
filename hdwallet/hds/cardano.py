@@ -12,7 +12,7 @@ import hashlib
 import cbor2
 
 from ..eccs import (
-    IEllipticCurveCryptography, IPoint, IPublicKey, KholawEd25519ECC, KholawEd25519PrivateKey
+    IEllipticCurveCryptography, IPoint, IPrivateKey, IPublicKey, KholawEd25519ECC, KholawEd25519PrivateKey
 )
 from ..seeds import ISeed
 from ..crypto import (
@@ -83,11 +83,13 @@ class CardanoHD(BIP32HD):
         """
 
         try:
-            self._seed = get_bytes(
+            _seed: bytes = get_bytes(
                 seed.seed() if isinstance(seed, ISeed) else seed
             )
         except ValueError as error:
             raise SeedError("Invalid seed data")
+        self.__reset__()
+        self._seed = _seed
 
         if self._cardano_type == Cardano.TYPES.BYRON_LEGACY:
             if len(self._seed) != 32:
@@ -227,7 +229,9 @@ class CardanoHD(BIP32HD):
                 Cardano.TYPES.BYRON_ICARUS, Cardano.TYPES.BYRON_LEGACY, Cardano.TYPES.BYRON_LEDGER
             ]:
                 raise Error(f"From private key is not implemented for Cardano {self._cardano_type} type")
-            self._private_key = self._ecc.PRIVATE_KEY.from_bytes(get_bytes(private_key))
+            _private_key: IPrivateKey = self._ecc.PRIVATE_KEY.from_bytes(get_bytes(private_key))
+            self.__reset__()
+            self._private_key = _private_key
             self._public_key = self._private_key.public_key()
             self._strict = None
             return self
@@ -250,7 +254,9 @@ class CardanoHD(BIP32HD):
                 Cardano.TYPES.BYRON_ICARUS, Cardano.TYPES.BYRON_LEGACY, Cardano.TYPES.BYRON_LEDGER
             ]:
                 raise Error(f"From public key is not implemented for Cardano {self._cardano_type} type")
-            self._public_key = self._ecc.PUBLIC_KEY.from_bytes(get_bytes(public_key))
+            _public_key: IPublicKey = self._ecc.PUBLIC_KEY.from_bytes(get_bytes(public_key))
+            self.__reset__()
+            self._public_key = _public_key
             self._strict = None
             return self
         except ValueError as error:
