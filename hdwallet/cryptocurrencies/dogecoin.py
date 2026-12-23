@@ -39,7 +39,7 @@ class Mainnet(INetwork):
         "P2WPKH_IN_P2SH": 0x049d7cb2
     })
     MESSAGE_PREFIX = "\x19Dogecoin Signed Message:\n"
-    WIF_PREFIX = 0xf1
+    WIF_PREFIX = 0x9e
 
 
 class Testnet(INetwork):
