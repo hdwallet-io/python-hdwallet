@@ -603,25 +603,27 @@ class BIP32HD(IHD):
                     self._public_key.raw_compressed() + index_bytes
                 )
 
-            _hmac: bytes = (
-                hmac.digest(
-                    self._chain_code, data_bytes, "sha512"
-                ) if hasattr(hmac, "digest") else hmac.new(
-                    self._chain_code, data_bytes, hashlib.sha512
-                ).digest()
-            )
-            _hmacl, _hmacr = _hmac[:hmac_half_length], _hmac[hmac_half_length:]
+            while True:
+                _hmac: bytes = hmac_sha512(self._chain_code, data_bytes)
+                _hmacl, _hmacr = _hmac[:hmac_half_length], _hmac[hmac_half_length:]
 
-            _hmacl_int: int = bytes_to_integer(_hmacl)
-            if _hmacl_int > self._ecc.ORDER:
-                return None
+                _hmacl_int: int = bytes_to_integer(_hmacl)
+                if _hmacl_int < self._ecc.ORDER:
+                    if self._private_key:
+                        private_key_int: int = bytes_to_integer(self._private_key.raw())
+                        key_int = (_hmacl_int + private_key_int) % self._ecc.ORDER
+                        if key_int != 0:
+                            break
+                    else:
+                        break
+
+                if self._ecc.NAME != "SLIP10-Nist256p1":
+                    # BIP32 defines no key for this index, the next index has to be used instead
+                    raise DerivationError(f"Computed child key is not valid for index {index}, use the next index")
+                # SLIP-0010 retries with the right half until the key is valid
+                data_bytes = integer_to_bytes(0x01) + _hmacr + index_bytes
 
             if self._private_key:
-                private_key_int: int = bytes_to_integer(self._private_key.raw())
-                key_int = (_hmacl_int + private_key_int) % self._ecc.ORDER
-                if key_int == 0:
-                    return None
-
                 new_private_key: IPrivateKey = self._ecc.PRIVATE_KEY.from_bytes((
                     integer_to_bytes(0x00) * 32 + integer_to_bytes(key_int)
                 )[-32:])
