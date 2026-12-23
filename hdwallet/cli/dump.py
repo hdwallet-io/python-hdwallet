@@ -215,6 +215,14 @@ def dump(**kwargs) -> None:
                         major=kwargs.get("major")
                     )
                 )
+            elif kwargs.get("derivation") == "HDW":
+                hdwallet.from_derivation(
+                    derivation=DERIVATIONS.derivation(name=kwargs.get("derivation")).__call__(
+                        account=kwargs.get("account"),
+                        ecc=kwargs.get("ecc"),
+                        address=kwargs.get("address")
+                    )
+                )
 
         click.echo(json.dumps(
             hdwallet.dump(exclude=set(kwargs.get("exclude").split(","))), indent=4, ensure_ascii=False

@@ -6,6 +6,12 @@
 
 from click_aliases import ClickAliasedGroup
 
+from typing import (
+    List, Optional
+)
+
+import re
+
 import click
 
 from ..cryptocurrencies import Cardano
@@ -33,6 +39,23 @@ def current_version(
         return
     click.echo(__version__)
     context.exit()
+
+
+def parse_indexes(
+    context: click.core.Context, option: click.core.Option, value: Optional[str]
+) -> List[int]:
+    if not value:
+        return []
+    indexes: List[int] = []
+    for index in value.split(","):
+        if not re.fullmatch(r"[0-9]+'?", index.strip()):
+            raise click.BadParameter("expected comma-separated integers, e.g. 44',0',0',0,0")
+        hardened: bool = index.strip().endswith("'")
+        number: int = int(index.strip().rstrip("'"))
+        if number > (0x7fffffff if hardened else 0xffffffff):
+            raise click.BadParameter(f"index {index.strip()} is out of range")
+        indexes.append(number + 0x80000000 if hardened else number)
+    return indexes
 
 
 @click.group(
@@ -224,7 +247,7 @@ def cli_seed(**kwargs) -> None:
     "-p", "--path", type=str, default=None, help="Set Path for derivation", show_default=True
 )
 @click.option(
-    "-i", "--indexes", type=list, default=[], help="Set Indexes for derivation", show_default=False
+    "-i", "--indexes", type=str, default=None, callback=parse_indexes, help="Set comma-separated Indexes for derivation, e.g. 44',0',0',0,0", show_default=False
 )
 @click.option(
     "-prv", "--private-key", type=str, default=None, help="Set Private key", show_default=True
@@ -360,7 +383,7 @@ def cli_dump(**kwargs) -> None:  # cli_dumps(max_content_width=120)
     "-p", "--path", type=str, default=None, help="Set Path for derivation", show_default=True
 )
 @click.option(
-    "-i", "--indexes", type=list, default=[], help="Set Indexes for derivation", show_default=False
+    "-i", "--indexes", type=str, default=None, callback=parse_indexes, help="Set comma-separated Indexes for derivation, e.g. 44',0',0',0,0", show_default=False
 )
 @click.option(
     "-prv", "--private-key", type=str, default=None, help="Set Private key", show_default=True
