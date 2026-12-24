@@ -392,7 +392,7 @@ class MoneroHD(IHD):
 
         if minor is None and major is None:
             minor, major = self._derivation.minor(), self._derivation.major()
-        elif (minor and major is None) or (minor is None and major):
+        elif minor is None or major is None:
             raise DerivationError("Both minor and major indexes are required")
 
         if minor == 0 and major == 0:

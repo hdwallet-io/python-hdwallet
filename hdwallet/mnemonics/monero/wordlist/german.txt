@@ -88,7 +88,7 @@ Analogie
 Ananas
 Anarchie
 Anatomie
-Anba
+Anbau
 Anbeginn
 anbieten
 Anblick
@@ -357,7 +357,7 @@ Dackel
 daddeln
 daliegen
 Dame
-Dammba
+Dammbau
 Dämon
 Dampflok
 Dank
@@ -436,7 +436,7 @@ Edding
 Edelweiß
 Eden
 Edition
-Efe
+Efeu
 Effekte
 Egoismus
 Ehre
@@ -533,7 +533,7 @@ Ertrag
 Eruption
 erwarten
 erwidern
-Erzba
+Erzbau
 Erzeuger
 erziehen
 Esel
@@ -623,7 +623,7 @@ Fitness
 Fixpunkt
 Fixstern
 Fjord
-Flachba
+Flachbau
 Flagge
 Flamenco
 Flanke
@@ -707,7 +707,7 @@ gaukeln
 Gazelle
 Gebäck
 Gebirge
-Gebrä
+Gebräu
 Geburt
 Gedanke
 Gedeck
@@ -927,11 +927,11 @@ Kamel
 kämmen
 Kampagne
 Kanal
-Kängur
+Känguru
 Kanister
 Kanone
 Kante
-Kan
+Kanu
 kapern
 Kapitän
 Kapuze
@@ -1107,7 +1107,7 @@ Maßkrug
 Mastkorb
 Material
 Matratze
-Mauerba
+Mauerbau
 Maulkorb
 Mäuschen
 Mäzen
@@ -1181,9 +1181,9 @@ Nenner
 Neptun
 Nerz
 Nessel
-Nestba
+Nestbau
 Netz
-Neuba
+Neubau
 Neuerung
 Neugier
 nicken
@@ -1257,7 +1257,7 @@ peilen
 Perle
 Person
 Pfad
-Pfa
+Pfau
 Pferd
 Pfleger
 Physik
@@ -1387,7 +1387,7 @@ Sanftmut
 Sardine
 Satire
 Sattel
-Satzba
+Satzbau
 Sauerei
 Saum
 Säure
@@ -1454,7 +1454,7 @@ Sumpf
 surfen
 Tabak
 Tafel
-Tageba
+Tagebau
 takeln
 Taktung
 Talsohle
@@ -1515,7 +1515,7 @@ Turm
 Ufer
 Uhrwerk
 umarmen
-Umba
+Umbau
 Umfeld
 Umgang
 Umsturz

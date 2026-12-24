@@ -162,27 +162,23 @@ class MoneroAddress:
         payload_without_prefix: bytes = payload_with_prefix[len(version):]
 
         expected_length: int = SLIP10Ed25519MoneroPublicKey.compressed_length() * 2
-        try:
-            if len(payload_without_prefix) != expected_length:
-                raise AddressError(
-                    "Invalid length", expected=expected_length, got=len(payload_without_prefix)
-                )
-        except ValueError as ex:
-            if len(payload_without_prefix) != expected_length + cls.payment_id_length:
-                raise AddressError(
-                    "Invalid length",
-                    expected=(expected_length + cls.payment_id_length),
-                    got=len(payload_without_prefix)
-                )
+        if address_type == Monero.ADDRESS_TYPES.INTEGRATED:
+            expected_length += cls.payment_id_length
 
+        if len(payload_without_prefix) != expected_length:
+            raise AddressError(
+                "Invalid length", expected=expected_length, got=len(payload_without_prefix)
+            )
+
+        if address_type == Monero.ADDRESS_TYPES.INTEGRATED:
             if payment_id is None or len(payment_id) != cls.payment_id_length:
                 raise Error("Invalid payment ID")
 
-            payment_id_got_bytes = payload_without_prefix[-cls.payment_id_length:]
+            payment_id_got_bytes: bytes = payload_without_prefix[-cls.payment_id_length:]
             if payment_id != payment_id_got_bytes:
                 raise Error(
                     "Invalid payment ID",
-                    expected=bytes_to_string(payment_id_got_bytes),
+                    expected=bytes_to_string(payment_id),
                     got=bytes_to_string(payment_id_got_bytes)
                 )
 

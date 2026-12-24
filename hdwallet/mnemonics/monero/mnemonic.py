@@ -134,7 +134,7 @@ class MoneroMnemonic(IMnemonic):
         MONERO_MNEMONIC_LANGUAGES.FRENCH: 4,
         MONERO_MNEMONIC_LANGUAGES.GERMAN: 4,
         MONERO_MNEMONIC_LANGUAGES.ITALIAN: 4,
-        MONERO_MNEMONIC_LANGUAGES.JAPANESE: 4,
+        MONERO_MNEMONIC_LANGUAGES.JAPANESE: 3,
         MONERO_MNEMONIC_LANGUAGES.PORTUGUESE: 4,
         MONERO_MNEMONIC_LANGUAGES.SPANISH: 4,
         MONERO_MNEMONIC_LANGUAGES.RUSSIAN: 4
@@ -249,12 +249,7 @@ class MoneroMnemonic(IMnemonic):
             )
 
         if checksum:
-            unique_prefix_length = cls.language_unique_prefix_lengths[language]
-            prefixes = "".join(word[:unique_prefix_length] for word in mnemonic)
-            checksum_word = mnemonic[
-                bytes_to_integer(crc32(prefixes)) % len(mnemonic)
-            ]
-            mnemonic = mnemonic + [checksum_word]
+            mnemonic = mnemonic + [cls.checksum_word(mnemonic=mnemonic, language=language)]
 
         return " ".join(cls.normalize(mnemonic))
 
@@ -283,11 +278,7 @@ class MoneroMnemonic(IMnemonic):
 
         if len(words) in cls.words_checksum:
             mnemonic: list = words[:-1]
-            unique_prefix_length = cls.language_unique_prefix_lengths[language]
-            prefixes = "".join(word[:unique_prefix_length] for word in mnemonic)
-            checksum_word = mnemonic[
-                bytes_to_integer(crc32(prefixes)) % len(mnemonic)
-            ]
+            checksum_word: str = cls.checksum_word(mnemonic=mnemonic, language=language)
             if words[-1] != checksum_word:
                 raise ChecksumError(
                     "Invalid checksum", expected=checksum_word, got=words[-1]
@@ -300,6 +291,31 @@ class MoneroMnemonic(IMnemonic):
                 word_1, word_2, word_3, words_list, "little"
             )
         return bytes_to_string(entropy)
+
+    @classmethod
+    def checksum_word(cls, mnemonic: List[str], language: str) -> str:
+        """
+        Finds the checksum word of the given normalized mnemonic words.
+
+        Monero hashes the unique prefixes of the words as they are written in its word list, composed (NFC)
+        and with capital letters (German), not of the decomposed and lowercase words used for the lookup.
+
+        :param mnemonic: The normalized mnemonic words without the checksum word.
+        :type mnemonic: List[str]
+        :param language: The language of the mnemonic.
+        :type language: str
+
+        :return: The checksum word, one of the given words.
+        :rtype: str
+        """
+
+        words_list: List[str] = cls.get_words_list_by_language(language=language)
+        original_words: Dict[str, str] = dict(zip(cls.normalize(words_list), words_list))
+        unique_prefix_length: int = cls.language_unique_prefix_lengths[language]
+        prefixes: str = "".join(
+            unicodedata.normalize("NFC", original_words[word])[:unique_prefix_length] for word in mnemonic
+        )
+        return mnemonic[bytes_to_integer(crc32(prefixes)) % len(mnemonic)]
 
     @classmethod
     def normalize(cls, mnemonic: Union[str, List[str]]) -> List[str]:
