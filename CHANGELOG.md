@@ -1,5 +1,34 @@
 # Changelog
 
+## [v3.8.2](https://github.com/hdwallet-io/python-hdwallet/tree/v3.8.2) (2026-12-24)
+
+[Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.8.1...v3.8.2)
+
+**Fix Bugs:**
+
+- Fix: WIF decode verifies the checksum, so a mistyped WIF raises `WIFError` instead of importing another private key, and the compressed suffix must be `0x01`. [@marco8154](https://github.com/marco8154)
+- Fix: Dogecoin mainnet WIF prefix is `0x9e` (was `0xf1`, the testnet prefix) and Namecoin WIF prefix is `0xb4` (was `0x80`, Bitcoin's), as in their node software. WIFs made by earlier versions are still read with `network="testnet"` (Dogecoin) or `cryptocurrency=Bitcoin` (Namecoin) (#161). [@ahmetenesdur](https://github.com/ahmetenesdur)
+- Fix: Qtum SegWit (P2WPKH, P2WSH, P2TR) addresses use the `qc` / `tq` prefix (were invalid `qc11...` / `tq11...` addresses); old addresses decode with `hrp="qc1"` or `hrp="tq1"` (#161). [@ahmetenesdur](https://github.com/ahmetenesdur)
+- Fix: Electrum-V2 `segwit` mode uses compressed public keys by default, like Electrum, so its addresses match Electrum's. Pass `public_key_type="uncompressed"` for the addresses of earlier versions. [@marco8154](https://github.com/marco8154)
+- Fix: SLIP-0010 nist256p1 derivation retries with `0x01 || I_R || index` when a child key is invalid, instead of silently skipping the level; secp256k1 raises `DerivationError` for such an index. [@marco8154](https://github.com/marco8154)
+- Fix: a reused `HDWallet` or BIP32 HD no longer mixes the keys of the previous wallet into the next one, and imported non-root extended keys keep their depth, index and parent fingerprint after `clean_derivation`. [@marco8154](https://github.com/marco8154)
+- Fix: `from_xprivate_key` and `from_xpublic_key` accept hex extended keys with `encoded=False`. [@marco8154](https://github.com/marco8154)
+- Fix: Monero checksum word of German, Japanese, Russian and Spanish mnemonics matches the Monero wallet, and 15 cut-off German words are corrected (e.g. `Anba` -> `Anbau`). German and Japanese 13 and 25 word mnemonics made by earlier versions can have another checksum word. [@marco8154](https://github.com/marco8154)
+- Fix: `MoneroAddress.decode` decodes integrated addresses, and `MoneroHD.sub_address` requires both `minor` and `major`. [@marco8154](https://github.com/marco8154)
+- Fix: `is_valid` of Algorand, Electrum-V1 and Monero mnemonics returns `False` for a wrong checksum word or out of range words instead of raising, and `CardanoSeed` / `MoneroSeed` `is_valid` check the right lengths. [@marco8154](https://github.com/marco8154)
+- Fix: `FilecoinAddress.decode` works without `address_type`, and the Base32 decode of Filecoin, Algorand, Nano, Stellar and Internet-Computer addresses rejects non-canonical (mistyped) addresses. [@gtsmmst](https://github.com/gtsmmst)
+- Fix: CLI `dump --derivation HDW` is applied, `--indexes` takes comma-separated indexes (e.g. `44',0',0',0,0`), and failed commands exit with status `1`. [@marco8154](https://github.com/marco8154)
+- Fix: remove a debug `print` from the Ethereum address decode. [@meherett](https://github.com/meherett)
+
+**Merged pull requests:**
+
+- [[#160](https://github.com/hdwallet-io/python-hdwallet/pull/160)] Fix: Filecoin decode without address_type & non-canonical Base32 addresses
+- [[#162](https://github.com/hdwallet-io/python-hdwallet/pull/162)] Fix: WIF prefix of Dogecoin and Namecoin, SegWit prefix of Qtum
+
+**Closed issues:**
+
+- [[#161](https://github.com/hdwallet-io/python-hdwallet/issues/161)] Wrong WIF prefix of Dogecoin and Namecoin, wrong SegWit prefix of Qtum
+
 ## [v3.8.1](https://github.com/hdwallet-io/python-hdwallet/tree/v3.8.1) (2026-12-23)
 
 [Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.8.0...v3.8.1)
