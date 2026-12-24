@@ -26,9 +26,14 @@ def decode(data: str, custom_alphabet: Optional[str] = None) -> str:
         if custom_alphabet:
             data_decode = translate_alphabet(data_decode, custom_alphabet, alphabet)
 
-        return base64.b32decode(data_decode).hex()
+        decoded: str = base64.b32decode(data_decode).hex()
     except binascii.Error as ex:
         raise ValueError("Invalid Base32 string") from ex
+
+    # Characters outside the custom alphabet and non-zero trailing bits are not errors for b32decode
+    if data.rstrip("=") != encode_no_padding(decoded, custom_alphabet):
+        raise ValueError("Invalid Base32 string")
+    return decoded
 
 
 def encode(data: str, custom_alphabet: Optional[str] = None) -> str:

@@ -9,8 +9,10 @@ from typing import (
 )
 
 import base64
-import binascii
 
+from ..libs.base32 import (
+    alphabet, decode
+)
 from ..eccs import (
     IPublicKey, SLIP10Secp256k1PublicKey, validate_and_get_public_key
 )
@@ -18,7 +20,9 @@ from ..cryptocurrencies import InternetComputer
 from ..crypto import (
     sha224, crc32
 )
-from ..utils import bytes_to_string
+from ..utils import (
+    get_bytes, bytes_to_string
+)
 from ..exceptions import AddressError
 from .iaddress import IAddress
 
@@ -159,8 +163,8 @@ class InternetComputerAddress(IAddress):  # https://internetcomputer.org/docs/re
         if address != "-".join(text[index:index + 5] for index in range(0, len(text), 5)) or text != text.lower():
             raise ValueError(f"Invalid {cls.name()} principal, not lowercase groups of five characters")
         try:
-            address_decode: bytes = base64.b32decode(text.upper() + "=" * (-len(text) % 8))
-        except binascii.Error:
+            address_decode: bytes = get_bytes(decode(text, custom_alphabet=alphabet.lower()))
+        except ValueError:
             raise ValueError(f"Invalid {cls.name()} principal, not lowercase base32")
         if len(address_decode) != 33:
             raise ValueError(f"Invalid length (expected: 33, got: {len(address_decode)})")
