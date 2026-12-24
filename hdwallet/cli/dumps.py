@@ -27,6 +27,7 @@ from ..cryptocurrencies import (
     ICryptocurrency, Tezos, TheOpenNetwork, get_cryptocurrency
 )
 from ..hdwallet import HDWallet
+from ..wif import private_key_to_wif
 from . import BIP38_CRYPTOCURRENCIES
 
 
@@ -147,7 +148,15 @@ def dumps(**kwargs) -> None:
                 bip38: BIP38 = BIP38(
                   cryptocurrency=BIP38_CRYPTOCURRENCIES[cryptocurrency.NAME], network=kwargs.get("network")
                 )
-                _wif = bip38.decrypt(encrypted_wif=_wif, passphrase=kwargs.get("passphrase"))
+                decrypted: dict = bip38.decrypt(
+                    encrypted_wif=_wif, passphrase=kwargs.get("passphrase"), detail=True
+                )
+                # The bip38 package has its own WIF prefixes, which can differ from the ones used here
+                _wif = private_key_to_wif(
+                    private_key=decrypted["private_key"],
+                    wif_type=decrypted["wif_type"],
+                    wif_prefix=cryptocurrency.NETWORKS.get_network(kwargs.get("network")).WIF_PREFIX
+                )
 
             hdwallet.from_wif(
                 wif=_wif
