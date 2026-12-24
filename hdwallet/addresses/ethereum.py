@@ -92,7 +92,6 @@ class EthereumAddress(IAddress):
             raise ValueError(f"Invalid length (expected: {40}, got: {len(address_no_prefix)})")
         # Check checksum encoding
         if not kwargs.get("skip_checksum_encode", False) and address_no_prefix != cls.checksum_encode(address_no_prefix):
-            print(address_no_prefix, cls.checksum_encode(address_no_prefix))
             raise ValueError("Invalid checksum encode")
 
         return address_no_prefix.lower()
