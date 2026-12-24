@@ -38,7 +38,7 @@ class ElectrumV2HD(IHD):
     _derivation: ElectrumDerivation
 
     def __init__(
-        self, mode: str = MODES.STANDARD, public_key_type: str = PUBLIC_KEY_TYPES.UNCOMPRESSED, **kwargs
+        self, mode: str = MODES.STANDARD, public_key_type: Optional[str] = None, **kwargs
     ) -> None:
         """
         Initialize an instance of ElectrumV2HD.
@@ -47,7 +47,8 @@ class ElectrumV2HD(IHD):
         :type mode: str
 
         :param public_key_type: The type of public key to use ('uncompressed' or 'compressed').
-        :type public_key_type: str
+                                Defaults to 'compressed' in segwit mode and to 'uncompressed' in standard mode.
+        :type public_key_type: Optional[str]
 
         :param kwargs: Additional keyword arguments.
         """
@@ -62,6 +63,11 @@ class ElectrumV2HD(IHD):
             )
         self._mode = mode
 
+        if public_key_type is None:
+            # SegWit outputs of uncompressed public keys are non-standard, nodes don't relay the spending transaction
+            public_key_type = (
+                PUBLIC_KEY_TYPES.COMPRESSED if mode == MODES.SEGWIT else PUBLIC_KEY_TYPES.UNCOMPRESSED
+            )
         if public_key_type == PUBLIC_KEY_TYPES.UNCOMPRESSED:
             self._wif_type = WIF_TYPES.WIF
         elif public_key_type == PUBLIC_KEY_TYPES.COMPRESSED:

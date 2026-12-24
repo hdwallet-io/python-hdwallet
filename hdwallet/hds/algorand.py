@@ -58,11 +58,13 @@ class AlgorandHD(BIP32HD):
         """
 
         try:
-            self._seed = get_bytes(
+            _seed: bytes = get_bytes(
                 seed.seed() if isinstance(seed, ISeed) else seed
             )
         except ValueError as error:
             raise SeedError("Invalid seed data")
+        self.__reset__()
+        self._seed = _seed
 
         if len(self._seed) < 16:
             raise Error(f"Invalid seed length", expected="< 16", got=len(self._seed))

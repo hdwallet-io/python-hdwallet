@@ -83,10 +83,19 @@ def decode_wif(
     private_key: bytes = raw_without_prefix[:-1 * 4]
     wif_type: str = "wif"
 
+    checksum_expected: bytes = get_checksum(raw[:-1 * 4])
+    if checksum != checksum_expected:
+        raise WIFError(
+            "Invalid WIF checksum", expected=bytes_to_string(checksum_expected), got=bytes_to_string(checksum)
+        )
+
     if len(private_key) not in [33, 32]:
         raise WIFError(f"Invalid Wallet Import Format (WIF)")
     elif len(private_key) == 33:
-        private_key = private_key[:-len(integer_to_bytes(SLIP10_SECP256K1_CONST.PRIVATE_KEY_COMPRESSED_PREFIX))]
+        compressed_prefix: bytes = integer_to_bytes(SLIP10_SECP256K1_CONST.PRIVATE_KEY_COMPRESSED_PREFIX)
+        if not private_key.endswith(compressed_prefix):
+            raise WIFError("Invalid Wallet Import Format (WIF)")
+        private_key = private_key[:-len(compressed_prefix)]
         wif_type = "wif-compressed"
 
     return private_key, wif_type, checksum

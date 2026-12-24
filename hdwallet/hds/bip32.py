@@ -60,6 +60,7 @@ class BIP32HD(IHD):
     _wif_prefix: Optional[int] = None
     _fingerprint: Optional[bytes] = None
     _parent_fingerprint: Optional[bytes] = None
+    _root_parent_fingerprint: bytes = integer_to_bytes(0x00) * 4
     _strict: Optional[bool] = None
     _derivation: IDerivation
     _root_depth: int = 0
@@ -113,6 +114,21 @@ class BIP32HD(IHD):
         """
         return "BIP32"
 
+    def __reset__(self) -> None:
+        """
+        Forgets the seed and all keys of the previously loaded wallet, so that nothing of it is mixed
+        with the data the instance is initialized from next.
+
+        :return: None
+        """
+
+        self._seed, self._hmac, self._strict = None, None, None
+        self._root_private_key, self._root_public_key, self._root_chain_code = None, None, None
+        self._private_key, self._public_key, self._chain_code = None, None, None
+        self._root_parent_fingerprint = integer_to_bytes(0x00) * 4
+        self._parent_fingerprint, self._fingerprint = None, None
+        self._root_depth, self._root_index, self._depth, self._index = 0, 0, 0, 0
+
     def __update__(self) -> "BIP32HD":
         """
         Updates the BIP32HD instance by applying the current derivation path.
@@ -137,11 +153,13 @@ class BIP32HD(IHD):
         """
 
         try:
-            self._seed = get_bytes(
+            _seed: bytes = get_bytes(
                 seed.seed() if isinstance(seed, ISeed) else seed
             )
         except ValueError as error:
             raise SeedError("Invalid seed data")
+        self.__reset__()
+        self._seed = _seed
 
         if len(self._seed) < 16:
             raise Error(f"Invalid seed length", expected="< 16", got=len(self._seed))
@@ -230,7 +248,7 @@ class BIP32HD(IHD):
 
         if not is_valid_key(key=xprivate_key, encoded=encoded):
             raise XPrivateKeyError("Invalid extended(x) private key")
-        if len(check_decode(xprivate_key) if encoded else xprivate_key) not in [78, 110]:
+        if len(check_decode(xprivate_key) if encoded else get_bytes(xprivate_key)) not in [78, 110]:
             raise XPrivateKeyError("Invalid extended(x) private key")
         if not is_root_key(key=xprivate_key, encoded=encoded) and strict:
             raise XPrivateKeyError("Invalid root extended(x) private key")
@@ -242,11 +260,13 @@ class BIP32HD(IHD):
             raise XPrivateKeyError("Invalid extended(x) private key, private key data must start with 0x00")
         if depth == 0 and (parent_fingerprint != (integer_to_bytes(0x00) * 4) or index != 0):
             raise XPrivateKeyError("Invalid extended(x) private key, zero depth with non-zero parent fingerprint or index")
+        self.__reset__()
         self._root_chain_code = chain_code
         self._root_private_key = self._ecc.PRIVATE_KEY.from_bytes(key[1:])
         self._root_public_key = self._root_private_key.public_key()
         self._root_depth = depth
-        self._parent_fingerprint = parent_fingerprint
+        self._root_parent_fingerprint = parent_fingerprint
+        self._parent_fingerprint = self._root_parent_fingerprint
         self._root_index = index
         self._chain_code = self._root_chain_code
         self._private_key = self._root_private_key
@@ -278,7 +298,7 @@ class BIP32HD(IHD):
 
         if not is_valid_key(key=xpublic_key, encoded=encoded):
             raise XPublicKeyError("Invalid extended(x) public key")
-        if len(check_decode(xpublic_key) if encoded else xpublic_key) != 78:
+        if len(check_decode(xpublic_key) if encoded else get_bytes(xpublic_key)) != 78:
             raise XPublicKeyError("Invalid extended(x) public key")
         if not is_root_key(key=xpublic_key, encoded=encoded) and strict:
             raise XPublicKeyError("Invalid root extended(x) public key")
@@ -288,10 +308,12 @@ class BIP32HD(IHD):
         )
         if depth == 0 and (parent_fingerprint != (integer_to_bytes(0x00) * 4) or index != 0):
             raise XPublicKeyError("Invalid extended(x) public key, zero depth with non-zero parent fingerprint or index")
+        self.__reset__()
         self._root_chain_code = chain_code
         self._root_public_key = self._ecc.PUBLIC_KEY.from_bytes(key)
         self._root_depth = depth
-        self._parent_fingerprint = parent_fingerprint
+        self._root_parent_fingerprint = parent_fingerprint
+        self._parent_fingerprint = self._root_parent_fingerprint
         self._root_index = index
         self._chain_code = self._root_chain_code
         self._public_key = self._root_public_key
@@ -339,7 +361,9 @@ class BIP32HD(IHD):
         """
 
         try:
-            self._private_key = self._ecc.PRIVATE_KEY.from_bytes(get_bytes(private_key))
+            _private_key: IPrivateKey = self._ecc.PRIVATE_KEY.from_bytes(get_bytes(private_key))
+            self.__reset__()
+            self._private_key = _private_key
             self._public_key = self._private_key.public_key()
             self._strict = None
             return self
@@ -358,7 +382,9 @@ class BIP32HD(IHD):
         """
 
         try:
-            self._public_key = self._ecc.PUBLIC_KEY.from_bytes(get_bytes(public_key))
+            _public_key: IPublicKey = self._ecc.PUBLIC_KEY.from_bytes(get_bytes(public_key))
+            self.__reset__()
+            self._public_key = _public_key
             self._strict = None
             return self
         except ValueError as error:
@@ -414,17 +440,17 @@ class BIP32HD(IHD):
 
         if self._root_private_key:
             self._private_key, self._chain_code, self._parent_fingerprint = (
-                self._root_private_key, self._root_chain_code, (integer_to_bytes(0x00) * 4)
+                self._root_private_key, self._root_chain_code, self._root_parent_fingerprint
             )
             self._public_key = self._private_key.public_key()
             self._derivation.clean()
-            self._depth = 0
+            self._depth, self._index = self._root_depth, self._root_index
         elif self._root_public_key:
             self._public_key, self._chain_code, self._parent_fingerprint = (
-                self._root_public_key, self._root_chain_code, (integer_to_bytes(0x00) * 4)
+                self._root_public_key, self._root_chain_code, self._root_parent_fingerprint
             )
             self._derivation.clean()
-            self._depth = 0
+            self._depth, self._index = self._root_depth, self._root_index
         return self
 
     def drive(self, index: int) -> Optional["BIP32HD"]:
@@ -603,25 +629,27 @@ class BIP32HD(IHD):
                     self._public_key.raw_compressed() + index_bytes
                 )
 
-            _hmac: bytes = (
-                hmac.digest(
-                    self._chain_code, data_bytes, "sha512"
-                ) if hasattr(hmac, "digest") else hmac.new(
-                    self._chain_code, data_bytes, hashlib.sha512
-                ).digest()
-            )
-            _hmacl, _hmacr = _hmac[:hmac_half_length], _hmac[hmac_half_length:]
+            while True:
+                _hmac: bytes = hmac_sha512(self._chain_code, data_bytes)
+                _hmacl, _hmacr = _hmac[:hmac_half_length], _hmac[hmac_half_length:]
 
-            _hmacl_int: int = bytes_to_integer(_hmacl)
-            if _hmacl_int > self._ecc.ORDER:
-                return None
+                _hmacl_int: int = bytes_to_integer(_hmacl)
+                if _hmacl_int < self._ecc.ORDER:
+                    if self._private_key:
+                        private_key_int: int = bytes_to_integer(self._private_key.raw())
+                        key_int = (_hmacl_int + private_key_int) % self._ecc.ORDER
+                        if key_int != 0:
+                            break
+                    else:
+                        break
+
+                if self._ecc.NAME != "SLIP10-Nist256p1":
+                    # BIP32 defines no key for this index, the next index has to be used instead
+                    raise DerivationError(f"Computed child key is not valid for index {index}, use the next index")
+                # SLIP-0010 retries with the right half until the key is valid
+                data_bytes = integer_to_bytes(0x01) + _hmacr + index_bytes
 
             if self._private_key:
-                private_key_int: int = bytes_to_integer(self._private_key.raw())
-                key_int = (_hmacl_int + private_key_int) % self._ecc.ORDER
-                if key_int == 0:
-                    return None
-
                 new_private_key: IPrivateKey = self._ecc.PRIVATE_KEY.from_bytes((
                     integer_to_bytes(0x00) * 32 + integer_to_bytes(key_int)
                 )[-32:])
@@ -683,7 +711,7 @@ class BIP32HD(IHD):
                 integer_to_bytes(version) if isinstance(version, int) else get_bytes(version)
             ),
             depth=self._root_depth,
-            parent_fingerprint=(integer_to_bytes(0x00) * 4),
+            parent_fingerprint=self._root_parent_fingerprint,
             index=self._root_index,
             chain_code=self.root_chain_code(),
             key=("00" + self.root_private_key()),
@@ -710,7 +738,7 @@ class BIP32HD(IHD):
                 integer_to_bytes(version) if isinstance(version, int) else get_bytes(version)
             ),
             depth=self._root_depth,
-            parent_fingerprint=(integer_to_bytes(0x00) * 4),
+            parent_fingerprint=self._root_parent_fingerprint,
             index=self._root_index,
             chain_code=self.root_chain_code(),
             key=self.root_public_key(

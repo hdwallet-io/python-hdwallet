@@ -166,7 +166,9 @@ class HDWallet:
                 raise Error(f"Invalid {hd.name()} legacy", expected=bool, got=type(kwargs.get("legacy")))
             self._legacy = kwargs.get("legacy", False)
             self._public_key_type = kwargs.get(
-                "public_key_type", PUBLIC_KEY_TYPES.UNCOMPRESSED
+                "public_key_type", (
+                    PUBLIC_KEY_TYPES.COMPRESSED if self._mode == MODES.SEGWIT else PUBLIC_KEY_TYPES.UNCOMPRESSED
+                )
             )
         elif hd.name() == "Monero":
             if not kwargs.get("checksum"):
@@ -505,7 +507,7 @@ class HDWallet:
             key=xprivate_key, encoded=encoded
         )
         if not self._network.XPRIVATE_KEY_VERSIONS.is_version(version=version) or \
-                len(check_decode(xprivate_key) if encoded else xprivate_key) not in [78, 110]:
+                len(check_decode(xprivate_key) if encoded else get_bytes(xprivate_key)) not in [78, 110]:
             raise Error(f"Invalid {self._cryptocurrency.NAME} extended(x) private key")
 
         self._hd.from_xprivate_key(
@@ -556,7 +558,7 @@ class HDWallet:
             key=xpublic_key, encoded=encoded
         )
         if not self._network.XPUBLIC_KEY_VERSIONS.is_version(version=version) or \
-                len(check_decode(xpublic_key) if encoded else xpublic_key) not in [78, 110]:
+                len(check_decode(xpublic_key) if encoded else get_bytes(xpublic_key)) not in [78, 110]:
             raise Error(f"Invalid {self._cryptocurrency.NAME} extended(x) public key")
 
         self._hd.from_xpublic_key(
