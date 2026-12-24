@@ -25,7 +25,7 @@ def generate_entropy(**kwargs) -> None:
             click.echo(click.style(
                 f"Wrong entropy client, (expected={ENTROPIES.names()}, got='{kwargs.get('client')}')"
             ), err=True)
-            sys.exit()
+            sys.exit(1)
 
         if kwargs.get("strength") is None:  # Set default strength
             if kwargs.get("client") == AlgorandEntropy.name():
@@ -46,7 +46,7 @@ def generate_entropy(**kwargs) -> None:
                 f"Wrong {kwargs.get('client')} entropy strength, "
                 f"(expected={ENTROPIES.entropy(name=kwargs.get('client')).strengths}, got='{strength}')"
             ), err=True)
-            sys.exit()
+            sys.exit(1)
 
         entropy: IEntropy = ENTROPIES.entropy(name=kwargs.get("client")).__call__(
             entropy=ENTROPIES.entropy(name=kwargs.get("client")).generate(
@@ -65,4 +65,4 @@ def generate_entropy(**kwargs) -> None:
 
     except Exception as exception:
         click.echo(click.style(f"Error: {str(exception)}"), err=True)
-        sys.exit()
+        sys.exit(1)

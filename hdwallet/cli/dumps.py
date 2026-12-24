@@ -39,18 +39,18 @@ def dumps(**kwargs) -> None:
             click.echo(click.style(
                 f"Wrong HD name, (expected={HDS.names()}, got='{kwargs.get('hd')}')"
             ), err=True)
-            sys.exit()
+            sys.exit(1)
         if not DERIVATIONS.is_derivation(name=kwargs.get("derivation")):
             click.echo(click.style(
                 f"Wrong from derivation name, (expected={DERIVATIONS.names()}, got='{kwargs.get('derivation')}')"
             ), err=True)
-            sys.exit()
+            sys.exit(1)
         if not cryptocurrency.NETWORKS.is_network(network=kwargs.get("network")):
             click.echo(click.style(
                 f"Invalid {cryptocurrency.NAME} cryptocurrency network, "
                 f"(expected={cryptocurrency.NETWORKS.get_networks()}, got='{kwargs.get('network')}')"
             ), err=True)
-            sys.exit()
+            sys.exit(1)
 
         semantic = kwargs.get("semantic")
         if semantic is None:
@@ -86,7 +86,7 @@ def dumps(**kwargs) -> None:
                 click.echo(click.style(
                     f"Wrong entropy client, (expected={ENTROPIES.names()}, got='{kwargs.get('entropy_client')}')"
                 ), err=True)
-                sys.exit()
+                sys.exit(1)
             hdwallet.from_entropy(
                 entropy=ENTROPIES.entropy(name=kwargs.get("entropy_client")).__call__(
                     entropy=kwargs.get("entropy")
@@ -97,7 +97,7 @@ def dumps(**kwargs) -> None:
                 click.echo(click.style(
                     f"Wrong mnemonic client, (expected={MNEMONICS.names()}, got='{kwargs.get('mnemonic_client')}')"
                 ), err=True)
-                sys.exit()
+                sys.exit(1)
             if kwargs.get("mnemonic_client") == "Electrum-V2":
                 hdwallet.from_mnemonic(
                     mnemonic=MNEMONICS.mnemonic(name=kwargs.get("mnemonic_client")).__call__(
@@ -117,7 +117,7 @@ def dumps(**kwargs) -> None:
                 click.echo(click.style(
                     f"Wrong seed client, (expected={SEEDS.names()}, got='{kwargs.get('seed_client')}')"
                 ), err=True)
-                sys.exit()
+                sys.exit(1)
             hdwallet.from_seed(
                 seed=SEEDS.seed(name=kwargs.get("seed_client")).__call__(
                     seed=kwargs.get("seed")
@@ -393,10 +393,10 @@ def dumps(**kwargs) -> None:
             click.echo(click.style(
                 f"Wrong format, (expected= json | csv, got='{kwargs.get('format')}')"
             ), err=True)
-            sys.exit()
+            sys.exit(1)
 
     except Exception as exception:
         click.echo(click.style(
             f"Error: {str(exception)}"
         ), err=True)
-        sys.exit()
+        sys.exit(1)
