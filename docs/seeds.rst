@@ -9,9 +9,9 @@ Seeds
 
 >>> from hdwallet.seeds import SEEDS
 >>> SEEDS.names()
-['Algorand', 'BIP39', 'Cardano', 'Electrum-V1', 'Electrum-V2', 'Monero']
+['Algorand', 'BIP39', 'Cardano', 'Electrum-V1', 'Electrum-V2', 'Monero', 'SLIP39']
 >>> SEEDS.classes()
-[<class 'hdwallet.seeds.algorand.AlgorandSeed'>, <class 'hdwallet.seeds.bip39.BIP39Seed'>, <class 'hdwallet.seeds.cardano.CardanoSeed'>, <class 'hdwallet.seeds.electrum.v1.ElectrumV1Seed'>, <class 'hdwallet.seeds.electrum.v2.ElectrumV2Seed'>, <class 'hdwallet.seeds.monero.MoneroSeed'>]
+[<class 'hdwallet.seeds.algorand.AlgorandSeed'>, <class 'hdwallet.seeds.bip39.BIP39Seed'>, <class 'hdwallet.seeds.cardano.CardanoSeed'>, <class 'hdwallet.seeds.electrum.v1.ElectrumV1Seed'>, <class 'hdwallet.seeds.electrum.v2.ElectrumV2Seed'>, <class 'hdwallet.seeds.monero.MoneroSeed'>, <class 'hdwallet.seeds.slip39.SLIP39Seed'>]
 >>> from hdwallet.seeds import BIP39Seed
 >>> SEEDS.seed(name="Algorand")
 <class 'hdwallet.seeds.algorand.AlgorandSeed'>
@@ -113,3 +113,21 @@ True
 'Monero'
 >>> monero_seed.seed()
 '14910059f5fa36208f3f431447a7037e'
+
+.. autoclass:: hdwallet.seeds.slip39.SLIP39Seed
+    :members:
+
+The SLIP39 seed is the recovered master secret, used directly as the BIP32 seed (the same as
+Trezor), so the passphrase must be the one used when the shares were made.
+
+>>> from hdwallet.seeds.slip39 import SLIP39Seed
+>>> SLIP39Seed.from_mnemonic(mnemonic=[
+...     "change industry academic acid cowboy duration alpha center kitchen alien mountain educate herd glen elephant shadow craft vegan flip ending",
+...     "change industry academic agency blessing endless medical evaluate adult building agree home acid squeeze satisfy umbrella beam bedroom should strategy"
+... ], passphrase="hdwallet")
+'ffffffffffffffffffffffffffffffff'
+>>> slip39_seed: SLIP39Seed = SLIP39Seed(seed="ffffffffffffffffffffffffffffffff")
+>>> slip39_seed.name()
+'SLIP39'
+>>> slip39_seed.seed()
+'ffffffffffffffffffffffffffffffff'

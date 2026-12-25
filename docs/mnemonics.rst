@@ -9,9 +9,9 @@ Mnemonics
 
 >>> from hdwallet.mnemonics import MNEMONICS
 >>> MNEMONICS.names()
-['Algorand', 'BIP39', 'Electrum-V1', 'Electrum-V2', 'Monero']
+['Algorand', 'BIP39', 'Electrum-V1', 'Electrum-V2', 'Monero', 'SLIP39']
 >>> MNEMONICS.classes()
-[<class 'hdwallet.mnemonics.algorand.mnemonic.AlgorandMnemonic'>, <class 'hdwallet.mnemonics.bip39.mnemonic.BIP39Mnemonic'>, <class 'hdwallet.mnemonics.electrum.v1.mnemonic.ElectrumV1Mnemonic'>, <class 'hdwallet.mnemonics.electrum.v2.mnemonic.ElectrumV2Mnemonic'>, <class 'hdwallet.mnemonics.monero.mnemonic.MoneroMnemonic'>]
+[<class 'hdwallet.mnemonics.algorand.mnemonic.AlgorandMnemonic'>, <class 'hdwallet.mnemonics.bip39.mnemonic.BIP39Mnemonic'>, <class 'hdwallet.mnemonics.electrum.v1.mnemonic.ElectrumV1Mnemonic'>, <class 'hdwallet.mnemonics.electrum.v2.mnemonic.ElectrumV2Mnemonic'>, <class 'hdwallet.mnemonics.monero.mnemonic.MoneroMnemonic'>, <class 'hdwallet.mnemonics.slip39.mnemonic.SLIP39Mnemonic'>]
 >>> from hdwallet.mnemonics import BIP39Mnemonic
 >>> MNEMONICS.mnemonic(name="BIP39")
 <class 'hdwallet.mnemonics.bip39.mnemonic.BIP39Mnemonic'>
@@ -186,3 +186,42 @@ True
 True
 >>> MoneroMnemonic.is_valid(mnemonic="leguaan nullijn knaven pablo hekman nylon rein diode napijn tuma tout tulp nylon")
 True
+
+.. autoclass:: hdwallet.mnemonics.slip39.mnemonic.SLIP39Mnemonic
+    :members:
+
+SLIP39 splits a master secret into Shamir shares: ``groups`` lists each group as
+``threshold/count``, and ``group_threshold`` says how many groups are needed. Any set of
+shares that meets the thresholds recovers the secret, and extra shares are ignored.
+
+>>> from hdwallet.mnemonics.slip39 import SLIP39Mnemonic, SLIP39_MNEMONIC_WORDS, SLIP39_MNEMONIC_LANGUAGES
+>>> SLIP39Mnemonic.name()
+'SLIP39'
+>>> shares: str = SLIP39Mnemonic.from_entropy(
+...     entropy="ffffffffffffffffffffffffffffffff", group_threshold=1, groups="2/3", passphrase="hdwallet"
+... )
+>>> print(shares)
+change industry academic acid cowboy duration alpha center kitchen alien mountain educate herd glen elephant shadow craft vegan flip ending
+change industry academic agency blessing endless medical evaluate adult building agree home acid squeeze satisfy umbrella beam bedroom should strategy
+change industry academic always boundary slow kernel ting airport duration style average depart believe deadline liberty camera preach genuine judicial
+>>> slip39_mnemonic: SLIP39Mnemonic = SLIP39Mnemonic(mnemonic=shares.splitlines()[1:])
+>>> slip39_mnemonic.words()
+20
+>>> SLIP39Mnemonic.decode(mnemonic=shares.splitlines()[1:], passphrase="hdwallet")
+'ffffffffffffffffffffffffffffffff'
+>>> SLIP39Mnemonic.is_valid(mnemonic=shares.splitlines()[:1])
+False
+>>> SLIP39Mnemonic.is_valid_share(share=shares.splitlines()[0])
+True
+
+Back up an existing BIP39 mnemonic as SLIP39 shares, and recover the same BIP39 words:
+
+>>> shares: str = SLIP39Mnemonic.from_bip39(
+...     mnemonic="abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about", groups="2/3"
+... )
+>>> print(shares)
+artwork crush academic acid deadline endless equip fumes genius buyer license hanger clock beam ending manual voting budget dramatic apart
+artwork crush academic agency dragon result location firm width pharmacy geology library tackle escape vocal demand video either rapids result
+artwork crush academic always alto plains spark unusual multiple increase educate primary favorite pecan company teaspoon decrease dominant multiple bike
+>>> SLIP39Mnemonic.to_bip39(mnemonic=shares.splitlines()[:2])
+'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about'

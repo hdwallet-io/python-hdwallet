@@ -9,9 +9,9 @@ Entropies
 
 >>> from hdwallet.entropies import ENTROPIES
 >>> ENTROPIES.names()
-['Algorand', 'BIP39', 'Electrum-V1', 'Electrum-V2', 'Monero']
+['Algorand', 'BIP39', 'Electrum-V1', 'Electrum-V2', 'Monero', 'SLIP39']
 >>> ENTROPIES.classes()
-[<class 'hdwallet.entropies.algorand.AlgorandEntropy'>, <class 'hdwallet.entropies.bip39.BIP39Entropy'>, <class 'hdwallet.entropies.electrum.v1.ElectrumV1Entropy'>, <class 'hdwallet.entropies.electrum.v2.ElectrumV2Entropy'>, <class 'hdwallet.entropies.monero.MoneroEntropy'>]
+[<class 'hdwallet.entropies.algorand.AlgorandEntropy'>, <class 'hdwallet.entropies.bip39.BIP39Entropy'>, <class 'hdwallet.entropies.electrum.v1.ElectrumV1Entropy'>, <class 'hdwallet.entropies.electrum.v2.ElectrumV2Entropy'>, <class 'hdwallet.entropies.monero.MoneroEntropy'>, <class 'hdwallet.entropies.slip39.SLIP39Entropy'>]
 >>> from hdwallet.entropies import BIP39Entropy
 >>> ENTROPIES.entropy(name="BIP39")
 <class 'hdwallet.entropies.bip39.BIP39Entropy'>
@@ -111,3 +111,20 @@ True
 '9718cfa416a1c6dfc7126759b88c545130b8fe36f30e0365d9e48f1bf3ca906e'
 >>> monero_entropy.strength()
 256
+
+.. autoclass:: hdwallet.entropies.slip39.SLIP39Entropy
+    :members:
+
+>>> from hdwallet.entropies.slip39 import SLIP39Entropy, SLIP39_ENTROPY_STRENGTHS
+>>> entropy: str = SLIP39Entropy.generate(
+...     strength=SLIP39_ENTROPY_STRENGTHS.TWO_HUNDRED_FIFTY_SIX
+... )
+>>> entropy
+'b66022fff8b6322f8b8fa444d6d097457b6b9e7bb05add5b75f9c827df7bd3b6'
+>>> slip39_entropy: SLIP39Entropy = SLIP39Entropy(entropy=entropy)
+>>> slip39_entropy.name()
+'SLIP39'
+>>> slip39_entropy.strength()
+256
+>>> SLIP39Entropy.strengths
+[128, 160, 192, 224, 256, 512]

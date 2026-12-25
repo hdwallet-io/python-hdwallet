@@ -117,6 +117,72 @@ hdwallet g m -c BIP39 -e 10ad31cfb2860b312f0911fc9de22d836ca3eb14 -l english
 ```
 </details>
 
+Generate SLIP39 shares from entropy, any 2 of 3 shares recover it
+```
+hdwallet generate mnemonic --client SLIP39 --entropy 00000000000000000000000000000000 --groups 2/3 --passphrase meherett
+```
+alias
+```
+hdwallet g m -c SLIP39 -e 00000000000000000000000000000000 -g 2/3 -p meherett
+```
+
+<details open>
+  <summary>Output</summary><br/>
+
+```json5
+{
+    "client": "SLIP39",
+    "mnemonic": [
+        "verify desert academic acid dream modern cinema peasant switch nuclear lamp fitness fake improve capacity plot furl overall always webcam",
+        "verify desert academic agency acid voting answer boundary unknown tadpole luck wine prospect phantom upgrade upgrade volume remind depart ceramic",
+        "verify desert academic always admit forward careful silver yoga blimp market carve bishop secret script auction mama peasant aunt scatter"
+    ],
+    "language": "english",
+    "words": 20,
+    "group_threshold": 1,
+    "groups": [
+        [
+            2,
+            3
+        ]
+    ]
+}
+```
+</details>
+
+Back up a BIP39 mnemonic as SLIP39 shares (2 of 3)
+```
+hdwallet generate mnemonic --client SLIP39 --bip39 "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about" --groups 2/3
+```
+alias
+```
+hdwallet g m -c SLIP39 -b "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about" -g 2/3
+```
+
+<details open>
+  <summary>Output</summary><br/>
+
+```json5
+{
+    "client": "SLIP39",
+    "mnemonic": [
+        "energy marathon academic acid airport temple repair clothes scroll benefit density quarter library funding teacher grocery reaction usual sheriff estate",
+        "energy marathon academic agency clock gasoline unfair level ting camera ceramic together military unfair being phantom hospital goat drove float",
+        "energy marathon academic always adorn watch knit tadpole sack average bedroom pipeline pharmacy cinema acrobat extra alcohol privacy speak ancient"
+    ],
+    "language": "english",
+    "words": 20,
+    "group_threshold": 1,
+    "groups": [
+        [
+            2,
+            3
+        ]
+    ]
+}
+```
+</details>
+
 ### Seed
 
 Generate seed from mnemonic words
@@ -135,6 +201,26 @@ hdwallet g s -c BIP39 -p meherett -m "awful hat initial govern gaze obtain rotat
 {
     "client": "BIP39",
     "seed": "e7bc9f2abb0827137b408c10d9942066a1f2f356d1cda46f6c0dd5fbc2f7c996328100e580adc26ac614de68644bec61e885afd03dc74eade545fd53b1312cdb"
+}
+```
+</details>
+
+Generate SLIP39 seed from shares, separated by commas or new lines
+```
+hdwallet generate seed --client SLIP39 --passphrase meherett --mnemonic "verify desert academic acid dream modern cinema peasant switch nuclear lamp fitness fake improve capacity plot furl overall always webcam, verify desert academic always admit forward careful silver yoga blimp market carve bishop secret script auction mama peasant aunt scatter"
+```
+alias
+```
+hdwallet g s -c SLIP39 -p meherett -m "verify desert academic acid dream modern cinema peasant switch nuclear lamp fitness fake improve capacity plot furl overall always webcam, verify desert academic always admit forward careful silver yoga blimp market carve bishop secret script auction mama peasant aunt scatter"
+```
+
+<details open>
+  <summary>Output</summary><br/>
+
+```json5
+{
+    "client": "SLIP39",
+    "seed": "00000000000000000000000000000000"
 }
 ```
 </details>
