@@ -22,6 +22,9 @@ from .electrum import (
 from .monero import (
     MoneroEntropy, MONERO_ENTROPY_STRENGTHS
 )
+from .slip39 import (
+    SLIP39Entropy, SLIP39_ENTROPY_STRENGTHS
+)
 from .ientropy import IEntropy
 
 
@@ -47,6 +50,8 @@ class ENTROPIES:
     +--------------+-------------------------------------------------------------+
     | Monero       | :class:`hdwallet.entropies.monero.MoneroEntropy`            |
     +--------------+-------------------------------------------------------------+
+    | SLIP39       | :class:`hdwallet.entropies.slip39.SLIP39Entropy`            |
+    +--------------+-------------------------------------------------------------+
     """
 
     dictionary: Dict[str, Type[IEntropy]] = {
@@ -54,7 +59,8 @@ class ENTROPIES:
         BIP39Entropy.name(): BIP39Entropy,
         ElectrumV1Entropy.name(): ElectrumV1Entropy,
         ElectrumV2Entropy.name(): ElectrumV2Entropy,
-        MoneroEntropy.name(): MoneroEntropy
+        MoneroEntropy.name(): MoneroEntropy,
+        SLIP39Entropy.name(): SLIP39Entropy
     }
 
     @classmethod
@@ -119,6 +125,7 @@ __all__: List[str] = [
     "ELECTRUM_V1_ENTROPY_STRENGTHS",
     "ELECTRUM_V2_ENTROPY_STRENGTHS",
     "MONERO_ENTROPY_STRENGTHS",
+    "SLIP39_ENTROPY_STRENGTHS",
     "ENTROPIES"
 ] + [
     cls.__name__ for cls in ENTROPIES.classes()

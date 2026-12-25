@@ -22,6 +22,9 @@ from .electrum import (
 from .monero import (
     MoneroMnemonic, MONERO_MNEMONIC_WORDS, MONERO_MNEMONIC_LANGUAGES
 )
+from .slip39 import (
+    SLIP39Mnemonic, SLIP39_MNEMONIC_WORDS, SLIP39_MNEMONIC_LANGUAGES
+)
 from .imnemonic import IMnemonic
 
 
@@ -47,6 +50,8 @@ class MNEMONICS:
     +--------------+------------------------------------------------------------------------+
     | Monero       |  :class:`hdwallet.mnemonics.monero.mnemonic.MoneroMnemonic`            |
     +--------------+------------------------------------------------------------------------+
+    | SLIP39       |  :class:`hdwallet.mnemonics.slip39.mnemonic.SLIP39Mnemonic`            |
+    +--------------+------------------------------------------------------------------------+
     """
 
     dictionary: Dict[str, Type[IMnemonic]] = {
@@ -54,7 +59,8 @@ class MNEMONICS:
         BIP39Mnemonic.name(): BIP39Mnemonic,
         ElectrumV1Mnemonic.name(): ElectrumV1Mnemonic,
         ElectrumV2Mnemonic.name(): ElectrumV2Mnemonic,
-        MoneroMnemonic.name(): MoneroMnemonic
+        MoneroMnemonic.name(): MoneroMnemonic,
+        SLIP39Mnemonic.name(): SLIP39Mnemonic
     }
 
     @classmethod
@@ -120,6 +126,7 @@ __all__: List[str] = [
     "ELECTRUM_V1_MNEMONIC_WORDS", "ELECTRUM_V1_MNEMONIC_LANGUAGES",
     "ELECTRUM_V2_MNEMONIC_WORDS", "ELECTRUM_V2_MNEMONIC_LANGUAGES", "ELECTRUM_V2_MNEMONIC_TYPES",
     "MONERO_MNEMONIC_WORDS", "MONERO_MNEMONIC_LANGUAGES",
+    "SLIP39_MNEMONIC_WORDS", "SLIP39_MNEMONIC_LANGUAGES",
     "MNEMONICS"
 ] + [
     cls.__name__ for cls in MNEMONICS.classes()

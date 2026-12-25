@@ -5,6 +5,7 @@ recursive-include hdwallet/mnemonics/bip39/wordlist *.txt
 recursive-include hdwallet/mnemonics/electrum/v1/wordlist *.txt
 recursive-include hdwallet/mnemonics/electrum/v2/wordlist *.txt
 recursive-include hdwallet/mnemonics/monero/wordlist *.txt
+recursive-include hdwallet/mnemonics/slip39/wordlist *.txt
 
 global-exclude __pycache__
 global-exclude *.py[co]

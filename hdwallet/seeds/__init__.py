@@ -17,6 +17,7 @@ from .electrum import (
     ElectrumV1Seed, ElectrumV2Seed
 )
 from .monero import MoneroSeed
+from .slip39 import SLIP39Seed
 
 
 class SEEDS:
@@ -43,6 +44,8 @@ class SEEDS:
     +--------------+------------------------------------------------------+
     | Monero       |  :class:`hdwallet.seeds.monero.MoneroSeed`           |
     +--------------+------------------------------------------------------+
+    | SLIP39       |  :class:`hdwallet.seeds.slip39.SLIP39Seed`           |
+    +--------------+------------------------------------------------------+
     """
 
     dictionary: Dict[str, Type[ISeed]] = {
@@ -51,7 +54,8 @@ class SEEDS:
         CardanoSeed.name(): CardanoSeed,
         ElectrumV1Seed.name(): ElectrumV1Seed,
         ElectrumV2Seed.name(): ElectrumV2Seed,
-        MoneroSeed.name(): MoneroSeed
+        MoneroSeed.name(): MoneroSeed,
+        SLIP39Seed.name(): SLIP39Seed
     }
 
     @classmethod
