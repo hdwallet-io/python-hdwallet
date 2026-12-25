@@ -1,5 +1,22 @@
 # Changelog
 
+## [v3.9.0](https://github.com/hdwallet-io/python-hdwallet/tree/v3.9.0) (2026-12-25)
+
+[Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.8.2...v3.9.0)
+
+**New Additions:**
+
+- Add: `SLIP39` mnemonic (SLIP-0039 Shamir's Secret-Sharing), which splits a master secret into shares with groups, thresholds and a passphrase, e.g. `SLIP39Mnemonic.from_entropy(entropy, group_threshold=2, groups="2/3,3/5", passphrase="...")`, and recovers it from any set of shares that meets the thresholds (extra shares are ignored) (#120). [@pjkundert](https://github.com/pjkundert) [@meherett](https://github.com/meherett)
+- Add: `SLIP39` entropy with 128, 160, 192, 224, 256 and 512-bit strengths (shares of 20, 23, 27, 30, 33 and 59 words) (#120). [@pjkundert](https://github.com/pjkundert) [@meherett](https://github.com/meherett)
+- Add: `SLIP39` seed, the recovered master secret used directly as the BIP32 seed like Trezor, so the same shares give the same addresses as a Trezor wallet; the SLIP39 passphrase is the `HDWallet` `passphrase` (#120). [@pjkundert](https://github.com/pjkundert) [@meherett](https://github.com/meherett)
+- Add: `SLIP39Mnemonic.from_bip39` and `SLIP39Mnemonic.to_bip39` to back up an existing BIP39 mnemonic as SLIP39 shares and recover the same BIP39 words, which then work on every BIP39 cryptocurrency. [@meherett](https://github.com/meherett)
+- Add: SLIP39 entropy, mnemonic and seed for every BIP32 cryptocurrency (all except Cardano and Monero). [@meherett](https://github.com/meherett)
+- Add: CLI `generate mnemonic --client SLIP39` with `--groups`, `--group-threshold`, `--passphrase`, `--extendable`, `--iteration-exponent` and `--bip39`, and `generate seed`, `dump` and `dumps` with SLIP39 shares separated by commas or new lines. [@meherett](https://github.com/meherett)
+
+**Dependencies:**
+
+- Add: `shamir-mnemonic>=0.3.0,<0.4` (Trezor's SLIP-0039 reference implementation). [@meherett](https://github.com/meherett)
+
 ## [v3.8.2](https://github.com/hdwallet-io/python-hdwallet/tree/v3.8.2) (2026-12-24)
 
 [Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.8.1...v3.8.2)
