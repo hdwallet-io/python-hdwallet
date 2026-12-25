@@ -45,13 +45,13 @@ class Algorand(ICryptocurrency):
     })
     DEFAULT_NETWORK = NETWORKS.MAINNET
     ENTROPIES = Entropies((
-        {"ALGORAND": "Algorand"}, "BIP39"
+        {"ALGORAND": "Algorand"}, "BIP39", "SLIP39"
     ))
     MNEMONICS = Mnemonics((
-        {"ALGORAND": "Algorand"}, "BIP39"
+        {"ALGORAND": "Algorand"}, "BIP39", "SLIP39"
     ))
     SEEDS = Seeds((
-        {"ALGORAND": "Algorand"}, "BIP39"
+        {"ALGORAND": "Algorand"}, "BIP39", "SLIP39"
     ))
     HDS = HDs((
         {"ALGORAND": "Algorand"}, "BIP32", "BIP44"

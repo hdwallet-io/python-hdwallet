@@ -44,15 +44,15 @@ class Polkadot(ICryptocurrency):
         "MAINNET": Mainnet
     })
     DEFAULT_NETWORK = NETWORKS.MAINNET
-    ENTROPIES = Entropies({
-        "BIP39"
-    })
-    MNEMONICS = Mnemonics({
-        "BIP39"
-    })
-    SEEDS = Seeds({
-        "BIP39"
-    })
+    ENTROPIES = Entropies((
+        "BIP39", "SLIP39"
+    ))
+    MNEMONICS = Mnemonics((
+        "BIP39", "SLIP39"
+    ))
+    SEEDS = Seeds((
+        "BIP39", "SLIP39"
+    ))
     # SLIP-0010 Ed25519 only defines hardened derivation, and the change and address levels of the
     # BIP44 HD are never hardened, so it would derive addresses that no other wallet can restore.
     HDS = HDs({

@@ -58,15 +58,15 @@ class Ergo(ICryptocurrency):
         "MAINNET": Mainnet, "TESTNET": Testnet
     })
     DEFAULT_NETWORK = NETWORKS.MAINNET
-    ENTROPIES = Entropies({
-        "BIP39"
-    })
-    MNEMONICS = Mnemonics({
-        "BIP39"
-    })
-    SEEDS = Seeds({
-        "BIP39"
-    })
+    ENTROPIES = Entropies((
+        "BIP39", "SLIP39"
+    ))
+    MNEMONICS = Mnemonics((
+        "BIP39", "SLIP39"
+    ))
+    SEEDS = Seeds((
+        "BIP39", "SLIP39"
+    ))
     HDS = HDs({
         "BIP32", "BIP44"
     })

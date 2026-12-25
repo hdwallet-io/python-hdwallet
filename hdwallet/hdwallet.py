@@ -13,10 +13,10 @@ from .entropies import (
     IEntropy, ENTROPIES
 )
 from .mnemonics import (
-    IMnemonic, ElectrumV2Mnemonic, MoneroMnemonic, ELECTRUM_V2_MNEMONIC_TYPES, MNEMONICS
+    IMnemonic, ElectrumV2Mnemonic, MoneroMnemonic, SLIP39Mnemonic, ELECTRUM_V2_MNEMONIC_TYPES, MNEMONICS
 )
 from .seeds import (
-    ISeed, BIP39Seed, CardanoSeed, ElectrumV2Seed, SEEDS
+    ISeed, BIP39Seed, CardanoSeed, ElectrumV2Seed, SLIP39Seed, SEEDS
 )
 from .hds import (
     IHD, HDS
@@ -321,6 +321,11 @@ class HDWallet:
             mnemonic: str = MoneroMnemonic.from_entropy(
                 entropy=self._entropy.entropy(), language=self._language, checksum=self._checksum
             )
+        elif self._entropy.name() == "SLIP39":
+            # One (1-of-1) share, encrypted with the passphrase, so it recovers this entropy
+            mnemonic: str = SLIP39Mnemonic.from_entropy(
+                entropy=self._entropy.entropy(), passphrase=self.passphrase() or ""
+            )
         else:
             mnemonic: str = MNEMONICS.mnemonic(
                 name=self._entropy.name()
@@ -388,6 +393,15 @@ class HDWallet:
                     legacy=self._legacy
                 )
             )
+        elif self._mnemonic.name() == "SLIP39":
+            # The SLIP39 passphrase decrypts the master secret, so the entropy depends on it
+            self._entropy = ENTROPIES.entropy(
+                name=self._mnemonic.name()
+            ).__call__(
+                entropy=self._mnemonic.decode(
+                    mnemonic=self._mnemonic.mnemonic(), passphrase=self.passphrase() or ""
+                )
+            )
         else:
             self._entropy = ENTROPIES.entropy(
                 name=self._mnemonic.name()
@@ -414,6 +428,11 @@ class HDWallet:
                 passphrase=self.passphrase(),
                 mnemonic_type=self._mnemonic_type,
                 legacy=self._legacy
+            )
+        elif mnemonic.name() == SLIP39Seed.name():
+            seed: str = SLIP39Seed.from_mnemonic(
+                mnemonic=self._mnemonic.mnemonic(),
+                passphrase=self.passphrase()
             )
         else:
             seed: str = SEEDS.seed(
