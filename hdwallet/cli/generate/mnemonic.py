@@ -15,6 +15,7 @@ from ...mnemonics import (
     ElectrumV1Mnemonic, ELECTRUM_V1_MNEMONIC_WORDS, ELECTRUM_V1_MNEMONIC_LANGUAGES,
     ElectrumV2Mnemonic, ELECTRUM_V2_MNEMONIC_WORDS, ELECTRUM_V2_MNEMONIC_LANGUAGES,
     MoneroMnemonic, MONERO_MNEMONIC_WORDS, MONERO_MNEMONIC_LANGUAGES,
+    SLIP39Mnemonic, SLIP39_MNEMONIC_WORDS, SLIP39_MNEMONIC_LANGUAGES,
     MNEMONICS
 )
 
@@ -38,6 +39,8 @@ def generate_mnemonic(**kwargs) -> None:
                 language: str = ELECTRUM_V2_MNEMONIC_LANGUAGES.ENGLISH
             elif kwargs.get("client") == MoneroMnemonic.name():
                 language: str = MONERO_MNEMONIC_LANGUAGES.ENGLISH
+            elif kwargs.get("client") == SLIP39Mnemonic.name():
+                language: str = SLIP39_MNEMONIC_LANGUAGES.ENGLISH
         else:
             language: str = kwargs.get("language")
 
@@ -52,6 +55,8 @@ def generate_mnemonic(**kwargs) -> None:
                 words: int = ELECTRUM_V2_MNEMONIC_WORDS.TWELVE
             elif kwargs.get("client") == MoneroMnemonic.name():
                 words: int = MONERO_MNEMONIC_WORDS.TWELVE
+            elif kwargs.get("client") == SLIP39Mnemonic.name():
+                words: int = SLIP39_MNEMONIC_WORDS.TWENTY
         else:
             words: int = kwargs.get("words")
 
@@ -69,7 +74,26 @@ def generate_mnemonic(**kwargs) -> None:
             ), err=True)
             sys.exit(1)
 
-        if kwargs.get("entropy"):
+        if kwargs.get("client") == SLIP39Mnemonic.name():
+            options: dict = dict(
+                group_threshold=kwargs.get("group_threshold"),
+                groups=SLIP39Mnemonic.parse_groups(kwargs.get("groups")),
+                passphrase=kwargs.get("passphrase") or "",
+                extendable=kwargs.get("extendable"),
+                iteration_exponent=kwargs.get("iteration_exponent")
+            )
+            if kwargs.get("bip39"):
+                shares: str = SLIP39Mnemonic.from_bip39(mnemonic=kwargs.get("bip39"), **options)
+            elif kwargs.get("entropy"):
+                shares: str = SLIP39Mnemonic.from_entropy(
+                    entropy=kwargs.get("entropy"), language=language, **options
+                )
+            else:
+                shares: str = SLIP39Mnemonic.from_words(words=words, language=language, **options)
+            mnemonic: SLIP39Mnemonic = SLIP39Mnemonic(
+                mnemonic=shares, passphrase=kwargs.get("passphrase") or ""
+            )
+        elif kwargs.get("entropy"):
             if kwargs.get("client") == ElectrumV2Mnemonic.name():
                 mnemonic: IMnemonic = ElectrumV2Mnemonic(
                     mnemonic=ElectrumV2Mnemonic.from_entropy(
@@ -121,7 +145,11 @@ def generate_mnemonic(**kwargs) -> None:
             "language": mnemonic.language(),
             "words": mnemonic.words()
         }
-        if mnemonic.name() == ElectrumV2Mnemonic.name():
+        if mnemonic.name() == SLIP39Mnemonic.name():
+            output["mnemonic"] = mnemonic.shares()
+            output["group_threshold"] = kwargs.get("group_threshold")
+            output["groups"] = [list(group) for group in SLIP39Mnemonic.parse_groups(kwargs.get("groups"))]
+        elif mnemonic.name() == ElectrumV2Mnemonic.name():
             output["mnemonic_type"] = kwargs.get("mnemonic_type")
             if kwargs.get("legacy"):
                 output["legacy"] = True

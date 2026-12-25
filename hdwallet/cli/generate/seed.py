@@ -10,7 +10,7 @@ import sys
 
 from ...mnemonics import MNEMONICS
 from ...seeds import (
-    ISeed, BIP39Seed, CardanoSeed, ElectrumV2Seed, SEEDS
+    ISeed, BIP39Seed, CardanoSeed, ElectrumV2Seed, SLIP39Seed, SEEDS
 )
 
 
@@ -62,6 +62,13 @@ def generate_seed(**kwargs) -> None:
                     passphrase=kwargs.get("passphrase"),
                     mnemonic_type=kwargs.get("mnemonic_type"),
                     legacy=kwargs.get("legacy")
+                )
+            )
+        elif kwargs.get("client") == SLIP39Seed.name():
+            seed: ISeed = SLIP39Seed(
+                seed=SLIP39Seed.from_mnemonic(
+                    mnemonic=kwargs.get("mnemonic"),
+                    passphrase=kwargs.get("passphrase")
                 )
             )
         else:

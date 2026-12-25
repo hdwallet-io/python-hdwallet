@@ -136,6 +136,24 @@ def cli_entropy(**kwargs) -> None:
 @click.option(
     "-cs", "--checksum", type=bool, default=False, help="Set Checksum for Monero", show_default=True
 )
+@click.option(
+    "-gt", "--group-threshold", type=int, default=1, help="Set Group threshold for SLIP39", show_default=True
+)
+@click.option(
+    "-g", "--groups", type=str, default="1/1", help="Set Groups for SLIP39, as threshold/count separated by commas (e.g. 2/3,3/5)", show_default=True
+)
+@click.option(
+    "-p", "--passphrase", type=str, default=None, help="Set Passphrase for SLIP39", show_default=True
+)
+@click.option(
+    "-ex", "--extendable", type=bool, default=True, help="Set Extendable backup for SLIP39", show_default=True
+)
+@click.option(
+    "-ie", "--iteration-exponent", type=int, default=1, help="Set Iteration exponent for SLIP39", show_default=True
+)
+@click.option(
+    "-b", "--bip39", type=str, default=None, help="Set BIP39 mnemonic to back up as SLIP39 shares", show_default=True
+)
 def cli_mnemonic(**kwargs) -> None:
     return generate_mnemonic(**kwargs)
 

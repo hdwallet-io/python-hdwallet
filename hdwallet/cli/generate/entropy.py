@@ -15,6 +15,7 @@ from ...entropies import (
     ElectrumV1Entropy, ELECTRUM_V1_ENTROPY_STRENGTHS,
     ElectrumV2Entropy, ELECTRUM_V2_ENTROPY_STRENGTHS,
     MoneroEntropy, MONERO_ENTROPY_STRENGTHS,
+    SLIP39Entropy, SLIP39_ENTROPY_STRENGTHS,
     ENTROPIES
 )
 
@@ -38,6 +39,8 @@ def generate_entropy(**kwargs) -> None:
                 strength: int = ELECTRUM_V2_ENTROPY_STRENGTHS.ONE_HUNDRED_THIRTY_TWO
             elif kwargs.get("client") == MoneroEntropy.name():
                 strength: int = MONERO_ENTROPY_STRENGTHS.ONE_HUNDRED_TWENTY_EIGHT
+            elif kwargs.get("client") == SLIP39Entropy.name():
+                strength: int = SLIP39_ENTROPY_STRENGTHS.ONE_HUNDRED_TWENTY_EIGHT
         else:
             strength: int = kwargs.get("strength")
 
