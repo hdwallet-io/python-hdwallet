@@ -15,6 +15,25 @@ import re
 
 from .exceptions import DerivationError
 
+MAX_BIP32_INDEX: int = 0x7FFFFFFF
+
+
+def _parse_path_index(value: str, depth: int) -> int:
+    if not (value.isascii() and value.isdigit()):
+        raise DerivationError(
+            f"On {depth} depth, invalid index '{value}'",
+            expected="non-negative integer",
+            got=value,
+        )
+    parsed: int = int(value)
+    if parsed > MAX_BIP32_INDEX:
+        raise DerivationError(
+            f"On {depth} depth, index {parsed} out of BIP32 range",
+            expected=f"0 <= index <= {MAX_BIP32_INDEX}",
+            got=parsed,
+        )
+    return parsed
+
 
 def generate_passphrase(length: int = 32) -> str:
     """
@@ -94,8 +113,11 @@ def path_to_indexes(path: str) -> List[int]:
         )
 
     indexes: List[int] = []
-    for index in path.lstrip("m/").split("/"):
-        indexes.append((int(index[:-1]) + 0x80000000) if "'" in index else int(index))
+    for depth, index in enumerate(path[2:].split("/")):
+        hardened: bool = index.endswith("'")
+        raw_index: str = index[:-1] if hardened else index
+        parsed: int = _parse_path_index(raw_index, depth)
+        indexes.append((parsed + 0x80000000) if hardened else parsed)
     return indexes
 
 
@@ -111,7 +133,13 @@ def indexes_to_path(indexes: List[int]) -> str:
     """
 
     path: str = "m"
-    for index in indexes:
+    for depth, index in enumerate(indexes):
+        if isinstance(index, bool) or not isinstance(index, int) or index < 0 or index > 0xFFFFFFFF:
+            raise DerivationError(
+                f"On {depth} depth, index {index} out of BIP32 uint32 range",
+                expected="0 <= index <= 4294967295",
+                got=index,
+            )
         path += f"/{index - 0x80000000}'" if index & 0x80000000 else f"/{index}"
     return path
 
@@ -228,33 +256,33 @@ def normalize_derivation(
     elif not path:
         return f"{_path}/", _indexes, _derivations
 
-    for depth, index in enumerate(path.lstrip("m/").split("/")):
-        if "'" in index:
-            if "-" in index:
-                _from_index, _to_index = index[:-1].split("-")
-                _index: int = int(_to_index)
-                if int(_from_index) >= int(_to_index):
-                    raise DerivationError(
-                        f"On {depth} depth, the starting {_from_index} must be less than the ending {_to_index} index"
-                    )
-                _derivations.append((int(_from_index), int(_to_index), True))
-            else:
-                _index: int = int(index[:-1])
-                _derivations.append((_index, True))
+    for depth, index in enumerate(path[2:].split("/")):
+        hardened: bool = index.endswith("'")
+        raw: str = index[:-1] if hardened else index
+        if "-" in raw:
+            parts: List[str] = raw.split("-")
+            if len(parts) != 2:
+                raise DerivationError(
+                    f"On {depth} depth, invalid index range '{index}'",
+                    expected="{start}-{end}",
+                    got=index,
+                )
+            from_val: int = _parse_path_index(parts[0], depth)
+            to_val: int = _parse_path_index(parts[1], depth)
+            if from_val >= to_val:
+                raise DerivationError(
+                    f"On {depth} depth, the starting {from_val} must be less than the ending {to_val} index"
+                )
+            _index: int = to_val
+            _derivations.append((from_val, to_val, hardened))
+        else:
+            _index = _parse_path_index(raw, depth)
+            _derivations.append((_index, hardened))
+
+        if hardened:
             _indexes.append(_index + 0x80000000)
             _path += f"/{_index}'"
         else:
-            if "-" in index:
-                _from_index, _to_index = index.split("-")
-                _index: int = int(_to_index)
-                if int(_from_index) >= int(_to_index):
-                    raise DerivationError(
-                        f"On {depth} depth, the starting {_from_index} must be less than the ending {_to_index} index"
-                    )
-                _derivations.append((int(_from_index), int(_to_index), False))
-            else:
-                _index: int = int(index)
-                _derivations.append((_index, False))
             _indexes.append(_index)
             _path += f"/{_index}"
 
