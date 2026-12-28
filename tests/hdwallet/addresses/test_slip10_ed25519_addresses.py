@@ -129,6 +129,25 @@ def test_aptos_address(data):
     ) == data["addresses"]["SLIP10-Ed25519"]["addresses"]["Aptos"]["decode"]
 
 
+def test_aptos_address_leading_zeros():
+
+    # Addresses from AccountAddress.from_key of the official aptos-sdk
+    for public_key, address in [
+        (
+            "42a7cbe55b06f2e541aa9c5238fa61b858135156335deb057f1e45972d065b4a",
+            "0x0561a326d10def25bf9baa06475eaea10a8091d6f17236a7d5eb7356d988a069"
+        ),
+        (
+            "7cd91bd3e94ce2cf4d5c6126be7934ce4cef6ea66b51387490642a36fc08fa6a",
+            "0x0388810c20163f8744eb4407176efb9aadbee3b295a171a46feeb8251cb16d4b"
+        )
+    ]:
+        assert AptosAddress.encode(public_key=public_key) == address
+        assert AptosAddress.decode(address=address) == address[2:]
+        # Addresses without the leading zeros, as in earlier versions
+        assert AptosAddress.decode(address="0x" + address[2:].lstrip("0")) == address[2:]
+
+
 def test_near_address(data):
 
     assert NearAddress.name() == data["addresses"]["SLIP10-Ed25519"]["addresses"]["Near"]["name"]

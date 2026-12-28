@@ -53,7 +53,7 @@ class AptosAddress(IAddress):
         )
         payload: bytes = public_key.raw_compressed()[1:] + cls.suffix
         payload_hash: bytes = sha3_256(payload)
-        return cls.address_prefix + bytes_to_string(payload_hash).lstrip("0")
+        return cls.address_prefix + bytes_to_string(payload_hash)
 
     @classmethod
     def decode(cls, address: str, **kwargs: Any) -> str:
