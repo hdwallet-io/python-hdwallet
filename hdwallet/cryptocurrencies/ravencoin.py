@@ -55,23 +55,23 @@ class Testnet(INetwork):
         "P2WSH": 0x00
     })
     XPRIVATE_KEY_VERSIONS = XPrivateKeyVersions({
-        "P2PKH": 0x488ade4,
-        "P2SH": 0x488ade4,
-        "P2WPKH": 0x04b2430c,
-        "P2WPKH_IN_P2SH": 0x049d7878,
-        "P2WSH": 0x02aa7a99,
-        "P2WSH_IN_P2SH": 0x0295b005
+        "P2PKH": 0x04358394,
+        "P2SH": 0x04358394,
+        "P2WPKH": 0x045f18bc,
+        "P2WPKH_IN_P2SH": 0x044a4e28,
+        "P2WSH": 0x02575048,
+        "P2WSH_IN_P2SH": 0x024285b5
     })
     XPUBLIC_KEY_VERSIONS = XPublicKeyVersions({
-        "P2PKH": 0x488b21e,
-        "P2SH": 0x488b21e,
-        "P2WPKH": 0x04b24746,
-        "P2WPKH_IN_P2SH": 0x049d7cb2,
-        "P2WSH": 0x02aa7ed3,
-        "P2WSH_IN_P2SH": 0x0295b43f
+        "P2PKH": 0x043587cf,
+        "P2SH": 0x043587cf,
+        "P2WPKH": 0x045f1cf6,
+        "P2WPKH_IN_P2SH": 0x044a5262,
+        "P2WSH": 0x02575483,
+        "P2WSH_IN_P2SH": 0x024289ef
     })
     MESSAGE_PREFIX = "Raven Signed Message:\n"
-    WIF_PREFIX = 0x80
+    WIF_PREFIX = 0xef
 
 
 class Ravencoin(ICryptocurrency):
