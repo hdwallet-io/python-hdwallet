@@ -31,10 +31,9 @@ def hdwallet(cryptocurrency, hd) -> HDWallet:
     )
 
 
-# Algorand uses non-hardened levels, its hardened keys exceed the Ed25519 scalar limit after 19 levels
 @pytest.mark.parametrize("cryptocurrency, hd, level", [
-    (Bitcoin, BIP32HD, "/0'"), (Cardano, CardanoHD, "/0'"), (Algorand, AlgorandHD, "/0")
-], ids=["BIP32", "Cardano", "Algorand"])
+    (Bitcoin, BIP32HD, "/0'"), (Cardano, CardanoHD, "/0'")
+], ids=["BIP32", "Cardano"])
 def test_hds_max_depth(cryptocurrency, hd, level):
 
     max_depth_hdwallet: HDWallet = hdwallet(cryptocurrency, hd).from_derivation(
@@ -64,4 +63,31 @@ def test_hds_max_depth_from_xpublic_key():
     with pytest.raises(DerivationError, match="Derivation depth can't exceed 255"):
         xpublic_key_hdwallet.from_derivation(
             derivation=CustomDerivation(path="m/0")
+        )
+
+
+def test_hds_max_depth_algorand():
+
+    # Algorand private keys exceed the Ed25519 scalar limit after 19 levels, hardened or not
+    with pytest.raises(DerivationError, match="exceeds Ed25519 scalar limit"):
+        hdwallet(Algorand, AlgorandHD).from_derivation(
+            derivation=CustomDerivation(path="m" + "/0" * 20)
+        )
+
+    # A watch-only wallet (xpub) has no such limit, so it reaches the maximum depth
+    xpublic_key_hdwallet: HDWallet = HDWallet(
+        cryptocurrency=Algorand, hd=AlgorandHD, network="mainnet"
+    ).from_xpublic_key(xpublic_key=hdwallet(Algorand, AlgorandHD).xpublic_key(), strict=False)
+
+    max_depth_hdwallet: HDWallet = xpublic_key_hdwallet.from_derivation(
+        derivation=CustomDerivation(path="m" + "/0" * MAX_DEPTH)
+    )
+    assert max_depth_hdwallet.depth() == MAX_DEPTH
+    assert max_depth_hdwallet.xpublic_key()
+
+    with pytest.raises(DerivationError, match="Derivation depth can't exceed 255"):
+        HDWallet(
+            cryptocurrency=Algorand, hd=AlgorandHD, network="mainnet"
+        ).from_xpublic_key(xpublic_key=hdwallet(Algorand, AlgorandHD).xpublic_key(), strict=False).from_derivation(
+            derivation=CustomDerivation(path="m" + "/0" * (MAX_DEPTH + 1))
         )

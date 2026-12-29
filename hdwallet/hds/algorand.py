@@ -181,7 +181,7 @@ class AlgorandHD(BIP32HD):
             data = bytes([0x03]) + A + index_bytes
             child_cc = hmac.new(cc, data, hashlib.sha512).digest()[32:]
 
-            zL = z[:32]
+            zL, zR = z[:32], z[32:]
 
             def trunc_256_minus_g_bits(buf: bytes, g: int) -> bytes:
                 if g < 0 or g > 256:
@@ -198,10 +198,29 @@ class AlgorandHD(BIP32HD):
                 return bytes(out)
 
             truncated_zL = trunc_256_minus_g_bits(zL, G)
-            scalar = 8 * bytes_to_integer(truncated_zL, "little")
-            new_point = self._public_key.point() + (self._ecc.GENERATOR * scalar)
             self._parent_fingerprint = get_bytes(self.fingerprint())
-            self._public_key = self._ecc.PUBLIC_KEY.from_point(new_point)
+
+            if self._private_key is not None:
+                # Derive the child private key too, so it matches the child public key and address
+                kL = self._private_key.raw()[:32]
+                kR = self._private_key.raw()[32:]
+                child_kL_int = bytes_to_integer(kL, "little") + (8 * bytes_to_integer(truncated_zL, "little"))
+
+                if child_kL_int >= 2 ** 255:
+                    raise DerivationError("zL * 8 + kL exceeds Ed25519 scalar limit")
+
+                child_kL = integer_to_bytes(child_kL_int, 32, endianness="little")
+                child_kR = integer_to_bytes(
+                    (bytes_to_integer(kR, "little") + bytes_to_integer(zR, "little")) % (2 ** 256),
+                    32, "little"
+                )
+                child_key = self._ecc.PRIVATE_KEY.from_bytes(child_kL + child_kR)
+                self._private_key = child_key
+                self._public_key = child_key.public_key()
+            else:
+                scalar = 8 * bytes_to_integer(truncated_zL, "little")
+                new_point = self._public_key.point() + (self._ecc.GENERATOR * scalar)
+                self._public_key = self._ecc.PUBLIC_KEY.from_point(new_point)
 
         self._chain_code = child_cc
         self._depth += 1
