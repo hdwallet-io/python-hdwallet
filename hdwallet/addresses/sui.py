@@ -4,6 +4,8 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit
 
+import string
+
 from typing import (
     Any, Union
 )
@@ -77,5 +79,7 @@ class SuiAddress(IAddress):
 
         if len(address_no_prefix) != 64:
             raise ValueError(f"Invalid length (expected: {64}, got: {len(address_no_prefix)})")
+        if not all(char in string.hexdigits for char in address_no_prefix):
+            raise ValueError("Invalid address, it must contain only hexadecimal characters")
 
         return address_no_prefix

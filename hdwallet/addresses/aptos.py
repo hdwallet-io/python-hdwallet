@@ -4,6 +4,8 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit
 
+import string
+
 from typing import (
     Any, Union
 )
@@ -71,7 +73,11 @@ class AptosAddress(IAddress):
         address_prefix_got: str = address[:len(cls.address_prefix)]
         if cls.address_prefix != address_prefix_got:
             raise ValueError(f"Invalid address_prefix (expected: {cls.address_prefix}, got: {address_prefix_got})")
-        address_no_prefix = (address[len(cls.address_prefix):]).rjust(64, "0")
+        address_no_prefix: str = address[len(cls.address_prefix):]
+        if not address_no_prefix or not all(char in string.hexdigits for char in address_no_prefix):
+            raise ValueError("Invalid address, it must contain only hexadecimal characters")
+        # Short addresses (without leading zeros) are padded to 64 hexadecimal characters
+        address_no_prefix = address_no_prefix.rjust(64, "0")
 
         if len(address_no_prefix) != 64:
             raise ValueError(f"Invalid length (expected: {64}, got: {len(address_no_prefix)})")

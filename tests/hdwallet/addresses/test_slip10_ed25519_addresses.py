@@ -158,3 +158,28 @@ def test_near_address(data):
     assert NearAddress.decode(
         address=data["addresses"]["SLIP10-Ed25519"]["addresses"]["Near"]["encode"]
     ) == data["addresses"]["SLIP10-Ed25519"]["addresses"]["Near"]["decode"]
+
+
+@pytest.mark.parametrize("address", [
+    "0x" + "z" * 64,
+    "0x" + "g" * 64,
+    "0xdff86ae2063acd23c139b94598d8b4b7347bd9794c301bbaeeea12fe6b33017!",
+])
+def test_sui_address_rejects_non_hex(address):
+    with pytest.raises(ValueError):
+        SuiAddress.decode(address=address)
+
+
+@pytest.mark.parametrize("address", [
+    "0x",
+    "0xzz",
+    "0x007d39ce271d420c8ae8fe93c07a2fbbfa733eec1c6d1fa4899058cbd48c433z",
+    "0x" + "0" * 65,
+])
+def test_aptos_address_rejects_invalid(address):
+    with pytest.raises(ValueError):
+        AptosAddress.decode(address=address)
+
+
+def test_aptos_address_short_form():
+    assert AptosAddress.decode(address="0x1") == "0" * 63 + "1"
