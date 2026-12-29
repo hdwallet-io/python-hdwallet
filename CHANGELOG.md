@@ -1,5 +1,19 @@
 # Changelog
 
+## [v3.9.2](https://github.com/hdwallet-io/python-hdwallet/tree/v3.9.2) (2026-12-30)
+
+[Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.9.1...v3.9.2)
+
+**Fix Bugs:**
+
+- Fix: Algorand derives the child private key on non-hardened levels too, so on paths like the default `m/44'/283'/0'/0/0` the private key and xprv control the shown address; v3.6.0 to v3.9.1 returned the parent's private key there (addresses are unchanged). Private Algorand keys stop at 19 levels; watch-only wallets reach 255 (GHSA-8v8r-m8hc-v4cw). [@amir-benamor](https://github.com/amir-benamor) [@meherett](https://github.com/meherett)
+- Fix: Sui and Aptos address decode reject non-hexadecimal characters, so values like `0x` + 64 `z` or `0xzz` are no longer accepted as addresses; short Aptos forms like `0x1` still decode (GHSA-93qx-v956-p8vx). [@amir-benamor](https://github.com/amir-benamor) [@meherett](https://github.com/meherett)
+- Fix: Ravencoin, Evrmore and Foxdcoin testnets use the testnet `tprv`/`tpub` extended key versions, and Ravencoin testnet the testnet WIF prefix `0xef`; testnet keys of earlier versions can still be read with `network="mainnet"` (#167). [@takinanton](https://github.com/takinanton)
+
+**Merged pull requests:**
+
+- [[#167](https://github.com/hdwallet-io/python-hdwallet/pull/167)] Fix: testnet key prefixes of Ravencoin Evrmore and Foxdcoin
+
 ## [v3.9.1](https://github.com/hdwallet-io/python-hdwallet/tree/v3.9.1) (2026-12-28)
 
 [Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.9.0...v3.9.1)
