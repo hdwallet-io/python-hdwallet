@@ -157,7 +157,7 @@ __all__: List[str] = [
     "SLIP10Ed25519MoneroPoint", "SLIP10Ed25519MoneroPublicKey", "SLIP10Ed25519MoneroPrivateKey",
     "SLIP10Nist256p1Point", "SLIP10Nist256p1PublicKey", "SLIP10Nist256p1PrivateKey",
     "SLIP10Secp256k1Point", "SLIP10Secp256k1PublicKey", "SLIP10Secp256k1PrivateKey",
+    "KholawEd25519ECC", "SLIP10Ed25519ECC", "SLIP10Ed25519Blake2bECC", "SLIP10Ed25519MoneroECC",
+    "SLIP10Nist256p1ECC", "SLIP10Secp256k1ECC",
     "ECCS", "validate_and_get_public_key"
-] + [
-    cls.__name__ for cls in ECCS.classes()
 ]
