@@ -4,6 +4,8 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit
 
+import string
+
 from typing import (
     Any, Union
 )
@@ -76,6 +78,8 @@ class IconAddress(IAddress):
         if cls.address_prefix != prefix_got:
             raise ValueError(f"Invalid prefix (expected: {cls.address_prefix}, got: {prefix_got})")
         address_no_prefix: str = address[len(cls.address_prefix):]
+        if not all(char in string.hexdigits for char in address_no_prefix):
+            raise ValueError("Invalid address, it must contain only hexadecimal characters")
 
         public_key_hash: bytes = get_bytes(address_no_prefix)
 
