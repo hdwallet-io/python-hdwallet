@@ -24,8 +24,8 @@ class Mainnet(INetwork):
         "P2SH": 0x488ade4
     })
     XPUBLIC_KEY_VERSIONS = XPublicKeyVersions({
-        "P2PKH": 0x9e0488b2,
-        "P2SH": 0x9e0488b2
+        "P2PKH": 0x488b21e,
+        "P2SH": 0x488b21e
     })
     MESSAGE_PREFIX = "\x18Digitalcoin Signed Message:\n"
     WIF_PREFIX = 0x9e
