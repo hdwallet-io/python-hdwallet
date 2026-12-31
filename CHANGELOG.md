@@ -1,5 +1,31 @@
 # Changelog
 
+## [v3.9.3](https://github.com/hdwallet-io/python-hdwallet/tree/v3.9.3) (2027-01-01)
+
+[Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.9.2...v3.9.3)
+
+**Enhancements:**
+
+- Update: `BIP38` in the README and docs features table and the cryptocurrencies table links to [python-bip38](https://github.com/hdwallet-io/python-bip38), and the Others features are in alphabetical order. [@meherett](https://github.com/meherett)
+
+**Fix Bugs:**
+
+- Fix: Ethereum and XinFin address decode reject non-hexadecimal characters, so values like `0x` + 40 `g` or `!` with a matching EIP-55 checksum case are no longer accepted as addresses (GHSA-34mm-p2q9-7cqf). [@Tenguu0](https://github.com/Tenguu0) [@meherett](https://github.com/meherett)
+- Fix: Shentu addresses use the `shentu` prefix the chain has required since 2023 (was `certik`); old addresses still decode with `CosmosAddress.decode(address, hrp="certik")` (#169). [@takinanton](https://github.com/takinanton)
+- Fix: Near and Icon address decode reject spaces, tabs and newlines, and `from hdwallet.eccs import *` no longer raises `AttributeError` (#170). [@itzzdev09](https://github.com/itzzdev09)
+- Fix: Artax and BitcoinGreen P2SH prefixes, the Bitcore bech32 HRP `btx`, the Divi testnet address and WIF prefixes, and the Digitalcoin xpub version `0x0488b21e` match each node's `chainparams.cpp`; Digitalcoin xpubs from earlier versions must be exported again (#172). [@takinanton](https://github.com/takinanton)
+
+**Closed issues:**
+
+- [[#168](https://github.com/hdwallet-io/python-hdwallet/issues/168)] Shentu addresses still use the old certik prefix
+- [[#171](https://github.com/hdwallet-io/python-hdwallet/issues/171)] Wrong prefixes for Digitalcoin Artax BitcoinGreen Bitcore and Divi testnet
+
+**Merged pull requests:**
+
+- [[#169](https://github.com/hdwallet-io/python-hdwallet/pull/169)] Fix: address prefix of Shentu
+- [[#170](https://github.com/hdwallet-io/python-hdwallet/pull/170)] Fix: whitespace in Near & Icon addresses, star import of hdwallet.eccs
+- [[#172](https://github.com/hdwallet-io/python-hdwallet/pull/172)] Fix: prefixes of Digitalcoin Artax BitcoinGreen Bitcore and Divi testnet
+
 ## [v3.9.2](https://github.com/hdwallet-io/python-hdwallet/tree/v3.9.2) (2026-12-30)
 
 [Full Changelog](https://github.com/hdwallet-io/python-hdwallet/compare/v3.9.1...v3.9.2)
