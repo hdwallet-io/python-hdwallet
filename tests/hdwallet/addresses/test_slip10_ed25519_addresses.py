@@ -183,3 +183,12 @@ def test_aptos_address_rejects_invalid(address):
 
 def test_aptos_address_short_form():
     assert AptosAddress.decode(address="0x1") == "0" * 63 + "1"
+
+
+@pytest.mark.parametrize("suffix", [" ", "\n", "\t"])
+def test_near_address_rejects_whitespace(data, suffix):
+    address = data["addresses"]["SLIP10-Ed25519"]["addresses"]["Near"]["encode"]
+    with pytest.raises(ValueError):
+        NearAddress.decode(address=address + suffix)
+    with pytest.raises(ValueError):
+        NearAddress.decode(address=address[:2] + suffix + address[2:])

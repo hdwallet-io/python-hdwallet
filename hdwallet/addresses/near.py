@@ -4,6 +4,8 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit
 
+import string
+
 from typing import (
     Any, Union
 )
@@ -62,6 +64,9 @@ class NearAddress(IAddress):
         :return: The decoded address string.
         :rtype: str
         """
+
+        if not all(char in string.hexdigits for char in address):
+            raise ValueError("Invalid address, it must contain only hexadecimal characters")
 
         expected_length: int = 32
         if len(get_bytes(address)) != expected_length:

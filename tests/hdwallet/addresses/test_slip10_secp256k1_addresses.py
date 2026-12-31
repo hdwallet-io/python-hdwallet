@@ -611,3 +611,12 @@ def test_p2tr_address_leading_zero_bytes():
     assert hd.address("P2TR") == P2TRAddress.encode(hd.public_key())
     assert hd.address("P2TR").startswith("bc1p")
     assert hd.address("P2WPKH").startswith("bc1q")
+
+
+@pytest.mark.parametrize("suffix", [" ", "\n", "\t"])
+def test_icon_address_rejects_whitespace(data, suffix):
+    address = data["addresses"]["SLIP10-Secp256k1"]["addresses"]["Icon"]["compressed"]["encode"]
+    with pytest.raises(ValueError):
+        IconAddress.decode(address=address + suffix)
+    with pytest.raises(ValueError):
+        IconAddress.decode(address=address[:2] + suffix + address[2:])
