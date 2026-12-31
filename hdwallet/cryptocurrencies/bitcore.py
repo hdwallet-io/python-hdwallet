@@ -19,7 +19,7 @@ class Mainnet(INetwork):
     NAME = "mainnet"
     PUBLIC_KEY_ADDRESS_PREFIX = 0x3
     SCRIPT_ADDRESS_PREFIX = 0x7d
-    HRP = "bitcore"
+    HRP = "btx"
     WITNESS_VERSIONS = WitnessVersions({
         "P2WPKH": 0x00,
         "P2WSH": 0x00

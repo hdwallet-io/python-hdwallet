@@ -18,7 +18,7 @@ class Mainnet(INetwork):
 
     NAME = "mainnet"
     PUBLIC_KEY_ADDRESS_PREFIX = 0x26
-    SCRIPT_ADDRESS_PREFIX = 0x1cbd
+    SCRIPT_ADDRESS_PREFIX = 0x6
     XPRIVATE_KEY_VERSIONS = XPrivateKeyVersions({
         "P2PKH": 0x488ade4,
         "P2SH": 0x488ade4
