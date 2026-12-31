@@ -4,6 +4,8 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit
 
+import string
+
 from typing import (
     Any, Union
 )
@@ -90,6 +92,8 @@ class EthereumAddress(IAddress):
 
         if len(address_no_prefix) != 40:
             raise ValueError(f"Invalid length (expected: {40}, got: {len(address_no_prefix)})")
+        if not all(char in string.hexdigits for char in address_no_prefix):
+            raise ValueError("Invalid address, it must contain only hexadecimal characters")
         # Check checksum encoding
         if not kwargs.get("skip_checksum_encode", False) and address_no_prefix != cls.checksum_encode(address_no_prefix):
             raise ValueError("Invalid checksum encode")
