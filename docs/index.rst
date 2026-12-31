@@ -56,4 +56,4 @@ Python-based library implementing a Hierarchical Deterministic (HD) Wallet gener
    * - Addresses
      - ``Algorand``, ``Aptos``, ``Avalanche``, ``BitcoinCash``, ``Cardano``, ``Cosmos``, ``EOS``, ``Ergo``, ``Ethereum``, ``Filecoin``, ``Harmony``, ``Icon``, ``Injective``, ``Internet-Computer``, ``Monero``, ``MultiversX``, ``Nano``, ``Near``, ``Neo``, ``OKT-Chain``, ``P2PKH``, ``P2SH``, ``P2TR``, ``P2WPKH``, ``P2WPKH-In-P2SH``, ``P2WSH``, ``P2WSH-In-P2SH``, ``Polkadot``, ``Ripple``, ``Solana``, ``Stellar``, ``Sui``, ``Tezos``, ``The-Open-Network``, ``Tron``, ``XinFin``, ``Zilliqa``
    * - Others
-     - ``BIP38``, ``Wallet Import Format``, ``Serialization``
+     - `BIP38 <https://github.com/hdwallet-io/python-bip38>`_, ``Serialization``, ``Wallet Import Format``

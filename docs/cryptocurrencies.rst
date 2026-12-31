@@ -16,7 +16,7 @@ This library simplifies the process of generating a new HDWallet's for:
     - Networks
     - ECC
     - HDs
-    - BIP38
+    - `BIP38 <https://github.com/hdwallet-io/python-bip38>`_
     - Addresses
   * - `Adcoin <https://github.com/adcoin-project/AdCoin>`_
     - ACC
