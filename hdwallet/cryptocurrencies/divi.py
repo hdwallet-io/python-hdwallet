@@ -34,8 +34,8 @@ class Mainnet(INetwork):
 class Testnet(INetwork):
 
     NAME = "testnet"
-    PUBLIC_KEY_ADDRESS_PREFIX = 0x1e
-    SCRIPT_ADDRESS_PREFIX = 0x0d
+    PUBLIC_KEY_ADDRESS_PREFIX = 0x8b
+    SCRIPT_ADDRESS_PREFIX = 0x13
     XPRIVATE_KEY_VERSIONS = XPrivateKeyVersions({
         "P2PKH": 0x3a805837,
         "P2SH": 0x3a805837
@@ -45,7 +45,7 @@ class Testnet(INetwork):
         "P2SH": 0x3a8061a0
     })
     MESSAGE_PREFIX = "\x19Divi Signed Message:\n"
-    WIF_PREFIX = 0xd4
+    WIF_PREFIX = 0xef
 
 
 class Divi(ICryptocurrency):
