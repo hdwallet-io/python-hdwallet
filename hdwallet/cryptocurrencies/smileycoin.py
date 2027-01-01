@@ -28,7 +28,7 @@ class Mainnet(INetwork):
         "P2SH": 0x1e562d9a
     })
     MESSAGE_PREFIX = "\x18Smileycoin Signed Message:\n"
-    WIF_PREFIX = 0x5
+    WIF_PREFIX = 0x99
 
 
 class Smileycoin(ICryptocurrency):
