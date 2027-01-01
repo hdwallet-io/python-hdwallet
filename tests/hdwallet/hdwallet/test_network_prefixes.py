@@ -8,7 +8,7 @@ import pytest
 
 from hdwallet import HDWallet
 from hdwallet.cryptocurrencies import (
-    Artax, BitcoinGreen, Bitcore, Digitalcoin, Divi
+    Artax, BitcoinGreen, BitcoinPlus, Bitcore, Digitalcoin, Divi, Einsteinium, Gulden, Smileycoin, Stratis
 )
 from hdwallet.hds import BIP32HD
 
@@ -18,6 +18,11 @@ from hdwallet.hds import BIP32HD
 # https://github.com/bitcoin-green/bitcoingreen/blob/master/src/chainparams.cpp
 # https://github.com/bitcore-btx/BitCore/blob/master/src/chainparams.cpp
 # https://github.com/DiviProject/Divi/blob/master/divi/src/chainparams.cpp
+# https://github.com/bitcoinplusorg/xbcwalletsource/blob/master/src/chainparams.cpp
+# https://github.com/stratisproject/stratisX/blob/master/src/chainparams.cpp
+# https://github.com/emc2foundation/einsteinium/blob/0.13_master_EMC2/src/chainparams.cpp
+# https://github.com/Gulden/gulden-official/blob/master/src/chainparams.cpp
+# https://github.com/tutor-web/smileyCoin/blob/master/src/chainparams.cpp
 PRIVATE_KEY: str = "0000000000000000000000000000000000000000000000000000000000000001"
 
 ADDRESSES: list = [
@@ -25,12 +30,22 @@ ADDRESSES: list = [
     (BitcoinGreen, "mainnet", "P2SH", "3jm76qwVdafJSpPDTUJngngxaZunEGpcqP"),
     (Bitcore, "mainnet", "P2WPKH", "btx1qw508d6qejxtdg4y5r3zarvary0c5xw7kyj28y2"),
     (Divi, "testnet", "P2PKH", "y7f7RFKf49GYpZa2d6QdEHFLcEFfuoNcer"),
-    (Divi, "testnet", "P2SH", "8y9wuFpErvgh5TCLmvdvzREBm8G3NtScZu")
+    (Divi, "testnet", "P2SH", "8y9wuFpErvgh5TCLmvdvzREBm8G3NtScZu"),
+    (BitcoinPlus, "mainnet", "P2SH", "bXTktRVFiqGX44Q4PccxzhC7JRGJNCsbMx"),
+    (Stratis, "testnet", "P2SH", "2NByiBUaEXrhmqAsg7BbLpcQSAQs1EDwt5w")
 ]
 
-DIVI_TESTNET_WIFS: list = [
-    ("91avARGdfge8E4tZfYLoxeJ5sGBdNJQH4kvjJoQFacbgwmaKkrx", "wif"),
-    ("cMahea7zqjxrtgAbB7LSGbcQUr1uX1ojuat9jZodMN87JcbXMTcA", "wif-compressed")
+WIFS: list = [
+    (Divi, "testnet", "91avARGdfge8E4tZfYLoxeJ5sGBdNJQH4kvjJoQFacbgwmaKkrx", "wif"),
+    (Divi, "testnet", "cMahea7zqjxrtgAbB7LSGbcQUr1uX1ojuat9jZodMN87JcbXMTcA", "wif-compressed"),
+    (Einsteinium, "mainnet", "6u823ozcyt2rjPH8Z2ErsSXJB5PPQwK7VVTwwN4mxLBFrao69XQ", "wif"),
+    (Einsteinium, "mainnet", "T33ydQRKp4FCW5LCLLUB7deioUMoveiwekdwUwyfRDeGZm76aUjV", "wif-compressed"),
+    (Gulden, "mainnet", "6ZgaHVWJTdGbPBU5VE2sLEXZ1wECuttMd6ksVsBp1n7NvQVHraN", "wif"),
+    (Gulden, "mainnet", "RZFfunpL4X5pkuCWoaXF9thrK8MHaU1g2LQdtQWiWS79kT3T8GCa", "wif-compressed"),
+    (Smileycoin, "mainnet", "68QtzUftP6UedWuuhgxsw4jV7TDsTjvyPnqUKvFA6G2LWKcvPjM", "wif"),
+    (Smileycoin, "mainnet", "PdiUUh8dnXB36B2XcbPdodUX5Ujoj2VDubJwcW1V8DJu69XHZWGg", "wif-compressed"),
+    (Stratis, "testnet", "7UAg3kdAU7Xi2LA7xsnr5tiTk1rbTudzsMfn5um1rUHrF8oECmq", "wif"),
+    (Stratis, "testnet", "VYuhM9YcnfpY4sZFjdBMebG12rmu7mLJRGE9zfsGmMTNMPU8232D", "wif-compressed")
 ]
 
 # BIP32 test vector 1, chain m. Digitalcoin has the same versions as Bitcoin:
@@ -53,11 +68,11 @@ def test_address_prefixes(cryptocurrency, network, address_type, address):
     assert hdwallet.address(address=address_type) == address
 
 
-@pytest.mark.parametrize("wif, wif_type", DIVI_TESTNET_WIFS)
-def test_divi_testnet_wif(wif, wif_type):
+@pytest.mark.parametrize("cryptocurrency, network, wif, wif_type", WIFS)
+def test_wif_prefixes(cryptocurrency, network, wif, wif_type):
 
     hdwallet: HDWallet = HDWallet(
-        cryptocurrency=Divi, hd=BIP32HD, network="testnet"
+        cryptocurrency=cryptocurrency, hd=BIP32HD, network=network
     ).from_wif(wif=wif)
 
     assert hdwallet.private_key() == PRIVATE_KEY
