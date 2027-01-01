@@ -28,7 +28,7 @@ class Mainnet(INetwork):
         "P2SH": 0x488b21e
     })
     MESSAGE_PREFIX = "\x18Einsteinium Signed Message:\n"
-    WIF_PREFIX = 0xa1
+    WIF_PREFIX = 0xb0
 
 
 class Einsteinium(ICryptocurrency):

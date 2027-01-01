@@ -35,7 +35,7 @@ class Testnet(INetwork):
 
     NAME = "testnet"
     PUBLIC_KEY_ADDRESS_PREFIX = 0x41
-    SCRIPT_ADDRESS_PREFIX = 0x7d
+    SCRIPT_ADDRESS_PREFIX = 0xc4
     XPRIVATE_KEY_VERSIONS = XPrivateKeyVersions({
         "P2PKH": 0x488ade4,
         "P2SH": 0x488ade4
@@ -46,7 +46,7 @@ class Testnet(INetwork):
     })
 
     MESSAGE_PREFIX = "\x18Stratis Test Signed Message:\n"
-    WIF_PREFIX = 0xbf
+    WIF_PREFIX = 0xc1
 
 
 class Stratis(ICryptocurrency):
